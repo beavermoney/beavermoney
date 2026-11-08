@@ -189,3 +189,8 @@ tmp/
 .opencode/
 .playwright-mcp/
 .sisyphus/
+
+# Cloudflare local credentials and build state
+.dev.vars*
+!.dev.vars.example
+.wrangler/

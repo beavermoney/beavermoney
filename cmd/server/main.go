@@ -2,13 +2,16 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log/slog"
 	"net/http"
 	"net/url"
 	"os"
+	"os/signal"
 	"regexp"
 	"strconv"
+	"syscall"
 	"time"
 
 	sentryotel "github.com/getsentry/sentry-go/otel"
@@ -207,8 +210,10 @@ func main() {
 	defer db.Close()        //nolint:errcheck
 
 	// Run migrations
-	if err := database.Migrate(db, logger); err != nil {
-		panic(err)
+	if cfg.RunMigrations {
+		if err := database.Migrate(db, logger); err != nil {
+			panic(err)
+		}
 	}
 
 	// Setup internal clients
@@ -258,7 +263,11 @@ func main() {
 	r.Use(middleware.Recoverer)
 	r.Use(middleware.RequestID)
 	r.Use(middleware.Compress(5))
-	r.Use(middleware.ClientIPFromRemoteAddr)
+	if cfg.TrustCloudflareProxy {
+		r.Use(middleware.ClientIPFromHeader("CF-Connecting-IP"))
+	} else {
+		r.Use(middleware.ClientIPFromRemoteAddr)
+	}
 	r.Use(httprate.LimitBy(100, time.Minute, func(req *http.Request) (string, error) {
 		return httprate.CanonicalizeIP(middleware.GetClientIP(req.Context())), nil
 	}))
@@ -475,7 +484,24 @@ func main() {
 	)
 
 	// Start server
-	http.ListenAndServe(":"+cfg.Port, r) //nolint:errcheck
+	server := &http.Server{Addr: ":" + cfg.Port, Handler: r, ReadHeaderTimeout: 10 * time.Second, IdleTimeout: 60 * time.Second}
+	stopCtx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	serverErr := make(chan error, 1)
+	go func() { serverErr <- server.ListenAndServe() }()
+	select {
+	case err := <-serverErr:
+		if !errors.Is(err, http.ErrServerClosed) {
+			panic(err)
+		}
+	case <-stopCtx.Done():
+		shutdownCtx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+		defer cancel()
+		if err := server.Shutdown(shutdownCtx); err != nil {
+			logger.Error("server shutdown failed", "error", err)
+		}
+	}
+
 }
 
 func setupLogging(isProd bool) *slog.Logger {

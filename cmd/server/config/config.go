@@ -1,6 +1,7 @@
 package config
 
 import (
+	"fmt"
 	"os"
 
 	"github.com/caarlos0/env/v11"
@@ -31,18 +32,28 @@ type Config struct {
 
 	SentryDSN string `env:"SENTRY_DSN"`
 
-	IsProd bool
+	RunMigrations        bool `env:"RUN_MIGRATIONS" envDefault:"true"`
+	TrustCloudflareProxy bool `env:"TRUST_CLOUDFLARE_PROXY" envDefault:"false"`
+	IsProd               bool
 }
 
 // Load reads environment variables and returns a Config struct.
 // In non-production environments, it loads .env file first.
 func Load() (*Config, error) {
-	isProd := os.Getenv("RAILWAY_PROJECT_NAME") != ""
+	isProd, err := productionMode()
+	if err != nil {
+		return nil, err
+	}
 
 	if !isProd {
 		if err := godotenv.Load(); err != nil && !os.IsNotExist(err) {
 			return nil, err
 		}
+	}
+
+	isProd, err = productionMode()
+	if err != nil {
+		return nil, err
 	}
 
 	cfg, err := env.ParseAs[Config]()
@@ -53,4 +64,18 @@ func Load() (*Config, error) {
 	cfg.IsProd = isProd
 
 	return &cfg, nil
+}
+
+// An explicit setting wins; retain Railway compatibility during the transition.
+func productionMode() (bool, error) {
+	switch os.Getenv("APP_ENV") {
+	case "production", "staging":
+		return true, nil
+	case "development", "test":
+		return false, nil
+	case "":
+		return os.Getenv("RAILWAY_PROJECT_NAME") != "", nil
+	default:
+		return false, fmt.Errorf("APP_ENV must be production, staging, development, or test")
+	}
 }

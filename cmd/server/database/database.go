@@ -3,6 +3,7 @@ package database
 import (
 	"database/sql"
 	"log/slog"
+	"time"
 
 	"beavermoney.app/ent"
 	"entgo.io/ent/dialect"
@@ -19,6 +20,10 @@ func Connect(postgresURL string) (*ent.Client, *sql.DB, error) {
 	if err != nil {
 		return nil, nil, err
 	}
+
+	db.SetMaxOpenConns(10)
+	db.SetMaxIdleConns(2)
+	db.SetConnMaxLifetime(30 * time.Minute)
 
 	drv := entsql.OpenDB(dialect.Postgres, db)
 	entClient := ent.NewClient(ent.Driver(drv))

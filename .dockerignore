@@ -1,0 +1,11 @@
+.git
+**/.env*
+**/.dev.vars*
+**/node_modules
+**/.wrangler
+web
+.deploy
+.dev
+tmp
+server
+**/*.log
