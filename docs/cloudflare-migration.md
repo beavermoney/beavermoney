@@ -1,9 +1,9 @@
 # Cloudflare + PlanetScale migration preparation
 
-Prepared 2026-11-08 on `chore/cloudflare-prep`, based on `cb68025` from
-`design/astryx-refresh`. The original checkout has uncommitted UI/mobile work;
-this isolated branch does not include it. Integrate the chosen release changes
-before deploying. No cloud resources, secrets, DNS, or production data were changed.
+Prepared on `chore/cloudflare-prep` in an isolated checkout. Rebased on 2026-11-09
+onto latest `origin/main` (`bf04849`), including the released mobile UI and offline
+support. No cloud resources, secrets, DNS, or production data have been changed.
+The migration is being performed one step at a time with the user.
 
 ## Architecture
 
@@ -25,7 +25,7 @@ production sizing, placement, or scaling. Redis is not required by current code.
   baked into the image. Runtime defaults to production and disables migrations.
 - `deploy/cloudflare/wrangler.jsonc`: staging-only scaffold. Public workers.dev
   and preview URLs are disabled; no live domain is attached. Replace `.invalid`
-  origin placeholders and add a staging custom domain when deploying tomorrow.
+  origin placeholders and add a staging custom domain when deploying staging.
 - `APP_ENV=production` or `staging`: disables local login/demo seeding and enables
   secure OAuth cookies. Invalid values fail startup. Without APP_ENV, legacy
   Railway detection remains for compatibility; local development still works.
@@ -56,7 +56,7 @@ The `dry-run` command skips container builds and bundles/validates the Worker lo
 Use `dry-run:full` to also build the image. Neither proves deployed
 container networking, Google OAuth, or PlanetScale permissions.
 
-## Tomorrow: staging
+## Next: staging
 
 1. Select the final release source and bring these changes onto it. Keep ongoing
    UI/mobile changes intact. Review the diff and rerun checks.
@@ -97,7 +97,7 @@ container networking, Google OAuth, or PlanetScale permissions.
    rate limiting, outbound market/FX access, secret rotation, and recovery from
    database errors. `/health` is process liveness, not a DB readiness guarantee.
 
-## Tomorrow: production cutover
+## After staging: production cutover
 
 Only after staging passes: choose database availability/backups and container
 placement/sizing; create a separate production Worker/config/database/secrets.
@@ -123,14 +123,26 @@ the new deployment is stable and rollback is no longer needed.
 - https://developers.cloudflare.com/containers/platform/pricing/
 - https://planetscale.com/docs/postgres/extensions
 
-## Preparation validation
+## Validation after rebasing (2026-11-09)
 
-Passed: full Go test suite; targeted server/migration race tests and vet; staging
-startup without a reachable database (migrations disabled), liveness, unauthorized
-GraphQL rejection, and graceful SIGTERM; production frontend build with `/api`;
-Worker TypeScript and routing tests; Wrangler dry run with container rollout disabled.
+Passed on the rebased branch:
 
-Full Docker build and full Wrangler dry run were attempted but stopped while the
-base image was still downloading slowly. Image compilation/runtime verification
-must complete before staging deployment. PlanetScale restore, OAuth, and deployed
-networking checks remain for the deployment session.
+- Full Go test suite.
+- Frontend: all 21 test files / 121 tests, TypeScript, production build with `/api`,
+  formatting/lint for the changed Vite configuration, and Astryx built-app checks.
+- Worker: TypeScript, routing tests, and Wrangler dry run with container rollout disabled.
+- Linux amd64 Docker image build (API and migration binaries).
+- Disposable local Postgres 17: migration image applied the full schema and reran
+  without errors; all four accounting triggers were installed.
+- Built container: health endpoint, unauthenticated GraphQL rejection, no development
+  login token issued, and graceful shutdown with exit code zero. Temporary containers
+  and network were removed afterward.
+
+The rebase introduced offline support whose navigation fallback also matched the new
+same-origin `/api` endpoints. Added `navigateFallbackDenylist` for `/api` so Google
+OAuth navigations reach the backend; verified the exclusion in the generated service
+worker. The browser-side `/auth/callback` remains a frontend route.
+
+PlanetScale restore/permissions, real Google OAuth, deployed networking, accounting
+reconciliation, and production cutover checks remain for later migration steps.
+No cloud resources or production data were changed during this validation.

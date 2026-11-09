@@ -107,6 +107,8 @@ const config = defineConfig({
         globPatterns: ['**/*.{js,css,html,woff2}'],
         globIgnores: ['assets/icons/**/*.js'],
         navigateFallback: '/index.html',
+        // Same-origin API/OAuth navigations must reach the backend, not the SPA.
+        navigateFallbackDenylist: [/^\/api(?:\/|$)/],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/img\.logo\.dev\//,
