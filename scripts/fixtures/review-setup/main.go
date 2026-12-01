@@ -33,8 +33,8 @@ func run() error {
 	if err := db.QueryRow("SELECT current_database()").Scan(&name); err != nil {
 		return err
 	}
-	if name != "beaver_review_compat_test" {
-		return fmt.Errorf("requires disposable beaver_review_compat_test database")
+	if name != "corgi_review_compat_test" {
+		return fmt.Errorf("requires disposable corgi_review_compat_test database")
 	}
 	var tables int
 	if err := db.QueryRow("SELECT count(*) FROM information_schema.tables WHERE table_schema='public'").Scan(&tables); err != nil {

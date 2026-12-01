@@ -2,7 +2,7 @@
 -- inserts a legacy snapshot, then verifies the forward migration byte-for-byte.
 \set ON_ERROR_STOP on
 BEGIN;
-DO $$ BEGIN IF current_database() <> 'beaver_review_compat_test' THEN RAISE EXCEPTION 'test database only'; END IF; END $$;
+DO $$ BEGIN IF current_database() <> 'corgi_review_compat_test' THEN RAISE EXCEPTION 'test database only'; END IF; END $$;
 -- Fixture reconstruction only, not a deployment rollback. Accept a copy of
 -- either the old or new local schema and rebuild a pre-release test baseline.
 DROP TABLE IF EXISTS snapshot_accounts, snapshot_investments;

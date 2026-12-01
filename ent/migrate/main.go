@@ -38,11 +38,14 @@ func main() {
 			"migration name is required. Use: 'go run -mod=mod ent/migrate/main.go <name>'",
 		)
 	}
-	// Generate migrations using Atlas support for MySQL (note the Ent dialect option passed above).
+	// Use a dedicated disposable PostgreSQL database for Atlas replay.
+	migrationURL := os.Getenv("MIGRATION_DATABASE_URL")
+	if migrationURL == "" {
+		log.Fatal("MIGRATION_DATABASE_URL is required; use a dedicated disposable database")
+	}
 	err = migrate.NamedDiff(
 		ctx,
-		// TODO: DO NOT HARDCODE
-		"postgresql://user:password@localhost:2345/beavermoney-migration?sslmode=disable",
+		migrationURL,
 		os.Args[1],
 		opts...)
 	if err != nil {

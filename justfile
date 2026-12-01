@@ -23,7 +23,7 @@ relay:
   pnpm relay-compiler
 
 compose *args:
-  docker-compose --project-name beavermoney -f docker-compose.dev.yml {{args}}
+  docker-compose --project-name corgimoney -f docker-compose.dev.yml {{args}}
 
 # Start shared infrastructure plus this worktree's app on dedicated ports.
 worktree-dev:

@@ -1,120 +1,75 @@
 # Corgi Money rebrand checklist
 
-Updated: 2026-12-01. Target name: **Corgi Money**. Code identifier: `corgimoney`.
-Target domain: **corgimoney.com**.
+Updated: 2026-12-01. Product: **Corgi Money**. Identifier: `corgimoney`.
+Production: **https://corgimoney.com** and **https://api.corgimoney.com**.
+Repository: **https://github.com/corgimoney/corgimoney**.
 
-This work is based on fetched `origin/main` at `643cbe5` (Astryx), on branch
-`chore/corgimoney-rebrand`. It does not deploy, rename remote resources, or alter
-existing financial records. The earlier attempt from stale local main is isolated
-on `chore/corgimoney-rebrand-old-base`; do not merge that branch.
+## Completed
 
-## Implemented
+- [x] Astryx app copy, English/Chinese catalogs, loading screen, title, metadata,
+      manifest, mascot, avatar and favicon set.
+- [x] Package names, Go module (`corgimoney.com`), generated imports and current docs.
+- [x] All six GitHub repositories transferred; app repository renamed by the owner.
+- [x] Finance module published as `github.com/corgimoney/finance-go` v0.1.4.
+- [x] Railway source repositories updated; rebrand and organization migration
+      merged in PRs #315/#316, with successful main CI and production deployments.
+- [x] New domains and TLS; Google sign-in starts at the new API and uses
+      `https://api.corgimoney.com/auth/google/callback`. Browser verification passed.
+- [x] Existing-user sign-in, household access, logout and device checks confirmed
+      working by the owner.
+- [x] Local Docker Compose project, application/scratch database names and example
+      bucket renamed. Existing local data copied with offline rollback backups.
+- [x] Development login renamed to `joey@corgimoney.com` in place, preserving IDs.
+      Startup compatibility migration fails on conflicting identities rather than
+      merging users. Regression test covers repeatability and ID preservation.
+- [x] Disposable CI database, workflow and fixture guards consistently use
+      `corgi_review_compat_test`.
+- [x] Preview OAuth allowlist uses Corgi Railway PR hostnames.
+- [x] Migration generation requires explicit `MIGRATION_DATABASE_URL`; removed
+      the hardcoded old scratch-database connection.
+- [x] README screenshots refreshed from the current app with an isolated sample
+      household; obsolete screenshots removed from the current tree.
+- [x] Unfinished local Capacitor/iOS prototype renamed to `com.corgimoney.preview`
+      / `Corgi Money Preview`. Preference hooks write Corgi keys with legacy reads.
+- [x] Local workspace moved to `~/src/github.com/corgimoney-workspaces/`, with
+      primary checkout `corgimoney/`. Git worktree links repaired. Old-path symlinks
+      retain compatibility with existing tools and chat project entries.
+- [x] Reviewed open PRs: only dependency updates remain; historical feature branches
+      must merge current main before reuse. Their history is not rewritten.
 
-- [x] Public header, landing page, onboarding, startup/loading screen, document
-      title, accessibility labels, metadata, and installable-app name.
-- [x] English and Simplified Chinese catalogs, including removal of dam metaphors.
-- [x] User-provided transparent Corgi mascot and solid avatar; old logo PNG/SVG removed.
-- [x] Favicon ICO, 16/32 px favicons, Apple touch icon, and Android 192/512 px icons
-      from `favicon_io (1).zip`. Retained `/manifest.json` with populated Corgi names,
-      start URL, scope, and icon paths rather than the ZIP's blank app names.
-- [x] Root/frontend package names, Go module/imports (`corgimoney.com`), schema
-      mixin aliases, tracing service name, and regenerated Ent/gqlgen artifacts.
-- [x] README, product/design documentation, agent guidance, and current docs.
-- [x] Disposable CI fixture database renamed to `corgi_review_compat_test`, including
-      workflow, setup guard, SQL guard, and instructions.
-- [x] New browser keys use `corgi-`; startup migrates old same-origin language,
-      week-start, keypad, and session view settings without overwriting newer values.
-      Existing history entries remain readable through a legacy fallback.
+## Owner decisions
 
-## Remaining source references (intentional compatibility)
+- Old-domain redirects: explicitly declined; old URLs may return 404.
+- External profiles, Google branding, Discord, support addresses and third-party
+  dashboards: owner will handle. No outstanding request for agent changes there.
+- Login and installed-device checks: confirmed complete by the owner.
 
-| Item                             | Current locations                                                                                                          | Completion condition                                                                                                                                                                |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Railway PR origins               | `cmd/server/main.go`                                                                                                       | Rename preview services, verify OAuth/CORS, then replace the old PR hostname pattern.                                                                                               |
-| Shared Docker project/database   | `docker-compose.dev.yml`, `justfile`, `scripts/dev-worktree.sh`, `.env.example`, `AGENTS.md`, `scripts/fixtures/README.md` | Back up and migrate existing local data/volumes before renaming `beavermoney`. Merely changing the project name creates a different volume set.                                     |
-| Migration scratch database       | `ent/migrate/main.go`                                                                                                      | Rename/provision the scratch DB, preferably replacing the hardcoded DSN with explicit configuration.                                                                                |
-| Example bucket                   | `.env.example`                                                                                                             | Rename/provision the actual bucket and update configuration before changing its example.                                                                                            |
-| Local development login identity | `cmd/server/main.go`, `internal/seed/local.go`, `AGENTS.md`                                                                | Migrate the existing `joey@beavermoney.app` user's email in place, keeping its ID/households, then update lookup and seed together. Blind replacement would create a separate user. |
-| Browser upgrade compatibility    | `web/src/lib/migrate-brand-storage.ts`, its test, `web/src/lib/history-view-key.ts`                                        | Remove old-key migration and history fallback after the supported upgrade window; never discard existing preferences silently.                                                      |
-| Historical evidence paths        | `docs/implementation/manual-review-status.md`                                                                              | Preserve as historical evidence, or relocate the referenced artifacts and update their paths together.                                                                              |
+## Deliberately retained compatibility and history
 
-## External migration (owner follow-up)
+These references are not active product branding and must not be blindly replaced:
 
-- [ ] Provision DNS/TLS and hosting for `corgimoney.com`; update backend `WEB_URL`,
-      frontend API URL, origin allowlists, deployment environment variables and secrets.
-- [ ] Update Google OAuth consent-screen name/logo/domain, authorized origins, and
-      callback URLs. Test sign-in, logout, and household access on the new origin.
-- [ ] Set up old-domain redirects after testing the new deployment. Plan for
-      reauthentication: browser local/session storage does not move across domains.
-- [x] Transfer all six source repositories to `corgimoney` and update the app remote/link.
-      The app now resolves to `corgimoney/corgimoney` after an external rename.
-      This migration did not rename, delete, or modify the pre-existing private repo.
-- [x] Publish `github.com/corgimoney/finance-go` v0.1.4 and update app imports/checksums.
-- [ ] Audit remaining repo description/homepage,
-      badges, release labels, and any CI/container registry paths that still use the old name.
-- [ ] Rename deployment projects/services (including Railway/Cloudflare resources
-      in other branches), preview URLs, monitoring/Sentry projects, dashboards, and alerts.
-- [ ] Audit real database names, Redis namespaces, storage buckets, backup jobs,
-      email sender/support addresses, and third-party account names before renaming.
-- [ ] Update Discord/community branding and any other external profiles.
-- [ ] Review/refresh README screenshots in `docs/screenshots/` against the current
-      Astryx app; image content is not covered by a text search.
-- [ ] Rename local workspace folders and app project entries only after active
-      worktrees/processes are accounted for. The existing separate Corgi Money project
-      must not be overwritten.
-- [ ] Audit and port the rename to other active branches and untracked prototypes,
-      especially the primary checkout's Capacitor/iOS files and older storage hooks.
-- [ ] Refresh installed PWAs/bookmarks/cached icons on target devices. Test icons,
-      English/Chinese copy, theme switching, and auth after deployment.
-- [x] Initial rebrand merged as `f025f7b` (PR #315), with main CI and both Railway
-      deployments successful on 2026-12-01.
+- Old browser preference/history keys, plus their regression tests, permit upgrades
+  without losing settings.
+- The old development email appears only in its compatibility migration/test.
+- Historical evidence paths in `docs/implementation/manual-review-status.md` remain
+  accurate references to their original artifacts.
+- Old Git commits, release tags, historical branches and upstream legal notices
+  retain their original text. The stale rebrand branch is not a release base.
+- Offline original Docker volumes and private migration backups retain rollback
+  evidence. Old workspace paths exist only as compatibility symlinks.
 
-## Verification
+See [local migration notes](local-rebrand-migration.md) for setup and rollback
+context. Production financial data, identity IDs and household links are unchanged.
 
-- Passed: Ent/gqlgen generation and Relay compilation.
-- Passed: TypeScript, ESLint, changed-file Prettier checks, and production build.
-- Passed: all 289 frontend tests across 53 files, including storage migration.
-- Passed: Go tests and build using `env -u GOROOT GOTOOLCHAIN=go1.26.8`.
-- Passed: renamed disposable PostgreSQL fixture bootstrap and targeted snapshot
-  compatibility/database-guard tests against `corgi_review_compat_test` before retaining the original fixture name
-  for release; the source and CI guards now consistently use `beaver_review_compat_test`.
-- Passed: Astryx doctor, 12 passes, 0 failures; one existing source-style warning
-  (298 findings across the application).
-- Visually checked: current Astryx landing page on desktop, mobile login,
-  English/Chinese switching and copy, Corgi header, and startup screen in dark mode.
-- Still to verify: full authenticated workflows and light-mode/device-installed PWA
-  appearance after deployment. No deployment is implied.
+## Verification for cleanup
 
-Local preview: `http://localhost:3752`, using isolated `corgi_rebrand_preview`.
-Initial empty-database development seeding hit an existing household-context
-privacy error; a restart brought the server up after it detected the created seed
-user. Do not treat this partial preview seed as complete financial test data.
-The separate CI fixture tests above succeeded independently.
+- Go package tests/build and PostgreSQL identity-migration regression.
+- Updated screenshots inspected against the local Astryx sample household.
+- CI checks the renamed disposable fixture against the real migration chain.
+- Release status is recorded by the cleanup pull request and its main CI run.
 
-Re-run this inventory after each external migration (remaining compatibility rows
-above and this checklist itself will match):
+Inventory current references:
 
 ```sh
 git grep -ni -E 'beaver|build your dam|筑坝|水坝' -- ':!docs/rebrand-checklist.md'
 ```
-
-Do not rewrite historical SQL migrations or erase Git history to hide the old name.
-
-## GitHub organization migration
-
-All six repositories were transferred (not copied), preserving GitHub history and
-redirects: `beavermoney`, `finance-go`, `ent`, `frankfurter`, `playground`, `.github`.
-Their canonical owner is now `corgimoney`. The old organization is empty.
-The pre-existing private repository was not modified by this migration.
-After the transfer to `corgimoney/beavermoney`, GitHub reported an external rename
-to `corgimoney/corgimoney` (same app repository ID: `748266440`).
-The old private repository's current location has not been verified.
-
-- `finance-go` v0.1.4 uses the new module path. Serial mock-backed tests and build passed.
-- Planning docs and the Frankfurter CI badge now use Corgi naming/links.
-- Upstream Ent/Frankfurter names and legal copyright notices remain intact.
-- Railway Web, Server, and Frankfurter now follow the new repository owner.
-  All three source-switch deployments succeeded on 2026-12-01.
-- Frankfurter CI passed for its updated repository badge.
-- Old release tags retain their historical module declarations; consumers should
-  explicitly upgrade to the new finance-go path and v0.1.4.

@@ -47,7 +47,7 @@ import (
 )
 
 var allowedReturnToRegex = regexp.MustCompile(
-	`^https://[a-z0-9-]+-beavermoney-pr-\d+\.up\.railway\.app(/.*)?$`,
+	`^https://[a-z0-9-]+-corgimoney-pr-\d+\.up\.railway\.app(/.*)?$`,
 )
 
 const returnToCookieName = "auth_return_to"
@@ -332,7 +332,7 @@ func main() {
 				// is issued, so there is no UserIDKey/HouseholdIDKey for
 				// FilterMeOrCoMember to use.
 				userID := entClient.User.Query().
-					Where(user.EmailEQ("joey@beavermoney.app")).
+					Where(user.EmailEQ("joey@corgimoney.com")).
 					OnlyIDX(contextkeys.NewPrivacyBypassContext(ctx))
 
 				_, tokenString, _ := tokenAuth.Encode(

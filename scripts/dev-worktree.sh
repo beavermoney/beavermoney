@@ -98,7 +98,7 @@ wait_until_ready() {
 start_dev() {
   load_shared_env
 
-  docker-compose --project-name beavermoney -f "$repo_root/docker-compose.dev.yml" up -d
+  docker-compose --project-name corgimoney -f "$repo_root/docker-compose.dev.yml" up -d
 
   # A warm pnpm install is cheap and keeps dependencies correct after branch switches.
   pnpm --dir "$repo_root" install --frozen-lockfile
