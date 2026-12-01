@@ -79,7 +79,7 @@ If you'd rather not put real numbers on someone else's server, jump straight to 
 
 ## Self-host
 
-> Each app has its own Dockerfile and Railway configuration. See [the monorepo deployment guide](docs/monorepo.md) for build contexts and the coordinated domain cutover.
+> Each app has its own Dockerfile and Railway service. See [the monorepo deployment guide](docs/monorepo.md) for build contexts, domains, and auto-deploy settings.
 
 The dev stack runs the full app locally with one Postgres, one Redis, and one Frankfurter container. Full setup lives in [docs/development.md](docs/development.md). The short version:
 

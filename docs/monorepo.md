@@ -19,41 +19,39 @@ Keep one Go module and one pnpm workspace. Add `apps/ios` only when native work
 starts; Xcode/SwiftPM will own its builds. Shared React packages can be introduced
 when real duplication warrants them. Do not centralize Relay fragments.
 
-## Railway migration — coordinate with the source merge
+## Railway production deployment
 
-All three Docker builds require repository root `/` as their build context.
-Each service must select its own config file explicitly:
+All three services follow `corgimoney/corgimoney` branch `main` and use the
+repository root `/` as their Docker build context. Railway service settings
+select each Dockerfile directly (the deployment API rejects deprecated
+`railway.json` / `railway.toml` config files):
 
-| Service | Root directory | Config file | Domain after cutover |
-| --- | --- | --- | --- |
-| Server | `/` | `/apps/api/railway.json` | existing API domain retained |
-| Web | `/` | `/apps/web/railway.json` | `app.corgimoney.com` |
-| Marketing (new) | `/` | `/apps/marketing/railway.json` | `corgimoney.com` |
+| Service | Dockerfile path | Domain |
+| --- | --- | --- |
+| Server | `apps/api/Dockerfile` | `api.corgimoney.com` |
+| Web | `apps/web/Dockerfile` | `app.corgimoney.com` |
+| Marketing | `apps/marketing/Dockerfile` | `corgimoney.com` |
 
-The inspected live Web service currently uses `/web` and serves `corgimoney.com`.
-Server uses `/` with Railpack autodetection. Both follow `corgimoney/corgimoney`
-branch `main`. These old settings WILL NOT build this layout unchanged.
-Do not apply the new paths against an old commit or merge this branch before
-coordinating the settings. Prepare/stage settings and apply them with the new source.
-The config files preserve auto-deploy with app-specific watch patterns, including
-workspace/asset inputs. CI checks both frontends and Go on every PR for now.
+Health checks use `/health`. The Docker image supplies the start command.
+Watch patterns are configured in Railway: Server watches `/apps/api/**` and
+`/.dockerignore`; frontends watch their own app directory, `/assets/**`,
+`/package.json`, `/pnpm-lock.yaml`, `/pnpm-workspace.yaml`, and `/.dockerignore`.
+Web additionally watches `/contracts/**`. CI checks all apps on every PR/push.
+Changes to these Railway service settings must be applied through Railway;
+Dockerfile and Caddyfile edits take effect through GitHub auto-deploy.
 
-Keep existing secrets and service variables. Set web build `VITE_SERVER_URL=/api`
-and runtime `API_UPSTREAM=https://api.corgimoney.com` (or a tested private origin).
-Caddy strips `/api` and proxies GraphQL to the existing Go `/query` route.
-OAuth `/api/auth/*` redirects to the existing API origin so its state cookie
-and registered callback stay on the same host;
-API requests are handled before SPA fallback. Marketing build `VITE_APP_URL`
-defaults to `https://app.corgimoney.com`.
+Web builds with `VITE_SERVER_URL=/api`. Runtime `API_UPSTREAM` and `AUTH_ORIGIN`
+are `https://api.corgimoney.com`. Caddy strips `/api` for backend requests;
+`/api/auth/*` redirects to the existing API host so OAuth's temporary state
+cookie and registered callback stay on the same host. The backend's `WEB_URL`
+is `https://app.corgimoney.com`. Google callback configuration is retained.
+Marketing's `VITE_APP_URL` defaults to `https://app.corgimoney.com`.
 
-Before changing domains, configure the app subdomain in DNS/Railway, set backend
-`WEB_URL=https://app.corgimoney.com`, and verify the registered Google callback
-and `GOOGLE_REDIRECT_URL` together. Retaining the existing API callback domain
-avoids changing the provider callback solely for this reorganization. Browser
-sessions still use bearer tokens; moving origins requires signing in again.
-Cookie/session redesign is not part of this migration.
+Cloudflare proxies the app and marketing domains to their respective Railway
+custom-domain targets. TLS/ownership must be verified in Railway whenever a
+hostname changes. Browser sessions still use bearer tokens; moving origins
+requires signing in again. Cookie/session redesign is separate work.
 
-Move the apex domain to Marketing only after the app subdomain and sign-in work.
-Check a GitHub-triggered deployment for the exact merged commit for each service,
-then verify health, deep links, sign-in, and authenticated GraphQL. Local Docker
-builds alone do not prove the GitHub auto-deploy trigger or DNS cutover works.
+For future changes, verify the exact pushed commit in GitHub CI and Railway's
+deployments, then test health, deep links, sign-in, and authenticated GraphQL.
+App and marketing deployments are independent; shared assets trigger both.
