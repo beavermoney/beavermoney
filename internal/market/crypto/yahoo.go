@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/beavermoney/finance-go/chart"
-	"github.com/beavermoney/finance-go/datetime"
-	"github.com/beavermoney/finance-go/equity"
+	"github.com/corgimoney/finance-go/chart"
+	"github.com/corgimoney/finance-go/datetime"
+	"github.com/corgimoney/finance-go/equity"
 	"github.com/shopspring/decimal"
 )
 
