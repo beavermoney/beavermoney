@@ -25,13 +25,21 @@ func TestLocalIdentityMigrationPreservesID(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer client.Close()
+	defer func() {
+		if err := client.Close(); err != nil {
+			t.Error(err)
+		}
+	}()
 	ctx := contextkeys.NewPrivacyBypassContext(context.Background())
 	tx, err := client.Tx(ctx)
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer tx.Rollback()
+	defer func() {
+		if err := tx.Rollback(); err != nil {
+			t.Error(err)
+		}
+	}()
 	local := tx.Client()
 	before, err := local.User.Create().SetEmail("joey@beavermoney.app").SetName("Local rename test").Save(ctx)
 	if err != nil {
