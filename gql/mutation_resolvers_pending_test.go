@@ -4,10 +4,10 @@ import (
 	"testing"
 	"time"
 
-	"beavermoney.app/ent"
-	"beavermoney.app/ent/account"
-	"beavermoney.app/ent/transactioncategory"
-	"beavermoney.app/gql/model"
+	"corgimoney.com/ent"
+	"corgimoney.com/ent/account"
+	"corgimoney.com/ent/transactioncategory"
+	"corgimoney.com/gql/model"
 	"github.com/shopspring/decimal"
 )
 

@@ -12,9 +12,9 @@ it('removes only the old app registration and caches, preserving other storage',
   vi.stubGlobal('navigator', {
     serviceWorker: {
       getRegistrations: async () => [
-        { active: { scriptURL: 'https://beavermoney.app/sw.js' }, unregister },
+        { active: { scriptURL: 'https://corgimoney.com/sw.js' }, unregister },
         {
-          active: { scriptURL: 'https://beavermoney.app/other.js' },
+          active: { scriptURL: 'https://corgimoney.com/other.js' },
           unregister: unrelated,
         },
       ],

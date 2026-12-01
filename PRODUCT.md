@@ -6,7 +6,7 @@ product
 
 ## Users
 
-Beaver Money is built for people who track their finances **manually, on purpose**. Logging every transaction by hand is the feature, not the friction. The act of typing it in is what creates awareness; auto-importing from Plaid would defeat the point.
+Corgi Money is built for people who track their finances **manually, on purpose**. Logging every transaction by hand is the feature, not the friction. The act of typing it in is what creates awareness; auto-importing from Plaid would defeat the point.
 
 Three concentric audiences:
 
@@ -38,13 +38,13 @@ Existing capabilities (already shipped) include household management, transactio
 - **Precise**: numbers are the substance; never round them away, never decorate them. Every alignment, every column, every decimal place is intentional.
 - **Transparent**: open-source ethos shows up in the interface. No dark patterns, no hidden state, no "premium" gates. What you see is the whole product.
 
-Tone of voice: direct, matter-of-fact, occasionally dry. The beaver/dam metaphor exists ("Log your transactions. Build your dam.") but stays understated; never folksy, never anthropomorphic past the logo. We're a tool, not a mascot.
+Tone of voice: direct, matter-of-fact, occasionally dry. The corgi mascot stays understated; never folksy, never anthropomorphic past the logo. We're a tool, not a mascot.
 
 Lineage we'd be proud to sit beside: Linear, Stripe Dashboard, Raycast, Tailscale, Notion, Obsidian, Beancount/Ledger, YNAB, and the current generation of polished personal-finance managers (Monarch, Copilot, Lunch Money). Manual-first like Beancount, calm and dense like Stripe, keyboard-first like Linear, document-feeling like Notion.
 
 ## Anti-references
 
-What Beaver Money is **not**:
+What Corgi Money is **not**:
 
 - **Auto-aggregator dashboards** (Mint, Plaid-driven Copilot configurations, anything that pulls transactions for you). The whole product is built against this premise. The interface should never imply auto-import is "coming soon" or that manual entry is a fallback.
 - **Gradient-led visuals**. No `background-clip: text` gradient headlines, no gradient cards, no gradient hero metric. Solid colors, weight contrast, scale contrast. Color is semantic (chart roles, destructive, primary), not decorative.
@@ -55,7 +55,7 @@ What Beaver Money is **not**:
 
 ## Design Principles
 
-1. **Manual is the feature, not the friction.** Every interaction around logging (transaction entry, lot creation, category assignment) should feel like the most respected path in the app, not a tedious one. Speed, keyboard, defaults, recall. The tagline `Build your dam` is operational, not decorative.
+1. **Manual is the feature, not the friction.** Every interaction around logging (transaction entry, lot creation, category assignment) should feel like the most respected path in the app, not a tedious one. Speed, keyboard, defaults, recall. The tagline `Know where your money goes` is operational, not decorative.
 
 2. **Numbers first, chrome last.** Tabular density is a feature, not a problem to hide behind cards. Align decimals, monospace numerics where useful, vary spacing for rhythm rather than wrapping every figure in a container. The user came to read totals; deliver totals.
 

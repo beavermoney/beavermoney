@@ -7,9 +7,9 @@ import (
 	"strings"
 	"time"
 
-	"beavermoney.app/ent/household"
-	"beavermoney.app/ent/householdcurrency"
-	"beavermoney.app/ent/householdrate"
+	"corgimoney.com/ent/household"
+	"corgimoney.com/ent/householdcurrency"
+	"corgimoney.com/ent/householdrate"
 	"entgo.io/ent"
 	"entgo.io/ent/dialect/sql"
 	"github.com/shopspring/decimal"

@@ -8,10 +8,10 @@ package gql
 import (
 	"context"
 
-	"beavermoney.app/ent"
-	"beavermoney.app/ent/userhousehold"
-	"beavermoney.app/gql/model"
-	"beavermoney.app/internal/contextkeys"
+	"corgimoney.com/ent"
+	"corgimoney.com/ent/userhousehold"
+	"corgimoney.com/gql/model"
+	"corgimoney.com/internal/contextkeys"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/trace"
 )

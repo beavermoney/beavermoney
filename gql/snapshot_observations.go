@@ -7,10 +7,10 @@ import (
 	"strings"
 	"time"
 
-	"beavermoney.app/ent"
-	"beavermoney.app/ent/snapshotaccount"
-	"beavermoney.app/ent/snapshotinvestment"
-	"beavermoney.app/gql/model"
+	"corgimoney.com/ent"
+	"corgimoney.com/ent/snapshotaccount"
+	"corgimoney.com/ent/snapshotinvestment"
+	"corgimoney.com/gql/model"
 	"entgo.io/ent/dialect/sql"
 	"github.com/shopspring/decimal"
 )

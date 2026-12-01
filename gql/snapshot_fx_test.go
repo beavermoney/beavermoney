@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"beavermoney.app/ent"
-	"beavermoney.app/ent/snapshotrate"
-	"beavermoney.app/internal/frankfurter"
+	"corgimoney.com/ent"
+	"corgimoney.com/ent/snapshotrate"
+	"corgimoney.com/internal/frankfurter"
 	"github.com/shopspring/decimal"
 )
 

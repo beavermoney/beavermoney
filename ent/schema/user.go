@@ -1,8 +1,8 @@
 package schema
 
 import (
-	"beavermoney.app/ent/privacy"
-	"beavermoney.app/ent/rules"
+	"corgimoney.com/ent/privacy"
+	"corgimoney.com/ent/rules"
 	"entgo.io/contrib/entgql"
 	"entgo.io/ent"
 	"entgo.io/ent/schema"

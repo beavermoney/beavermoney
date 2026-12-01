@@ -46,7 +46,7 @@ function App() {
                 <Trans>
                   Know your money.
                   <br />
-                  Build your dam.
+                  Know where your money goes.
                 </Trans>
               </Heading>
               <Text as="p" color="secondary">
@@ -235,15 +235,15 @@ function App() {
             </Heading>
             <Text as="p" color="secondary">
               <Trans>
-                Use Beaver Money for your everyday finances, or host it
-                yourself. The code is open, and the choice is yours.
+                Use Corgi Money for your everyday finances, or host it yourself.
+                The code is open, and the choice is yours.
               </Trans>
             </Text>
           </Stack>
           <Stack direction="vertical" gap={4} align="start">
             <Button
               href="/login"
-              label={t`Build your dam`}
+              label={t`Get started`}
               variant="primary"
               size="lg"
             />
@@ -258,7 +258,7 @@ function App() {
           <Trans>Built with care. Built for clarity.</Trans>
         </Text>
         <Text type="supporting" color="secondary">
-          © {new Date().getFullYear()} Beaver Money
+          © {new Date().getFullYear()} Corgi Money
         </Text>
       </footer>
     </Stack>

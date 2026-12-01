@@ -204,7 +204,7 @@ function NewHouseholdForm() {
             <AstryxIcon icon={SparklesIcon} strokeWidth={2} />
           </Stack>
           <Text as="p" display="block" color="secondary">
-            <Trans>New to Beaver Money?</Trans>
+            <Trans>New to Corgi Money?</Trans>
             <br />
             <Text type="label">
               <Trans>Try it with sample data first.</Trans>

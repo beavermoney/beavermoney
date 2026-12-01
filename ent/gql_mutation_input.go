@@ -5,10 +5,10 @@ package ent
 import (
 	"time"
 
-	"beavermoney.app/ent/account"
-	"beavermoney.app/ent/investment"
-	"beavermoney.app/ent/recurringsubscription"
-	"beavermoney.app/ent/transactioncategory"
+	"corgimoney.com/ent/account"
+	"corgimoney.com/ent/investment"
+	"corgimoney.com/ent/recurringsubscription"
+	"corgimoney.com/ent/transactioncategory"
 	"github.com/shopspring/decimal"
 )
 

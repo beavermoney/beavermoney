@@ -1,7 +1,7 @@
 package auth
 
 import (
-	"beavermoney.app/cmd/server/config"
+	"corgimoney.com/cmd/server/config"
 	"github.com/go-chi/jwtauth/v5"
 	"github.com/gorilla/sessions"
 	"github.com/markbates/goth"

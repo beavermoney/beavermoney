@@ -9,7 +9,7 @@ import (
 	"context"
 	"fmt"
 
-	"beavermoney.app/ent"
+	"corgimoney.com/ent"
 	"entgo.io/contrib/entgql"
 )
 

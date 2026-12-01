@@ -7,8 +7,8 @@ import (
 	"errors"
 	"fmt"
 
-	"beavermoney.app/ent/predicate"
-	"beavermoney.app/ent/snapshotinvestment"
+	"corgimoney.com/ent/predicate"
+	"corgimoney.com/ent/snapshotinvestment"
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"

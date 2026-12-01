@@ -7,7 +7,7 @@ import (
 	"log/slog"
 	"os"
 
-	"beavermoney.app/cmd/server/database"
+	"corgimoney.com/cmd/server/database"
 	"github.com/golang-migrate/migrate/v4"
 	"github.com/golang-migrate/migrate/v4/database/postgres"
 )

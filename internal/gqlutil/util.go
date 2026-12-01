@@ -4,7 +4,7 @@ import (
 	"encoding/base64"
 	"fmt"
 
-	"beavermoney.app/ent"
+	"corgimoney.com/ent"
 )
 
 func EncodeCursor(id int) ent.Cursor {

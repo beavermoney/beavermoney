@@ -1,7 +1,7 @@
 package schema
 
 import (
-	householdmixin "beavermoney.app/ent/schema/mixin"
+	householdmixin "corgimoney.com/ent/schema/mixin"
 	"entgo.io/contrib/entgql"
 	"entgo.io/ent"
 	"entgo.io/ent/dialect"

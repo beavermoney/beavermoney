@@ -19,21 +19,21 @@ import (
 
 	"github.com/charmbracelet/log"
 
-	_ "beavermoney.app/ent/runtime"
-	"beavermoney.app/gql"
+	_ "corgimoney.com/ent/runtime"
+	"corgimoney.com/gql"
 	"github.com/go-chi/httprate"
 
-	"beavermoney.app/cmd/server/auth"
-	"beavermoney.app/cmd/server/config"
-	"beavermoney.app/cmd/server/database"
-	"beavermoney.app/ent"
-	"beavermoney.app/ent/user"
-	"beavermoney.app/ent/userkey"
-	"beavermoney.app/internal/contextkeys"
-	"beavermoney.app/internal/frankfurter"
-	"beavermoney.app/internal/market/crypto"
-	"beavermoney.app/internal/market/stock"
-	"beavermoney.app/internal/seed"
+	"corgimoney.com/cmd/server/auth"
+	"corgimoney.com/cmd/server/config"
+	"corgimoney.com/cmd/server/database"
+	"corgimoney.com/ent"
+	"corgimoney.com/ent/user"
+	"corgimoney.com/ent/userkey"
+	"corgimoney.com/internal/contextkeys"
+	"corgimoney.com/internal/frankfurter"
+	"corgimoney.com/internal/market/crypto"
+	"corgimoney.com/internal/market/stock"
+	"corgimoney.com/internal/seed"
 	"entgo.io/contrib/entgql"
 	entsql "entgo.io/ent/dialect/sql"
 	"github.com/99designs/gqlgen/graphql/playground"
@@ -273,7 +273,7 @@ func main() {
 			stockClient,
 			cryptoClient,
 			meter,
-			otel.Tracer("beavermoney-server"),
+			otel.Tracer("corgimoney-server"),
 		),
 	)
 	gqlHandler.Use(entgql.Transactioner{TxOpener: entClient})
@@ -327,6 +327,7 @@ func main() {
 			}
 
 			if !cfg.IsProd && p == "local" {
+				// Keep the existing seed identity until its stored email is migrated.
 				// Bypass required: dev-only login shortcut runs before any JWT
 				// is issued, so there is no UserIDKey/HouseholdIDKey for
 				// FilterMeOrCoMember to use.

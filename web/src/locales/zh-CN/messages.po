@@ -467,14 +467,6 @@ msgid "Bring your accounts together."
 msgstr "所有账户，一目了然。"
 
 #: src/routes/index.tsx
-msgid "Build your dam"
-msgstr "开始筑坝"
-
-#: src/routes/login.index.tsx
-msgid "Build your dam, day by day."
-msgstr "日积月累，筑起你的水坝。"
-
-#: src/routes/index.tsx
 #: src/routes/login.index.tsx
 msgid "Built with care. Built for clarity."
 msgstr "用心打造，让每一笔更清楚。"
@@ -1452,9 +1444,13 @@ msgstr "保留回顾"
 msgid "Keep track of the everyday. See how it all adds up. A thoughtful place for your personal and household finances."
 msgstr "记录日常点滴，看清收支全貌。用心管理你和家人的每一笔钱。"
 
+#: src/routes/login.index.tsx
+msgid "Know where your money goes, day by day."
+msgstr "每天记录，看清收支。"
+
 #: src/routes/index.tsx
-msgid "Know your money.<0/>Build your dam."
-msgstr "看清收支，<0/>筑起水坝。"
+msgid "Know your money.<0/>Know where your money goes."
+msgstr "了解你的财务，<0/>看清每一笔钱的去向。"
 
 #: src/components/language-selector.tsx
 msgid "Language"
@@ -1822,8 +1818,8 @@ msgid "New Subscription"
 msgstr "新建订阅"
 
 #: src/routes/_user/household/new.tsx
-msgid "New to Beaver Money?"
-msgstr "初次使用 Beaver Money？"
+msgid "New to Corgi Money?"
+msgstr "初次使用 Corgi Money？"
 
 #: src/components/transaction-composer/transaction-entry-surface.tsx
 #: src/routes/_user/household/$householdId/transactions/new.tsx
@@ -2970,8 +2966,8 @@ msgid "Updating date range"
 msgstr "正在更新日期范围"
 
 #: src/routes/index.tsx
-msgid "Use Beaver Money for your everyday finances, or host it yourself. The code is open, and the choice is yours."
-msgstr "用 Beaver Money 管理日常财务，也可以自行部署。代码开放，选择由你。"
+msgid "Use Corgi Money for your everyday finances, or host it yourself. The code is open, and the choice is yours."
+msgstr "用 Corgi Money 管理日常财务，也可以自行部署。代码开放，选择由你。"
 
 #: src/components/review-journal.tsx
 msgid "Value unavailable"

@@ -3,8 +3,8 @@ package seed
 import (
 	"context"
 
-	"beavermoney.app/ent"
-	"beavermoney.app/ent/transactioncategory"
+	"corgimoney.com/ent"
+	"corgimoney.com/ent/transactioncategory"
 )
 
 // DefaultCategory extends CreateTransactionCategoryInput with IsImmutable flag.

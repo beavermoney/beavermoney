@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"beavermoney.app/gql"
+	"corgimoney.com/gql"
 	"github.com/99designs/gqlgen/graphql"
 )
 

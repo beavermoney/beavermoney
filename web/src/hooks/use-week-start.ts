@@ -1,8 +1,8 @@
 import { useSyncExternalStore } from 'react'
 
 export type WeekStart = 0 | 1 | 2 | 3 | 4 | 5 | 6
-const key = 'beaver-week-start'
-const event = 'beaver-week-start-change'
+const key = 'corgi-week-start'
+const event = 'corgi-week-start-change'
 function read(): WeekStart {
   const value = Number(localStorage.getItem(key))
   return Number.isInteger(value) && value >= 0 && value <= 6

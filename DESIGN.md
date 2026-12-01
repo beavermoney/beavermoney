@@ -1,4 +1,4 @@
-# Beaver Money design system
+# Corgi Money design system
 
 Use Astryx with its default neutral theme. Component typography, colors, spacing, shape, focus states, elevation, and motion come from the library without a custom brand skin.
 

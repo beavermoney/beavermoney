@@ -3,10 +3,10 @@ package gql
 import (
 	"log/slog"
 
-	"beavermoney.app/ent"
-	"beavermoney.app/internal/frankfurter"
-	"beavermoney.app/internal/market/crypto"
-	"beavermoney.app/internal/market/stock"
+	"corgimoney.com/ent"
+	"corgimoney.com/internal/frankfurter"
+	"corgimoney.com/internal/market/crypto"
+	"corgimoney.com/internal/market/stock"
 	"github.com/99designs/gqlgen/graphql"
 	"github.com/getsentry/sentry-go"
 	"go.opentelemetry.io/otel/trace"

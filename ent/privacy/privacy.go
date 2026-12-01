@@ -5,7 +5,7 @@ package privacy
 import (
 	"context"
 
-	"beavermoney.app/ent"
+	"corgimoney.com/ent"
 
 	"entgo.io/ent/entql"
 	"entgo.io/ent/privacy"

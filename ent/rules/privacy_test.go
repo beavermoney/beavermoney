@@ -5,9 +5,9 @@ import (
 	"errors"
 	"testing"
 
-	"beavermoney.app/ent/predicate"
-	"beavermoney.app/ent/privacy"
-	"beavermoney.app/internal/contextkeys"
+	"corgimoney.com/ent/predicate"
+	"corgimoney.com/ent/privacy"
+	"corgimoney.com/internal/contextkeys"
 	"entgo.io/ent/entql"
 )
 

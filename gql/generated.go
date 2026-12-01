@@ -13,14 +13,14 @@ import (
 	"sync/atomic"
 	"time"
 
-	"beavermoney.app/ent"
-	"beavermoney.app/ent/account"
-	"beavermoney.app/ent/investment"
-	"beavermoney.app/ent/recurringsubscription"
-	"beavermoney.app/ent/transactioncategory"
-	"beavermoney.app/ent/userhousehold"
-	"beavermoney.app/ent/userkey"
-	"beavermoney.app/gql/model"
+	"corgimoney.com/ent"
+	"corgimoney.com/ent/account"
+	"corgimoney.com/ent/investment"
+	"corgimoney.com/ent/recurringsubscription"
+	"corgimoney.com/ent/transactioncategory"
+	"corgimoney.com/ent/userhousehold"
+	"corgimoney.com/ent/userkey"
+	"corgimoney.com/gql/model"
 	"entgo.io/contrib/entgql"
 	"github.com/99designs/gqlgen/graphql"
 	"github.com/99designs/gqlgen/graphql/introspection"
@@ -5695,7 +5695,7 @@ func (ec *executionContext) field_Household_accounts_args(ctx context.Context, r
 	args["last"] = arg3
 	arg4, err := graphql.ProcessArgField(ctx, rawArgs, "where",
 		func(ctx context.Context, v any) (*ent.AccountWhereInput, error) {
-			return ec.unmarshalOAccountWhereInput2ᚖbeavermoneyᚗappᚋentᚐAccountWhereInput(ctx, v)
+			return ec.unmarshalOAccountWhereInput2ᚖcorgimoneyᚗcomᚋentᚐAccountWhereInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -5709,7 +5709,7 @@ func (ec *executionContext) field_Household_financialReport_args(ctx context.Con
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "period",
 		func(ctx context.Context, v any) (model.TimePeriodInput, error) {
-			return ec.unmarshalNTimePeriodInput2beavermoneyᚗappᚋgqlᚋmodelᚐTimePeriodInput(ctx, v)
+			return ec.unmarshalNTimePeriodInput2corgimoneyᚗcomᚋgqlᚋmodelᚐTimePeriodInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -5763,7 +5763,7 @@ func (ec *executionContext) field_Household_investmentLots_args(ctx context.Cont
 	args["last"] = arg3
 	arg4, err := graphql.ProcessArgField(ctx, rawArgs, "where",
 		func(ctx context.Context, v any) (*ent.InvestmentLotWhereInput, error) {
-			return ec.unmarshalOInvestmentLotWhereInput2ᚖbeavermoneyᚗappᚋentᚐInvestmentLotWhereInput(ctx, v)
+			return ec.unmarshalOInvestmentLotWhereInput2ᚖcorgimoneyᚗcomᚋentᚐInvestmentLotWhereInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -5809,7 +5809,7 @@ func (ec *executionContext) field_Household_investments_args(ctx context.Context
 	args["last"] = arg3
 	arg4, err := graphql.ProcessArgField(ctx, rawArgs, "where",
 		func(ctx context.Context, v any) (*ent.InvestmentWhereInput, error) {
-			return ec.unmarshalOInvestmentWhereInput2ᚖbeavermoneyᚗappᚋentᚐInvestmentWhereInput(ctx, v)
+			return ec.unmarshalOInvestmentWhereInput2ᚖcorgimoneyᚗcomᚋentᚐInvestmentWhereInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -5823,7 +5823,7 @@ func (ec *executionContext) field_Household_merchantInsights_args(ctx context.Co
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "period",
 		func(ctx context.Context, v any) (model.TimePeriodInput, error) {
-			return ec.unmarshalNTimePeriodInput2beavermoneyᚗappᚋgqlᚋmodelᚐTimePeriodInput(ctx, v)
+			return ec.unmarshalNTimePeriodInput2corgimoneyᚗcomᚋgqlᚋmodelᚐTimePeriodInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -5899,7 +5899,7 @@ func (ec *executionContext) field_Household_merchants_args(ctx context.Context, 
 	args["last"] = arg3
 	arg4, err := graphql.ProcessArgField(ctx, rawArgs, "where",
 		func(ctx context.Context, v any) (*ent.MerchantWhereInput, error) {
-			return ec.unmarshalOMerchantWhereInput2ᚖbeavermoneyᚗappᚋentᚐMerchantWhereInput(ctx, v)
+			return ec.unmarshalOMerchantWhereInput2ᚖcorgimoneyᚗcomᚋentᚐMerchantWhereInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -5945,7 +5945,7 @@ func (ec *executionContext) field_Household_recurringSubscriptions_args(ctx cont
 	args["last"] = arg3
 	arg4, err := graphql.ProcessArgField(ctx, rawArgs, "where",
 		func(ctx context.Context, v any) (*ent.RecurringSubscriptionWhereInput, error) {
-			return ec.unmarshalORecurringSubscriptionWhereInput2ᚖbeavermoneyᚗappᚋentᚐRecurringSubscriptionWhereInput(ctx, v)
+			return ec.unmarshalORecurringSubscriptionWhereInput2ᚖcorgimoneyᚗcomᚋentᚐRecurringSubscriptionWhereInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -5991,7 +5991,7 @@ func (ec *executionContext) field_Household_snapshotEntries_args(ctx context.Con
 	args["last"] = arg3
 	arg4, err := graphql.ProcessArgField(ctx, rawArgs, "where",
 		func(ctx context.Context, v any) (*ent.SnapshotEntryWhereInput, error) {
-			return ec.unmarshalOSnapshotEntryWhereInput2ᚖbeavermoneyᚗappᚋentᚐSnapshotEntryWhereInput(ctx, v)
+			return ec.unmarshalOSnapshotEntryWhereInput2ᚖcorgimoneyᚗcomᚋentᚐSnapshotEntryWhereInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6037,7 +6037,7 @@ func (ec *executionContext) field_Household_snapshotRates_args(ctx context.Conte
 	args["last"] = arg3
 	arg4, err := graphql.ProcessArgField(ctx, rawArgs, "where",
 		func(ctx context.Context, v any) (*ent.SnapshotRateWhereInput, error) {
-			return ec.unmarshalOSnapshotRateWhereInput2ᚖbeavermoneyᚗappᚋentᚐSnapshotRateWhereInput(ctx, v)
+			return ec.unmarshalOSnapshotRateWhereInput2ᚖcorgimoneyᚗcomᚋentᚐSnapshotRateWhereInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6083,7 +6083,7 @@ func (ec *executionContext) field_Household_snapshots_args(ctx context.Context, 
 	args["last"] = arg3
 	arg4, err := graphql.ProcessArgField(ctx, rawArgs, "where",
 		func(ctx context.Context, v any) (*ent.SnapshotWhereInput, error) {
-			return ec.unmarshalOSnapshotWhereInput2ᚖbeavermoneyᚗappᚋentᚐSnapshotWhereInput(ctx, v)
+			return ec.unmarshalOSnapshotWhereInput2ᚖcorgimoneyᚗcomᚋentᚐSnapshotWhereInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6129,7 +6129,7 @@ func (ec *executionContext) field_Household_transactionCategories_args(ctx conte
 	args["last"] = arg3
 	arg4, err := graphql.ProcessArgField(ctx, rawArgs, "where",
 		func(ctx context.Context, v any) (*ent.TransactionCategoryWhereInput, error) {
-			return ec.unmarshalOTransactionCategoryWhereInput2ᚖbeavermoneyᚗappᚋentᚐTransactionCategoryWhereInput(ctx, v)
+			return ec.unmarshalOTransactionCategoryWhereInput2ᚖcorgimoneyᚗcomᚋentᚐTransactionCategoryWhereInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6175,7 +6175,7 @@ func (ec *executionContext) field_Household_transactionEntries_args(ctx context.
 	args["last"] = arg3
 	arg4, err := graphql.ProcessArgField(ctx, rawArgs, "where",
 		func(ctx context.Context, v any) (*ent.TransactionEntryWhereInput, error) {
-			return ec.unmarshalOTransactionEntryWhereInput2ᚖbeavermoneyᚗappᚋentᚐTransactionEntryWhereInput(ctx, v)
+			return ec.unmarshalOTransactionEntryWhereInput2ᚖcorgimoneyᚗcomᚋentᚐTransactionEntryWhereInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6221,7 +6221,7 @@ func (ec *executionContext) field_Household_transactions_args(ctx context.Contex
 	args["last"] = arg3
 	arg4, err := graphql.ProcessArgField(ctx, rawArgs, "orderBy",
 		func(ctx context.Context, v any) (*ent.TransactionOrder, error) {
-			return ec.unmarshalOTransactionOrder2ᚖbeavermoneyᚗappᚋentᚐTransactionOrder(ctx, v)
+			return ec.unmarshalOTransactionOrder2ᚖcorgimoneyᚗcomᚋentᚐTransactionOrder(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6229,7 +6229,7 @@ func (ec *executionContext) field_Household_transactions_args(ctx context.Contex
 	args["orderBy"] = arg4
 	arg5, err := graphql.ProcessArgField(ctx, rawArgs, "where",
 		func(ctx context.Context, v any) (*ent.TransactionWhereInput, error) {
-			return ec.unmarshalOTransactionWhereInput2ᚖbeavermoneyᚗappᚋentᚐTransactionWhereInput(ctx, v)
+			return ec.unmarshalOTransactionWhereInput2ᚖcorgimoneyᚗcomᚋentᚐTransactionWhereInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6243,7 +6243,7 @@ func (ec *executionContext) field_Merchant_insights_args(ctx context.Context, ra
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "period",
 		func(ctx context.Context, v any) (model.TimePeriodInput, error) {
-			return ec.unmarshalNTimePeriodInput2beavermoneyᚗappᚋgqlᚋmodelᚐTimePeriodInput(ctx, v)
+			return ec.unmarshalNTimePeriodInput2corgimoneyᚗcomᚋgqlᚋmodelᚐTimePeriodInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6297,7 +6297,7 @@ func (ec *executionContext) field_Merchant_transactions_args(ctx context.Context
 	args["last"] = arg3
 	arg4, err := graphql.ProcessArgField(ctx, rawArgs, "orderBy",
 		func(ctx context.Context, v any) (*ent.TransactionOrder, error) {
-			return ec.unmarshalOTransactionOrder2ᚖbeavermoneyᚗappᚋentᚐTransactionOrder(ctx, v)
+			return ec.unmarshalOTransactionOrder2ᚖcorgimoneyᚗcomᚋentᚐTransactionOrder(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6305,7 +6305,7 @@ func (ec *executionContext) field_Merchant_transactions_args(ctx context.Context
 	args["orderBy"] = arg4
 	arg5, err := graphql.ProcessArgField(ctx, rawArgs, "where",
 		func(ctx context.Context, v any) (*ent.TransactionWhereInput, error) {
-			return ec.unmarshalOTransactionWhereInput2ᚖbeavermoneyᚗappᚋentᚐTransactionWhereInput(ctx, v)
+			return ec.unmarshalOTransactionWhereInput2ᚖcorgimoneyᚗcomᚋentᚐTransactionWhereInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6319,7 +6319,7 @@ func (ec *executionContext) field_Mutation_addHouseholdUser_args(ctx context.Con
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (model.AddHouseholdUserInput, error) {
-			return ec.unmarshalNAddHouseholdUserInput2beavermoneyᚗappᚋgqlᚋmodelᚐAddHouseholdUserInput(ctx, v)
+			return ec.unmarshalNAddHouseholdUserInput2corgimoneyᚗcomᚋgqlᚋmodelᚐAddHouseholdUserInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6361,7 +6361,7 @@ func (ec *executionContext) field_Mutation_buyInvestment_args(ctx context.Contex
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (model.BuyInvestmentInputCustom, error) {
-			return ec.unmarshalNBuyInvestmentInputCustom2beavermoneyᚗappᚋgqlᚋmodelᚐBuyInvestmentInputCustom(ctx, v)
+			return ec.unmarshalNBuyInvestmentInputCustom2corgimoneyᚗcomᚋgqlᚋmodelᚐBuyInvestmentInputCustom(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6413,7 +6413,7 @@ func (ec *executionContext) field_Mutation_createAccount_args(ctx context.Contex
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (ent.CreateAccountInput, error) {
-			return ec.unmarshalNCreateAccountInput2beavermoneyᚗappᚋentᚐCreateAccountInput(ctx, v)
+			return ec.unmarshalNCreateAccountInput2corgimoneyᚗcomᚋentᚐCreateAccountInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6427,7 +6427,7 @@ func (ec *executionContext) field_Mutation_createExpense_args(ctx context.Contex
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (model.CreateExpenseInputCustom, error) {
-			return ec.unmarshalNCreateExpenseInputCustom2beavermoneyᚗappᚋgqlᚋmodelᚐCreateExpenseInputCustom(ctx, v)
+			return ec.unmarshalNCreateExpenseInputCustom2corgimoneyᚗcomᚋgqlᚋmodelᚐCreateExpenseInputCustom(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6441,7 +6441,7 @@ func (ec *executionContext) field_Mutation_createHouseholdCurrency_args(ctx cont
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (ent.CreateHouseholdCurrencyInput, error) {
-			return ec.unmarshalNCreateHouseholdCurrencyInput2beavermoneyᚗappᚋentᚐCreateHouseholdCurrencyInput(ctx, v)
+			return ec.unmarshalNCreateHouseholdCurrencyInput2corgimoneyᚗcomᚋentᚐCreateHouseholdCurrencyInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6455,7 +6455,7 @@ func (ec *executionContext) field_Mutation_createHousehold_args(ctx context.Cont
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (model.CreateHouseholdInputCustom, error) {
-			return ec.unmarshalNCreateHouseholdInputCustom2beavermoneyᚗappᚋgqlᚋmodelᚐCreateHouseholdInputCustom(ctx, v)
+			return ec.unmarshalNCreateHouseholdInputCustom2corgimoneyᚗcomᚋgqlᚋmodelᚐCreateHouseholdInputCustom(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6469,7 +6469,7 @@ func (ec *executionContext) field_Mutation_createIncome_args(ctx context.Context
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (model.CreateIncomeInputCustom, error) {
-			return ec.unmarshalNCreateIncomeInputCustom2beavermoneyᚗappᚋgqlᚋmodelᚐCreateIncomeInputCustom(ctx, v)
+			return ec.unmarshalNCreateIncomeInputCustom2corgimoneyᚗcomᚋgqlᚋmodelᚐCreateIncomeInputCustom(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6483,7 +6483,7 @@ func (ec *executionContext) field_Mutation_createInvestment_args(ctx context.Con
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (model.CreateInvestmentInputCustom, error) {
-			return ec.unmarshalNCreateInvestmentInputCustom2beavermoneyᚗappᚋgqlᚋmodelᚐCreateInvestmentInputCustom(ctx, v)
+			return ec.unmarshalNCreateInvestmentInputCustom2corgimoneyᚗcomᚋgqlᚋmodelᚐCreateInvestmentInputCustom(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6519,7 +6519,7 @@ func (ec *executionContext) field_Mutation_createRecurringSubscription_args(ctx 
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (ent.CreateRecurringSubscriptionInput, error) {
-			return ec.unmarshalNCreateRecurringSubscriptionInput2beavermoneyᚗappᚋentᚐCreateRecurringSubscriptionInput(ctx, v)
+			return ec.unmarshalNCreateRecurringSubscriptionInput2corgimoneyᚗcomᚋentᚐCreateRecurringSubscriptionInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6533,7 +6533,7 @@ func (ec *executionContext) field_Mutation_createSnapshot_args(ctx context.Conte
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (ent.CreateSnapshotInput, error) {
-			return ec.unmarshalNCreateSnapshotInput2beavermoneyᚗappᚋentᚐCreateSnapshotInput(ctx, v)
+			return ec.unmarshalNCreateSnapshotInput2corgimoneyᚗcomᚋentᚐCreateSnapshotInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6541,7 +6541,7 @@ func (ec *executionContext) field_Mutation_createSnapshot_args(ctx context.Conte
 	args["input"] = arg0
 	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "expectedRevisions",
 		func(ctx context.Context, v any) ([]*model.ReviewAccountVersion, error) {
-			return ec.unmarshalOReviewAccountVersion2ᚕᚖbeavermoneyᚗappᚋgqlᚋmodelᚐReviewAccountVersionᚄ(ctx, v)
+			return ec.unmarshalOReviewAccountVersion2ᚕᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐReviewAccountVersionᚄ(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6555,7 +6555,7 @@ func (ec *executionContext) field_Mutation_createTransactionCategory_args(ctx co
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (ent.CreateTransactionCategoryInput, error) {
-			return ec.unmarshalNCreateTransactionCategoryInput2beavermoneyᚗappᚋentᚐCreateTransactionCategoryInput(ctx, v)
+			return ec.unmarshalNCreateTransactionCategoryInput2corgimoneyᚗcomᚋentᚐCreateTransactionCategoryInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6569,7 +6569,7 @@ func (ec *executionContext) field_Mutation_createTransfer_args(ctx context.Conte
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (model.CreateTransferInputCustom, error) {
-			return ec.unmarshalNCreateTransferInputCustom2beavermoneyᚗappᚋgqlᚋmodelᚐCreateTransferInputCustom(ctx, v)
+			return ec.unmarshalNCreateTransferInputCustom2corgimoneyᚗcomᚋgqlᚋmodelᚐCreateTransferInputCustom(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6703,7 +6703,7 @@ func (ec *executionContext) field_Mutation_moveInvestment_args(ctx context.Conte
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (model.MoveInvestmentInputCustom, error) {
-			return ec.unmarshalNMoveInvestmentInputCustom2beavermoneyᚗappᚋgqlᚋmodelᚐMoveInvestmentInputCustom(ctx, v)
+			return ec.unmarshalNMoveInvestmentInputCustom2corgimoneyᚗcomᚋgqlᚋmodelᚐMoveInvestmentInputCustom(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6731,7 +6731,7 @@ func (ec *executionContext) field_Mutation_sellInvestment_args(ctx context.Conte
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (model.SellInvestmentInputCustom, error) {
-			return ec.unmarshalNSellInvestmentInputCustom2beavermoneyᚗappᚋgqlᚋmodelᚐSellInvestmentInputCustom(ctx, v)
+			return ec.unmarshalNSellInvestmentInputCustom2corgimoneyᚗcomᚋgqlᚋmodelᚐSellInvestmentInputCustom(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6781,7 +6781,7 @@ func (ec *executionContext) field_Mutation_updateAccount_args(ctx context.Contex
 	args["id"] = arg0
 	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (ent.UpdateAccountInput, error) {
-			return ec.unmarshalNUpdateAccountInput2beavermoneyᚗappᚋentᚐUpdateAccountInput(ctx, v)
+			return ec.unmarshalNUpdateAccountInput2corgimoneyᚗcomᚋentᚐUpdateAccountInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6803,7 +6803,7 @@ func (ec *executionContext) field_Mutation_updateHouseholdCurrency_args(ctx cont
 	args["id"] = arg0
 	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (ent.UpdateHouseholdCurrencyInput, error) {
-			return ec.unmarshalNUpdateHouseholdCurrencyInput2beavermoneyᚗappᚋentᚐUpdateHouseholdCurrencyInput(ctx, v)
+			return ec.unmarshalNUpdateHouseholdCurrencyInput2corgimoneyᚗcomᚋentᚐUpdateHouseholdCurrencyInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6825,7 +6825,7 @@ func (ec *executionContext) field_Mutation_updateHouseholdUserRole_args(ctx cont
 	args["id"] = arg0
 	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "role",
 		func(ctx context.Context, v any) (userhousehold.Role, error) {
-			return ec.unmarshalNUserHouseholdRole2beavermoneyᚗappᚋentᚋuserhouseholdᚐRole(ctx, v)
+			return ec.unmarshalNUserHouseholdRole2corgimoneyᚗcomᚋentᚋuserhouseholdᚐRole(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6847,7 +6847,7 @@ func (ec *executionContext) field_Mutation_updateHousehold_args(ctx context.Cont
 	args["id"] = arg0
 	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (ent.UpdateHouseholdInput, error) {
-			return ec.unmarshalNUpdateHouseholdInput2beavermoneyᚗappᚋentᚐUpdateHouseholdInput(ctx, v)
+			return ec.unmarshalNUpdateHouseholdInput2corgimoneyᚗcomᚋentᚐUpdateHouseholdInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6869,7 +6869,7 @@ func (ec *executionContext) field_Mutation_updateInvestmentLot_args(ctx context.
 	args["id"] = arg0
 	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (ent.UpdateInvestmentLotInput, error) {
-			return ec.unmarshalNUpdateInvestmentLotInput2beavermoneyᚗappᚋentᚐUpdateInvestmentLotInput(ctx, v)
+			return ec.unmarshalNUpdateInvestmentLotInput2corgimoneyᚗcomᚋentᚐUpdateInvestmentLotInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6929,7 +6929,7 @@ func (ec *executionContext) field_Mutation_updateRecurringSubscription_args(ctx 
 	args["id"] = arg0
 	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (ent.UpdateRecurringSubscriptionInput, error) {
-			return ec.unmarshalNUpdateRecurringSubscriptionInput2beavermoneyᚗappᚋentᚐUpdateRecurringSubscriptionInput(ctx, v)
+			return ec.unmarshalNUpdateRecurringSubscriptionInput2corgimoneyᚗcomᚋentᚐUpdateRecurringSubscriptionInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6951,7 +6951,7 @@ func (ec *executionContext) field_Mutation_updateSnapshot_args(ctx context.Conte
 	args["id"] = arg0
 	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (ent.UpdateSnapshotInput, error) {
-			return ec.unmarshalNUpdateSnapshotInput2beavermoneyᚗappᚋentᚐUpdateSnapshotInput(ctx, v)
+			return ec.unmarshalNUpdateSnapshotInput2corgimoneyᚗcomᚋentᚐUpdateSnapshotInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6973,7 +6973,7 @@ func (ec *executionContext) field_Mutation_updateTransactionCategory_args(ctx co
 	args["id"] = arg0
 	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (ent.UpdateTransactionCategoryInput, error) {
-			return ec.unmarshalNUpdateTransactionCategoryInput2beavermoneyᚗappᚋentᚐUpdateTransactionCategoryInput(ctx, v)
+			return ec.unmarshalNUpdateTransactionCategoryInput2corgimoneyᚗcomᚋentᚐUpdateTransactionCategoryInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -6995,7 +6995,7 @@ func (ec *executionContext) field_Mutation_updateTransactionEntry_args(ctx conte
 	args["id"] = arg0
 	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (ent.UpdateTransactionEntryInput, error) {
-			return ec.unmarshalNUpdateTransactionEntryInput2beavermoneyᚗappᚋentᚐUpdateTransactionEntryInput(ctx, v)
+			return ec.unmarshalNUpdateTransactionEntryInput2corgimoneyᚗcomᚋentᚐUpdateTransactionEntryInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -7017,7 +7017,7 @@ func (ec *executionContext) field_Mutation_updateTransaction_args(ctx context.Co
 	args["id"] = arg0
 	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
 		func(ctx context.Context, v any) (ent.UpdateTransactionInput, error) {
-			return ec.unmarshalNUpdateTransactionInput2beavermoneyᚗappᚋentᚐUpdateTransactionInput(ctx, v)
+			return ec.unmarshalNUpdateTransactionInput2corgimoneyᚗcomᚋentᚐUpdateTransactionInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -7085,7 +7085,7 @@ func (ec *executionContext) field_Query_accounts_args(ctx context.Context, rawAr
 	args["last"] = arg3
 	arg4, err := graphql.ProcessArgField(ctx, rawArgs, "where",
 		func(ctx context.Context, v any) (*ent.AccountWhereInput, error) {
-			return ec.unmarshalOAccountWhereInput2ᚖbeavermoneyᚗappᚋentᚐAccountWhereInput(ctx, v)
+			return ec.unmarshalOAccountWhereInput2ᚖcorgimoneyᚗcomᚋentᚐAccountWhereInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -7145,7 +7145,7 @@ func (ec *executionContext) field_Query_householdCurrencies_args(ctx context.Con
 	args["last"] = arg3
 	arg4, err := graphql.ProcessArgField(ctx, rawArgs, "where",
 		func(ctx context.Context, v any) (*ent.HouseholdCurrencyWhereInput, error) {
-			return ec.unmarshalOHouseholdCurrencyWhereInput2ᚖbeavermoneyᚗappᚋentᚐHouseholdCurrencyWhereInput(ctx, v)
+			return ec.unmarshalOHouseholdCurrencyWhereInput2ᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrencyWhereInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -7191,7 +7191,7 @@ func (ec *executionContext) field_Query_investmentLots_args(ctx context.Context,
 	args["last"] = arg3
 	arg4, err := graphql.ProcessArgField(ctx, rawArgs, "where",
 		func(ctx context.Context, v any) (*ent.InvestmentLotWhereInput, error) {
-			return ec.unmarshalOInvestmentLotWhereInput2ᚖbeavermoneyᚗappᚋentᚐInvestmentLotWhereInput(ctx, v)
+			return ec.unmarshalOInvestmentLotWhereInput2ᚖcorgimoneyᚗcomᚋentᚐInvestmentLotWhereInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -7237,7 +7237,7 @@ func (ec *executionContext) field_Query_investments_args(ctx context.Context, ra
 	args["last"] = arg3
 	arg4, err := graphql.ProcessArgField(ctx, rawArgs, "where",
 		func(ctx context.Context, v any) (*ent.InvestmentWhereInput, error) {
-			return ec.unmarshalOInvestmentWhereInput2ᚖbeavermoneyᚗappᚋentᚐInvestmentWhereInput(ctx, v)
+			return ec.unmarshalOInvestmentWhereInput2ᚖcorgimoneyᚗcomᚋentᚐInvestmentWhereInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -7283,7 +7283,7 @@ func (ec *executionContext) field_Query_merchants_args(ctx context.Context, rawA
 	args["last"] = arg3
 	arg4, err := graphql.ProcessArgField(ctx, rawArgs, "where",
 		func(ctx context.Context, v any) (*ent.MerchantWhereInput, error) {
-			return ec.unmarshalOMerchantWhereInput2ᚖbeavermoneyᚗappᚋentᚐMerchantWhereInput(ctx, v)
+			return ec.unmarshalOMerchantWhereInput2ᚖcorgimoneyᚗcomᚋentᚐMerchantWhereInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -7357,7 +7357,7 @@ func (ec *executionContext) field_Query_recurringSubscriptions_args(ctx context.
 	args["last"] = arg3
 	arg4, err := graphql.ProcessArgField(ctx, rawArgs, "where",
 		func(ctx context.Context, v any) (*ent.RecurringSubscriptionWhereInput, error) {
-			return ec.unmarshalORecurringSubscriptionWhereInput2ᚖbeavermoneyᚗappᚋentᚐRecurringSubscriptionWhereInput(ctx, v)
+			return ec.unmarshalORecurringSubscriptionWhereInput2ᚖcorgimoneyᚗcomᚋentᚐRecurringSubscriptionWhereInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -7403,7 +7403,7 @@ func (ec *executionContext) field_Query_snapshotEntries_args(ctx context.Context
 	args["last"] = arg3
 	arg4, err := graphql.ProcessArgField(ctx, rawArgs, "where",
 		func(ctx context.Context, v any) (*ent.SnapshotEntryWhereInput, error) {
-			return ec.unmarshalOSnapshotEntryWhereInput2ᚖbeavermoneyᚗappᚋentᚐSnapshotEntryWhereInput(ctx, v)
+			return ec.unmarshalOSnapshotEntryWhereInput2ᚖcorgimoneyᚗcomᚋentᚐSnapshotEntryWhereInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -7449,7 +7449,7 @@ func (ec *executionContext) field_Query_snapshots_args(ctx context.Context, rawA
 	args["last"] = arg3
 	arg4, err := graphql.ProcessArgField(ctx, rawArgs, "where",
 		func(ctx context.Context, v any) (*ent.SnapshotWhereInput, error) {
-			return ec.unmarshalOSnapshotWhereInput2ᚖbeavermoneyᚗappᚋentᚐSnapshotWhereInput(ctx, v)
+			return ec.unmarshalOSnapshotWhereInput2ᚖcorgimoneyᚗcomᚋentᚐSnapshotWhereInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -7509,7 +7509,7 @@ func (ec *executionContext) field_Query_transactionCategories_args(ctx context.C
 	args["last"] = arg3
 	arg4, err := graphql.ProcessArgField(ctx, rawArgs, "where",
 		func(ctx context.Context, v any) (*ent.TransactionCategoryWhereInput, error) {
-			return ec.unmarshalOTransactionCategoryWhereInput2ᚖbeavermoneyᚗappᚋentᚐTransactionCategoryWhereInput(ctx, v)
+			return ec.unmarshalOTransactionCategoryWhereInput2ᚖcorgimoneyᚗcomᚋentᚐTransactionCategoryWhereInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -7555,7 +7555,7 @@ func (ec *executionContext) field_Query_transactionEntries_args(ctx context.Cont
 	args["last"] = arg3
 	arg4, err := graphql.ProcessArgField(ctx, rawArgs, "where",
 		func(ctx context.Context, v any) (*ent.TransactionEntryWhereInput, error) {
-			return ec.unmarshalOTransactionEntryWhereInput2ᚖbeavermoneyᚗappᚋentᚐTransactionEntryWhereInput(ctx, v)
+			return ec.unmarshalOTransactionEntryWhereInput2ᚖcorgimoneyᚗcomᚋentᚐTransactionEntryWhereInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -7601,7 +7601,7 @@ func (ec *executionContext) field_Query_transactions_args(ctx context.Context, r
 	args["last"] = arg3
 	arg4, err := graphql.ProcessArgField(ctx, rawArgs, "orderBy",
 		func(ctx context.Context, v any) (*ent.TransactionOrder, error) {
-			return ec.unmarshalOTransactionOrder2ᚖbeavermoneyᚗappᚋentᚐTransactionOrder(ctx, v)
+			return ec.unmarshalOTransactionOrder2ᚖcorgimoneyᚗcomᚋentᚐTransactionOrder(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -7609,7 +7609,7 @@ func (ec *executionContext) field_Query_transactions_args(ctx context.Context, r
 	args["orderBy"] = arg4
 	arg5, err := graphql.ProcessArgField(ctx, rawArgs, "where",
 		func(ctx context.Context, v any) (*ent.TransactionWhereInput, error) {
-			return ec.unmarshalOTransactionWhereInput2ᚖbeavermoneyᚗappᚋentᚐTransactionWhereInput(ctx, v)
+			return ec.unmarshalOTransactionWhereInput2ᚖcorgimoneyᚗcomᚋentᚐTransactionWhereInput(ctx, v)
 		})
 	if err != nil {
 		return nil, err
@@ -7806,7 +7806,7 @@ func (ec *executionContext) _Account_type(ctx context.Context, field graphql.Col
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v account.Type) graphql.Marshaler {
-			return ec.marshalNAccountType2beavermoneyᚗappᚋentᚋaccountᚐType(ctx, selections, v)
+			return ec.marshalNAccountType2corgimoneyᚗcomᚋentᚋaccountᚐType(ctx, selections, v)
 		},
 		true,
 		true,
@@ -7852,7 +7852,7 @@ func (ec *executionContext) _Account_category(ctx context.Context, field graphql
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *account.Category) graphql.Marshaler {
-			return ec.marshalOAccountCategory2ᚖbeavermoneyᚗappᚋentᚋaccountᚐCategory(ctx, selections, v)
+			return ec.marshalOAccountCategory2ᚖcorgimoneyᚗcomᚋentᚋaccountᚐCategory(ctx, selections, v)
 		},
 		true,
 		false,
@@ -7990,7 +7990,7 @@ func (ec *executionContext) _Account_household(ctx context.Context, field graphq
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Household) graphql.Marshaler {
-			return ec.marshalNHousehold2ᚖbeavermoneyᚗappᚋentᚐHousehold(ctx, selections, v)
+			return ec.marshalNHousehold2ᚖcorgimoneyᚗcomᚋentᚐHousehold(ctx, selections, v)
 		},
 		true,
 		true,
@@ -8022,7 +8022,7 @@ func (ec *executionContext) _Account_householdCurrency(ctx context.Context, fiel
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.HouseholdCurrency) graphql.Marshaler {
-			return ec.marshalNHouseholdCurrency2ᚖbeavermoneyᚗappᚋentᚐHouseholdCurrency(ctx, selections, v)
+			return ec.marshalNHouseholdCurrency2ᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrency(ctx, selections, v)
 		},
 		true,
 		true,
@@ -8054,7 +8054,7 @@ func (ec *executionContext) _Account_user(ctx context.Context, field graphql.Col
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.User) graphql.Marshaler {
-			return ec.marshalNUser2ᚖbeavermoneyᚗappᚋentᚐUser(ctx, selections, v)
+			return ec.marshalNUser2ᚖcorgimoneyᚗcomᚋentᚐUser(ctx, selections, v)
 		},
 		true,
 		true,
@@ -8086,7 +8086,7 @@ func (ec *executionContext) _Account_transactionEntries(ctx context.Context, fie
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.TransactionEntry) graphql.Marshaler {
-			return ec.marshalOTransactionEntry2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionEntryᚄ(ctx, selections, v)
+			return ec.marshalOTransactionEntry2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionEntryᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -8118,7 +8118,7 @@ func (ec *executionContext) _Account_investments(ctx context.Context, field grap
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.Investment) graphql.Marshaler {
-			return ec.marshalOInvestment2ᚕᚖbeavermoneyᚗappᚋentᚐInvestmentᚄ(ctx, selections, v)
+			return ec.marshalOInvestment2ᚕᚖcorgimoneyᚗcomᚋentᚐInvestmentᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -8173,7 +8173,7 @@ func (ec *executionContext) _Account_latestTransaction(ctx context.Context, fiel
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Transaction) graphql.Marshaler {
-			return ec.marshalOTransaction2ᚖbeavermoneyᚗappᚋentᚐTransaction(ctx, selections, v)
+			return ec.marshalOTransaction2ᚖcorgimoneyᚗcomᚋentᚐTransaction(ctx, selections, v)
 		},
 		true,
 		false,
@@ -8205,7 +8205,7 @@ func (ec *executionContext) _AccountConnection_edges(ctx context.Context, field 
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.AccountEdge) graphql.Marshaler {
-			return ec.marshalOAccountEdge2ᚕᚖbeavermoneyᚗappᚋentᚐAccountEdge(ctx, selections, v)
+			return ec.marshalOAccountEdge2ᚕᚖcorgimoneyᚗcomᚋentᚐAccountEdge(ctx, selections, v)
 		},
 		true,
 		false,
@@ -8292,7 +8292,7 @@ func (ec *executionContext) _AccountEdge_node(ctx context.Context, field graphql
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Account) graphql.Marshaler {
-			return ec.marshalOAccount2ᚖbeavermoneyᚗappᚋentᚐAccount(ctx, selections, v)
+			return ec.marshalOAccount2ᚖcorgimoneyᚗcomᚋentᚐAccount(ctx, selections, v)
 		},
 		true,
 		false,
@@ -8347,7 +8347,7 @@ func (ec *executionContext) _CategoryAggregate_category(ctx context.Context, fie
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.TransactionCategory) graphql.Marshaler {
-			return ec.marshalNTransactionCategory2ᚖbeavermoneyᚗappᚋentᚐTransactionCategory(ctx, selections, v)
+			return ec.marshalNTransactionCategory2ᚖcorgimoneyᚗcomᚋentᚐTransactionCategory(ctx, selections, v)
 		},
 		true,
 		true,
@@ -8425,7 +8425,7 @@ func (ec *executionContext) _CategoryTypeAggregate_categoryType(ctx context.Cont
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v transactioncategory.Type) graphql.Marshaler {
-			return ec.marshalNTransactionCategoryType2beavermoneyᚗappᚋentᚋtransactioncategoryᚐType(ctx, selections, v)
+			return ec.marshalNTransactionCategoryType2corgimoneyᚗcomᚋentᚋtransactioncategoryᚐType(ctx, selections, v)
 		},
 		true,
 		true,
@@ -8494,7 +8494,7 @@ func (ec *executionContext) _CategoryTypeAggregate_categories(ctx context.Contex
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*model.CategoryAggregate) graphql.Marshaler {
-			return ec.marshalNCategoryAggregate2ᚕᚖbeavermoneyᚗappᚋgqlᚋmodelᚐCategoryAggregateᚄ(ctx, selections, v)
+			return ec.marshalNCategoryAggregate2ᚕᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐCategoryAggregateᚄ(ctx, selections, v)
 		},
 		true,
 		true,
@@ -8802,7 +8802,7 @@ func (ec *executionContext) _FinancialReport_incomeBreakdown(ctx context.Context
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *model.CategoryTypeAggregate) graphql.Marshaler {
-			return ec.marshalNCategoryTypeAggregate2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐCategoryTypeAggregate(ctx, selections, v)
+			return ec.marshalNCategoryTypeAggregate2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐCategoryTypeAggregate(ctx, selections, v)
 		},
 		true,
 		true,
@@ -8834,7 +8834,7 @@ func (ec *executionContext) _FinancialReport_expensesBreakdown(ctx context.Conte
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *model.CategoryTypeAggregate) graphql.Marshaler {
-			return ec.marshalNCategoryTypeAggregate2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐCategoryTypeAggregate(ctx, selections, v)
+			return ec.marshalNCategoryTypeAggregate2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐCategoryTypeAggregate(ctx, selections, v)
 		},
 		true,
 		true,
@@ -9074,7 +9074,7 @@ func (ec *executionContext) _Household_merchants(ctx context.Context, field grap
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.MerchantConnection) graphql.Marshaler {
-			return ec.marshalNMerchantConnection2ᚖbeavermoneyᚗappᚋentᚐMerchantConnection(ctx, selections, v)
+			return ec.marshalNMerchantConnection2ᚖcorgimoneyᚗcomᚋentᚐMerchantConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -9117,7 +9117,7 @@ func (ec *executionContext) _Household_users(ctx context.Context, field graphql.
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.User) graphql.Marshaler {
-			return ec.marshalOUser2ᚕᚖbeavermoneyᚗappᚋentᚐUserᚄ(ctx, selections, v)
+			return ec.marshalOUser2ᚕᚖcorgimoneyᚗcomᚋentᚐUserᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -9150,7 +9150,7 @@ func (ec *executionContext) _Household_accounts(ctx context.Context, field graph
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.AccountConnection) graphql.Marshaler {
-			return ec.marshalNAccountConnection2ᚖbeavermoneyᚗappᚋentᚐAccountConnection(ctx, selections, v)
+			return ec.marshalNAccountConnection2ᚖcorgimoneyᚗcomᚋentᚐAccountConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -9194,7 +9194,7 @@ func (ec *executionContext) _Household_transactions(ctx context.Context, field g
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.TransactionConnection) graphql.Marshaler {
-			return ec.marshalNTransactionConnection2ᚖbeavermoneyᚗappᚋentᚐTransactionConnection(ctx, selections, v)
+			return ec.marshalNTransactionConnection2ᚖcorgimoneyᚗcomᚋentᚐTransactionConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -9238,7 +9238,7 @@ func (ec *executionContext) _Household_investments(ctx context.Context, field gr
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.InvestmentConnection) graphql.Marshaler {
-			return ec.marshalNInvestmentConnection2ᚖbeavermoneyᚗappᚋentᚐInvestmentConnection(ctx, selections, v)
+			return ec.marshalNInvestmentConnection2ᚖcorgimoneyᚗcomᚋentᚐInvestmentConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -9282,7 +9282,7 @@ func (ec *executionContext) _Household_investmentLots(ctx context.Context, field
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.InvestmentLotConnection) graphql.Marshaler {
-			return ec.marshalNInvestmentLotConnection2ᚖbeavermoneyᚗappᚋentᚐInvestmentLotConnection(ctx, selections, v)
+			return ec.marshalNInvestmentLotConnection2ᚖcorgimoneyᚗcomᚋentᚐInvestmentLotConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -9326,7 +9326,7 @@ func (ec *executionContext) _Household_transactionCategories(ctx context.Context
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.TransactionCategoryConnection) graphql.Marshaler {
-			return ec.marshalNTransactionCategoryConnection2ᚖbeavermoneyᚗappᚋentᚐTransactionCategoryConnection(ctx, selections, v)
+			return ec.marshalNTransactionCategoryConnection2ᚖcorgimoneyᚗcomᚋentᚐTransactionCategoryConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -9370,7 +9370,7 @@ func (ec *executionContext) _Household_transactionEntries(ctx context.Context, f
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.TransactionEntryConnection) graphql.Marshaler {
-			return ec.marshalNTransactionEntryConnection2ᚖbeavermoneyᚗappᚋentᚐTransactionEntryConnection(ctx, selections, v)
+			return ec.marshalNTransactionEntryConnection2ᚖcorgimoneyᚗcomᚋentᚐTransactionEntryConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -9414,7 +9414,7 @@ func (ec *executionContext) _Household_recurringSubscriptions(ctx context.Contex
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.RecurringSubscriptionConnection) graphql.Marshaler {
-			return ec.marshalNRecurringSubscriptionConnection2ᚖbeavermoneyᚗappᚋentᚐRecurringSubscriptionConnection(ctx, selections, v)
+			return ec.marshalNRecurringSubscriptionConnection2ᚖcorgimoneyᚗcomᚋentᚐRecurringSubscriptionConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -9458,7 +9458,7 @@ func (ec *executionContext) _Household_snapshots(ctx context.Context, field grap
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.SnapshotConnection) graphql.Marshaler {
-			return ec.marshalNSnapshotConnection2ᚖbeavermoneyᚗappᚋentᚐSnapshotConnection(ctx, selections, v)
+			return ec.marshalNSnapshotConnection2ᚖcorgimoneyᚗcomᚋentᚐSnapshotConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -9502,7 +9502,7 @@ func (ec *executionContext) _Household_snapshotEntries(ctx context.Context, fiel
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.SnapshotEntryConnection) graphql.Marshaler {
-			return ec.marshalNSnapshotEntryConnection2ᚖbeavermoneyᚗappᚋentᚐSnapshotEntryConnection(ctx, selections, v)
+			return ec.marshalNSnapshotEntryConnection2ᚖcorgimoneyᚗcomᚋentᚐSnapshotEntryConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -9546,7 +9546,7 @@ func (ec *executionContext) _Household_snapshotRates(ctx context.Context, field 
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.SnapshotRateConnection) graphql.Marshaler {
-			return ec.marshalNSnapshotRateConnection2ᚖbeavermoneyᚗappᚋentᚐSnapshotRateConnection(ctx, selections, v)
+			return ec.marshalNSnapshotRateConnection2ᚖcorgimoneyᚗcomᚋentᚐSnapshotRateConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -9589,7 +9589,7 @@ func (ec *executionContext) _Household_householdCurrencies(ctx context.Context, 
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.HouseholdCurrency) graphql.Marshaler {
-			return ec.marshalOHouseholdCurrency2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdCurrencyᚄ(ctx, selections, v)
+			return ec.marshalOHouseholdCurrency2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrencyᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -9621,7 +9621,7 @@ func (ec *executionContext) _Household_householdRates(ctx context.Context, field
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.HouseholdRate) graphql.Marshaler {
-			return ec.marshalOHouseholdRate2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdRateᚄ(ctx, selections, v)
+			return ec.marshalOHouseholdRate2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdRateᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -9653,7 +9653,7 @@ func (ec *executionContext) _Household_userHouseholds(ctx context.Context, field
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.UserHousehold) graphql.Marshaler {
-			return ec.marshalOUserHousehold2ᚕᚖbeavermoneyᚗappᚋentᚐUserHouseholdᚄ(ctx, selections, v)
+			return ec.marshalOUserHousehold2ᚕᚖcorgimoneyᚗcomᚋentᚐUserHouseholdᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -9686,7 +9686,7 @@ func (ec *executionContext) _Household_financialReport(ctx context.Context, fiel
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *model.FinancialReport) graphql.Marshaler {
-			return ec.marshalNFinancialReport2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐFinancialReport(ctx, selections, v)
+			return ec.marshalNFinancialReport2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐFinancialReport(ctx, selections, v)
 		},
 		true,
 		true,
@@ -9730,7 +9730,7 @@ func (ec *executionContext) _Household_merchantSearch(ctx context.Context, field
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.Merchant) graphql.Marshaler {
-			return ec.marshalNMerchant2ᚕᚖbeavermoneyᚗappᚋentᚐMerchantᚄ(ctx, selections, v)
+			return ec.marshalNMerchant2ᚕᚖcorgimoneyᚗcomᚋentᚐMerchantᚄ(ctx, selections, v)
 		},
 		true,
 		true,
@@ -9774,7 +9774,7 @@ func (ec *executionContext) _Household_merchantInsights(ctx context.Context, fie
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *model.MerchantOverview) graphql.Marshaler {
-			return ec.marshalNMerchantOverview2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐMerchantOverview(ctx, selections, v)
+			return ec.marshalNMerchantOverview2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐMerchantOverview(ctx, selections, v)
 		},
 		true,
 		true,
@@ -9955,7 +9955,7 @@ func (ec *executionContext) _HouseholdCurrency_household(ctx context.Context, fi
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Household) graphql.Marshaler {
-			return ec.marshalNHousehold2ᚖbeavermoneyᚗappᚋentᚐHousehold(ctx, selections, v)
+			return ec.marshalNHousehold2ᚖcorgimoneyᚗcomᚋentᚐHousehold(ctx, selections, v)
 		},
 		true,
 		true,
@@ -9987,7 +9987,7 @@ func (ec *executionContext) _HouseholdCurrency_accounts(ctx context.Context, fie
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.Account) graphql.Marshaler {
-			return ec.marshalOAccount2ᚕᚖbeavermoneyᚗappᚋentᚐAccountᚄ(ctx, selections, v)
+			return ec.marshalOAccount2ᚕᚖcorgimoneyᚗcomᚋentᚐAccountᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -10019,7 +10019,7 @@ func (ec *executionContext) _HouseholdCurrency_investments(ctx context.Context, 
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.Investment) graphql.Marshaler {
-			return ec.marshalOInvestment2ᚕᚖbeavermoneyᚗappᚋentᚐInvestmentᚄ(ctx, selections, v)
+			return ec.marshalOInvestment2ᚕᚖcorgimoneyᚗcomᚋentᚐInvestmentᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -10051,7 +10051,7 @@ func (ec *executionContext) _HouseholdCurrency_recurringSubscriptions(ctx contex
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.RecurringSubscription) graphql.Marshaler {
-			return ec.marshalORecurringSubscription2ᚕᚖbeavermoneyᚗappᚋentᚐRecurringSubscriptionᚄ(ctx, selections, v)
+			return ec.marshalORecurringSubscription2ᚕᚖcorgimoneyᚗcomᚋentᚐRecurringSubscriptionᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -10083,7 +10083,7 @@ func (ec *executionContext) _HouseholdCurrency_snapshotEntries(ctx context.Conte
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.SnapshotEntry) graphql.Marshaler {
-			return ec.marshalOSnapshotEntry2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotEntryᚄ(ctx, selections, v)
+			return ec.marshalOSnapshotEntry2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotEntryᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -10115,7 +10115,7 @@ func (ec *executionContext) _HouseholdCurrency_snapshotRatesFrom(ctx context.Con
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.SnapshotRate) graphql.Marshaler {
-			return ec.marshalOSnapshotRate2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotRateᚄ(ctx, selections, v)
+			return ec.marshalOSnapshotRate2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotRateᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -10147,7 +10147,7 @@ func (ec *executionContext) _HouseholdCurrency_snapshotRatesTo(ctx context.Conte
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.SnapshotRate) graphql.Marshaler {
-			return ec.marshalOSnapshotRate2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotRateᚄ(ctx, selections, v)
+			return ec.marshalOSnapshotRate2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotRateᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -10179,7 +10179,7 @@ func (ec *executionContext) _HouseholdCurrency_householdRatesFrom(ctx context.Co
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.HouseholdRate) graphql.Marshaler {
-			return ec.marshalOHouseholdRate2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdRateᚄ(ctx, selections, v)
+			return ec.marshalOHouseholdRate2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdRateᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -10211,7 +10211,7 @@ func (ec *executionContext) _HouseholdCurrency_householdRatesTo(ctx context.Cont
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.HouseholdRate) graphql.Marshaler {
-			return ec.marshalOHouseholdRate2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdRateᚄ(ctx, selections, v)
+			return ec.marshalOHouseholdRate2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdRateᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -10243,7 +10243,7 @@ func (ec *executionContext) _HouseholdCurrencyConnection_edges(ctx context.Conte
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.HouseholdCurrencyEdge) graphql.Marshaler {
-			return ec.marshalOHouseholdCurrencyEdge2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdCurrencyEdge(ctx, selections, v)
+			return ec.marshalOHouseholdCurrencyEdge2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrencyEdge(ctx, selections, v)
 		},
 		true,
 		false,
@@ -10330,7 +10330,7 @@ func (ec *executionContext) _HouseholdCurrencyEdge_node(ctx context.Context, fie
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.HouseholdCurrency) graphql.Marshaler {
-			return ec.marshalOHouseholdCurrency2ᚖbeavermoneyᚗappᚋentᚐHouseholdCurrency(ctx, selections, v)
+			return ec.marshalOHouseholdCurrency2ᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrency(ctx, selections, v)
 		},
 		true,
 		false,
@@ -10546,7 +10546,7 @@ func (ec *executionContext) _HouseholdRate_household(ctx context.Context, field 
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Household) graphql.Marshaler {
-			return ec.marshalNHousehold2ᚖbeavermoneyᚗappᚋentᚐHousehold(ctx, selections, v)
+			return ec.marshalNHousehold2ᚖcorgimoneyᚗcomᚋentᚐHousehold(ctx, selections, v)
 		},
 		true,
 		true,
@@ -10578,7 +10578,7 @@ func (ec *executionContext) _HouseholdRate_fromCurrency(ctx context.Context, fie
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.HouseholdCurrency) graphql.Marshaler {
-			return ec.marshalNHouseholdCurrency2ᚖbeavermoneyᚗappᚋentᚐHouseholdCurrency(ctx, selections, v)
+			return ec.marshalNHouseholdCurrency2ᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrency(ctx, selections, v)
 		},
 		true,
 		true,
@@ -10610,7 +10610,7 @@ func (ec *executionContext) _HouseholdRate_toCurrency(ctx context.Context, field
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.HouseholdCurrency) graphql.Marshaler {
-			return ec.marshalNHouseholdCurrency2ᚖbeavermoneyᚗappᚋentᚐHouseholdCurrency(ctx, selections, v)
+			return ec.marshalNHouseholdCurrency2ᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrency(ctx, selections, v)
 		},
 		true,
 		true,
@@ -10642,7 +10642,7 @@ func (ec *executionContext) _HouseholdRateConnection_edges(ctx context.Context, 
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.HouseholdRateEdge) graphql.Marshaler {
-			return ec.marshalOHouseholdRateEdge2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdRateEdge(ctx, selections, v)
+			return ec.marshalOHouseholdRateEdge2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdRateEdge(ctx, selections, v)
 		},
 		true,
 		false,
@@ -10729,7 +10729,7 @@ func (ec *executionContext) _HouseholdRateEdge_node(ctx context.Context, field g
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.HouseholdRate) graphql.Marshaler {
-			return ec.marshalOHouseholdRate2ᚖbeavermoneyᚗappᚋentᚐHouseholdRate(ctx, selections, v)
+			return ec.marshalOHouseholdRate2ᚖcorgimoneyᚗcomᚋentᚐHouseholdRate(ctx, selections, v)
 		},
 		true,
 		false,
@@ -10991,7 +10991,7 @@ func (ec *executionContext) _Investment_type(ctx context.Context, field graphql.
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v investment.Type) graphql.Marshaler {
-			return ec.marshalNInvestmentType2beavermoneyᚗappᚋentᚋinvestmentᚐType(ctx, selections, v)
+			return ec.marshalNInvestmentType2corgimoneyᚗcomᚋentᚋinvestmentᚐType(ctx, selections, v)
 		},
 		true,
 		true,
@@ -11175,7 +11175,7 @@ func (ec *executionContext) _Investment_account(ctx context.Context, field graph
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Account) graphql.Marshaler {
-			return ec.marshalNAccount2ᚖbeavermoneyᚗappᚋentᚐAccount(ctx, selections, v)
+			return ec.marshalNAccount2ᚖcorgimoneyᚗcomᚋentᚐAccount(ctx, selections, v)
 		},
 		true,
 		true,
@@ -11207,7 +11207,7 @@ func (ec *executionContext) _Investment_household(ctx context.Context, field gra
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Household) graphql.Marshaler {
-			return ec.marshalNHousehold2ᚖbeavermoneyᚗappᚋentᚐHousehold(ctx, selections, v)
+			return ec.marshalNHousehold2ᚖcorgimoneyᚗcomᚋentᚐHousehold(ctx, selections, v)
 		},
 		true,
 		true,
@@ -11239,7 +11239,7 @@ func (ec *executionContext) _Investment_householdCurrency(ctx context.Context, f
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.HouseholdCurrency) graphql.Marshaler {
-			return ec.marshalNHouseholdCurrency2ᚖbeavermoneyᚗappᚋentᚐHouseholdCurrency(ctx, selections, v)
+			return ec.marshalNHouseholdCurrency2ᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrency(ctx, selections, v)
 		},
 		true,
 		true,
@@ -11271,7 +11271,7 @@ func (ec *executionContext) _Investment_user(ctx context.Context, field graphql.
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.User) graphql.Marshaler {
-			return ec.marshalNUser2ᚖbeavermoneyᚗappᚋentᚐUser(ctx, selections, v)
+			return ec.marshalNUser2ᚖcorgimoneyᚗcomᚋentᚐUser(ctx, selections, v)
 		},
 		true,
 		true,
@@ -11303,7 +11303,7 @@ func (ec *executionContext) _Investment_investmentLots(ctx context.Context, fiel
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.InvestmentLot) graphql.Marshaler {
-			return ec.marshalOInvestmentLot2ᚕᚖbeavermoneyᚗappᚋentᚐInvestmentLotᚄ(ctx, selections, v)
+			return ec.marshalOInvestmentLot2ᚕᚖcorgimoneyᚗcomᚋentᚐInvestmentLotᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -11358,7 +11358,7 @@ func (ec *executionContext) _Investment_latestTransaction(ctx context.Context, f
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Transaction) graphql.Marshaler {
-			return ec.marshalOTransaction2ᚖbeavermoneyᚗappᚋentᚐTransaction(ctx, selections, v)
+			return ec.marshalOTransaction2ᚖcorgimoneyᚗcomᚋentᚐTransaction(ctx, selections, v)
 		},
 		true,
 		false,
@@ -11482,7 +11482,7 @@ func (ec *executionContext) _InvestmentConnection_edges(ctx context.Context, fie
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.InvestmentEdge) graphql.Marshaler {
-			return ec.marshalOInvestmentEdge2ᚕᚖbeavermoneyᚗappᚋentᚐInvestmentEdge(ctx, selections, v)
+			return ec.marshalOInvestmentEdge2ᚕᚖcorgimoneyᚗcomᚋentᚐInvestmentEdge(ctx, selections, v)
 		},
 		true,
 		false,
@@ -11569,7 +11569,7 @@ func (ec *executionContext) _InvestmentEdge_node(ctx context.Context, field grap
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Investment) graphql.Marshaler {
-			return ec.marshalOInvestment2ᚖbeavermoneyᚗappᚋentᚐInvestment(ctx, selections, v)
+			return ec.marshalOInvestment2ᚖcorgimoneyᚗcomᚋentᚐInvestment(ctx, selections, v)
 		},
 		true,
 		false,
@@ -11808,7 +11808,7 @@ func (ec *executionContext) _InvestmentLot_household(ctx context.Context, field 
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Household) graphql.Marshaler {
-			return ec.marshalNHousehold2ᚖbeavermoneyᚗappᚋentᚐHousehold(ctx, selections, v)
+			return ec.marshalNHousehold2ᚖcorgimoneyᚗcomᚋentᚐHousehold(ctx, selections, v)
 		},
 		true,
 		true,
@@ -11840,7 +11840,7 @@ func (ec *executionContext) _InvestmentLot_investment(ctx context.Context, field
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Investment) graphql.Marshaler {
-			return ec.marshalNInvestment2ᚖbeavermoneyᚗappᚋentᚐInvestment(ctx, selections, v)
+			return ec.marshalNInvestment2ᚖcorgimoneyᚗcomᚋentᚐInvestment(ctx, selections, v)
 		},
 		true,
 		true,
@@ -11872,7 +11872,7 @@ func (ec *executionContext) _InvestmentLot_transaction(ctx context.Context, fiel
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Transaction) graphql.Marshaler {
-			return ec.marshalNTransaction2ᚖbeavermoneyᚗappᚋentᚐTransaction(ctx, selections, v)
+			return ec.marshalNTransaction2ᚖcorgimoneyᚗcomᚋentᚐTransaction(ctx, selections, v)
 		},
 		true,
 		true,
@@ -11904,7 +11904,7 @@ func (ec *executionContext) _InvestmentLotConnection_edges(ctx context.Context, 
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.InvestmentLotEdge) graphql.Marshaler {
-			return ec.marshalOInvestmentLotEdge2ᚕᚖbeavermoneyᚗappᚋentᚐInvestmentLotEdge(ctx, selections, v)
+			return ec.marshalOInvestmentLotEdge2ᚕᚖcorgimoneyᚗcomᚋentᚐInvestmentLotEdge(ctx, selections, v)
 		},
 		true,
 		false,
@@ -11991,7 +11991,7 @@ func (ec *executionContext) _InvestmentLotEdge_node(ctx context.Context, field g
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.InvestmentLot) graphql.Marshaler {
-			return ec.marshalOInvestmentLot2ᚖbeavermoneyᚗappᚋentᚐInvestmentLot(ctx, selections, v)
+			return ec.marshalOInvestmentLot2ᚖcorgimoneyᚗcomᚋentᚐInvestmentLot(ctx, selections, v)
 		},
 		true,
 		false,
@@ -12184,7 +12184,7 @@ func (ec *executionContext) _Merchant_household(ctx context.Context, field graph
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Household) graphql.Marshaler {
-			return ec.marshalNHousehold2ᚖbeavermoneyᚗappᚋentᚐHousehold(ctx, selections, v)
+			return ec.marshalNHousehold2ᚖcorgimoneyᚗcomᚋentᚐHousehold(ctx, selections, v)
 		},
 		true,
 		true,
@@ -12217,7 +12217,7 @@ func (ec *executionContext) _Merchant_transactions(ctx context.Context, field gr
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.TransactionConnection) graphql.Marshaler {
-			return ec.marshalNTransactionConnection2ᚖbeavermoneyᚗappᚋentᚐTransactionConnection(ctx, selections, v)
+			return ec.marshalNTransactionConnection2ᚖcorgimoneyᚗcomᚋentᚐTransactionConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -12261,7 +12261,7 @@ func (ec *executionContext) _Merchant_insights(ctx context.Context, field graphq
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *model.MerchantInsights) graphql.Marshaler {
-			return ec.marshalNMerchantInsights2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐMerchantInsights(ctx, selections, v)
+			return ec.marshalNMerchantInsights2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐMerchantInsights(ctx, selections, v)
 		},
 		true,
 		true,
@@ -12304,7 +12304,7 @@ func (ec *executionContext) _MerchantCategorySummary_category(ctx context.Contex
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.TransactionCategory) graphql.Marshaler {
-			return ec.marshalNTransactionCategory2ᚖbeavermoneyᚗappᚋentᚐTransactionCategory(ctx, selections, v)
+			return ec.marshalNTransactionCategory2ᚖcorgimoneyᚗcomᚋentᚐTransactionCategory(ctx, selections, v)
 		},
 		true,
 		true,
@@ -12382,7 +12382,7 @@ func (ec *executionContext) _MerchantConnection_edges(ctx context.Context, field
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.MerchantEdge) graphql.Marshaler {
-			return ec.marshalOMerchantEdge2ᚕᚖbeavermoneyᚗappᚋentᚐMerchantEdge(ctx, selections, v)
+			return ec.marshalOMerchantEdge2ᚕᚖcorgimoneyᚗcomᚋentᚐMerchantEdge(ctx, selections, v)
 		},
 		true,
 		false,
@@ -12469,7 +12469,7 @@ func (ec *executionContext) _MerchantEdge_node(ctx context.Context, field graphq
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Merchant) graphql.Marshaler {
-			return ec.marshalOMerchant2ᚖbeavermoneyᚗappᚋentᚐMerchant(ctx, selections, v)
+			return ec.marshalOMerchant2ᚖcorgimoneyᚗcomᚋentᚐMerchant(ctx, selections, v)
 		},
 		true,
 		false,
@@ -12547,7 +12547,7 @@ func (ec *executionContext) _MerchantInsights_period(ctx context.Context, field 
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *model.MerchantSpendSummary) graphql.Marshaler {
-			return ec.marshalNMerchantSpendSummary2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐMerchantSpendSummary(ctx, selections, v)
+			return ec.marshalNMerchantSpendSummary2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐMerchantSpendSummary(ctx, selections, v)
 		},
 		true,
 		true,
@@ -12579,7 +12579,7 @@ func (ec *executionContext) _MerchantInsights_lifetime(ctx context.Context, fiel
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *model.MerchantSpendSummary) graphql.Marshaler {
-			return ec.marshalNMerchantSpendSummary2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐMerchantSpendSummary(ctx, selections, v)
+			return ec.marshalNMerchantSpendSummary2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐMerchantSpendSummary(ctx, selections, v)
 		},
 		true,
 		true,
@@ -12611,7 +12611,7 @@ func (ec *executionContext) _MerchantInsights_categories(ctx context.Context, fi
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*model.MerchantCategorySummary) graphql.Marshaler {
-			return ec.marshalNMerchantCategorySummary2ᚕᚖbeavermoneyᚗappᚋgqlᚋmodelᚐMerchantCategorySummaryᚄ(ctx, selections, v)
+			return ec.marshalNMerchantCategorySummary2ᚕᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐMerchantCategorySummaryᚄ(ctx, selections, v)
 		},
 		true,
 		true,
@@ -12643,7 +12643,7 @@ func (ec *executionContext) _MerchantInsights_monthly(ctx context.Context, field
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*model.MerchantMonthlySummary) graphql.Marshaler {
-			return ec.marshalNMerchantMonthlySummary2ᚕᚖbeavermoneyᚗappᚋgqlᚋmodelᚐMerchantMonthlySummaryᚄ(ctx, selections, v)
+			return ec.marshalNMerchantMonthlySummary2ᚕᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐMerchantMonthlySummaryᚄ(ctx, selections, v)
 		},
 		true,
 		true,
@@ -12767,7 +12767,7 @@ func (ec *executionContext) _MerchantOverview_total(ctx context.Context, field g
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *model.MerchantSpendSummary) graphql.Marshaler {
-			return ec.marshalNMerchantSpendSummary2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐMerchantSpendSummary(ctx, selections, v)
+			return ec.marshalNMerchantSpendSummary2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐMerchantSpendSummary(ctx, selections, v)
 		},
 		true,
 		true,
@@ -12799,7 +12799,7 @@ func (ec *executionContext) _MerchantOverview_merchants(ctx context.Context, fie
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*model.MerchantPeriodSummary) graphql.Marshaler {
-			return ec.marshalNMerchantPeriodSummary2ᚕᚖbeavermoneyᚗappᚋgqlᚋmodelᚐMerchantPeriodSummaryᚄ(ctx, selections, v)
+			return ec.marshalNMerchantPeriodSummary2ᚕᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐMerchantPeriodSummaryᚄ(ctx, selections, v)
 		},
 		true,
 		true,
@@ -12831,7 +12831,7 @@ func (ec *executionContext) _MerchantOverview_unassigned(ctx context.Context, fi
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *model.MerchantSpendSummary) graphql.Marshaler {
-			return ec.marshalNMerchantSpendSummary2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐMerchantSpendSummary(ctx, selections, v)
+			return ec.marshalNMerchantSpendSummary2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐMerchantSpendSummary(ctx, selections, v)
 		},
 		true,
 		true,
@@ -12863,7 +12863,7 @@ func (ec *executionContext) _MerchantPeriodSummary_merchant(ctx context.Context,
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Merchant) graphql.Marshaler {
-			return ec.marshalNMerchant2ᚖbeavermoneyᚗappᚋentᚐMerchant(ctx, selections, v)
+			return ec.marshalNMerchant2ᚖcorgimoneyᚗcomᚋentᚐMerchant(ctx, selections, v)
 		},
 		true,
 		true,
@@ -12895,7 +12895,7 @@ func (ec *executionContext) _MerchantPeriodSummary_summary(ctx context.Context, 
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *model.MerchantSpendSummary) graphql.Marshaler {
-			return ec.marshalNMerchantSpendSummary2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐMerchantSpendSummary(ctx, selections, v)
+			return ec.marshalNMerchantSpendSummary2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐMerchantSpendSummary(ctx, selections, v)
 		},
 		true,
 		true,
@@ -13019,7 +13019,7 @@ func (ec *executionContext) _MergeMerchantPayload_targetMerchant(ctx context.Con
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Merchant) graphql.Marshaler {
-			return ec.marshalNMerchant2ᚖbeavermoneyᚗappᚋentᚐMerchant(ctx, selections, v)
+			return ec.marshalNMerchant2ᚖcorgimoneyᚗcomᚋentᚐMerchant(ctx, selections, v)
 		},
 		true,
 		true,
@@ -13075,7 +13075,7 @@ func (ec *executionContext) _Mutation_createHousehold(ctx context.Context, field
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Household) graphql.Marshaler {
-			return ec.marshalNHousehold2ᚖbeavermoneyᚗappᚋentᚐHousehold(ctx, selections, v)
+			return ec.marshalNHousehold2ᚖcorgimoneyᚗcomᚋentᚐHousehold(ctx, selections, v)
 		},
 		true,
 		true,
@@ -13119,7 +13119,7 @@ func (ec *executionContext) _Mutation_updateHousehold(ctx context.Context, field
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Household) graphql.Marshaler {
-			return ec.marshalNHousehold2ᚖbeavermoneyᚗappᚋentᚐHousehold(ctx, selections, v)
+			return ec.marshalNHousehold2ᚖcorgimoneyᚗcomᚋentᚐHousehold(ctx, selections, v)
 		},
 		true,
 		true,
@@ -13163,7 +13163,7 @@ func (ec *executionContext) _Mutation_deleteHousehold(ctx context.Context, field
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *model.DeleteHouseholdPayload) graphql.Marshaler {
-			return ec.marshalNDeleteHouseholdPayload2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐDeleteHouseholdPayload(ctx, selections, v)
+			return ec.marshalNDeleteHouseholdPayload2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐDeleteHouseholdPayload(ctx, selections, v)
 		},
 		true,
 		true,
@@ -13207,7 +13207,7 @@ func (ec *executionContext) _Mutation_createAccount(ctx context.Context, field g
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.AccountEdge) graphql.Marshaler {
-			return ec.marshalNAccountEdge2ᚖbeavermoneyᚗappᚋentᚐAccountEdge(ctx, selections, v)
+			return ec.marshalNAccountEdge2ᚖcorgimoneyᚗcomᚋentᚐAccountEdge(ctx, selections, v)
 		},
 		true,
 		true,
@@ -13251,7 +13251,7 @@ func (ec *executionContext) _Mutation_updateAccount(ctx context.Context, field g
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.AccountEdge) graphql.Marshaler {
-			return ec.marshalNAccountEdge2ᚖbeavermoneyᚗappᚋentᚐAccountEdge(ctx, selections, v)
+			return ec.marshalNAccountEdge2ᚖcorgimoneyᚗcomᚋentᚐAccountEdge(ctx, selections, v)
 		},
 		true,
 		true,
@@ -13295,7 +13295,7 @@ func (ec *executionContext) _Mutation_deleteAccount(ctx context.Context, field g
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *model.DeleteAccountPayload) graphql.Marshaler {
-			return ec.marshalNDeleteAccountPayload2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐDeleteAccountPayload(ctx, selections, v)
+			return ec.marshalNDeleteAccountPayload2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐDeleteAccountPayload(ctx, selections, v)
 		},
 		true,
 		true,
@@ -13383,7 +13383,7 @@ func (ec *executionContext) _Mutation_unarchiveAccount(ctx context.Context, fiel
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Account) graphql.Marshaler {
-			return ec.marshalNAccount2ᚖbeavermoneyᚗappᚋentᚐAccount(ctx, selections, v)
+			return ec.marshalNAccount2ᚖcorgimoneyᚗcomᚋentᚐAccount(ctx, selections, v)
 		},
 		true,
 		true,
@@ -13427,7 +13427,7 @@ func (ec *executionContext) _Mutation_archiveInvestment(ctx context.Context, fie
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Investment) graphql.Marshaler {
-			return ec.marshalNInvestment2ᚖbeavermoneyᚗappᚋentᚐInvestment(ctx, selections, v)
+			return ec.marshalNInvestment2ᚖcorgimoneyᚗcomᚋentᚐInvestment(ctx, selections, v)
 		},
 		true,
 		true,
@@ -13471,7 +13471,7 @@ func (ec *executionContext) _Mutation_unarchiveInvestment(ctx context.Context, f
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Investment) graphql.Marshaler {
-			return ec.marshalNInvestment2ᚖbeavermoneyᚗappᚋentᚐInvestment(ctx, selections, v)
+			return ec.marshalNInvestment2ᚖcorgimoneyᚗcomᚋentᚐInvestment(ctx, selections, v)
 		},
 		true,
 		true,
@@ -13515,7 +13515,7 @@ func (ec *executionContext) _Mutation_createInvestment(ctx context.Context, fiel
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.InvestmentEdge) graphql.Marshaler {
-			return ec.marshalNInvestmentEdge2ᚖbeavermoneyᚗappᚋentᚐInvestmentEdge(ctx, selections, v)
+			return ec.marshalNInvestmentEdge2ᚖcorgimoneyᚗcomᚋentᚐInvestmentEdge(ctx, selections, v)
 		},
 		true,
 		true,
@@ -13559,7 +13559,7 @@ func (ec *executionContext) _Mutation_createTransactionCategory(ctx context.Cont
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.TransactionCategoryEdge) graphql.Marshaler {
-			return ec.marshalNTransactionCategoryEdge2ᚖbeavermoneyᚗappᚋentᚐTransactionCategoryEdge(ctx, selections, v)
+			return ec.marshalNTransactionCategoryEdge2ᚖcorgimoneyᚗcomᚋentᚐTransactionCategoryEdge(ctx, selections, v)
 		},
 		true,
 		true,
@@ -13603,7 +13603,7 @@ func (ec *executionContext) _Mutation_updateTransactionCategory(ctx context.Cont
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.TransactionCategoryEdge) graphql.Marshaler {
-			return ec.marshalNTransactionCategoryEdge2ᚖbeavermoneyᚗappᚋentᚐTransactionCategoryEdge(ctx, selections, v)
+			return ec.marshalNTransactionCategoryEdge2ᚖcorgimoneyᚗcomᚋentᚐTransactionCategoryEdge(ctx, selections, v)
 		},
 		true,
 		true,
@@ -13647,7 +13647,7 @@ func (ec *executionContext) _Mutation_deleteTransactionCategory(ctx context.Cont
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *model.DeleteTransactionCategoryPayload) graphql.Marshaler {
-			return ec.marshalNDeleteTransactionCategoryPayload2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐDeleteTransactionCategoryPayload(ctx, selections, v)
+			return ec.marshalNDeleteTransactionCategoryPayload2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐDeleteTransactionCategoryPayload(ctx, selections, v)
 		},
 		true,
 		true,
@@ -13691,7 +13691,7 @@ func (ec *executionContext) _Mutation_createRecurringSubscription(ctx context.Co
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.RecurringSubscriptionEdge) graphql.Marshaler {
-			return ec.marshalNRecurringSubscriptionEdge2ᚖbeavermoneyᚗappᚋentᚐRecurringSubscriptionEdge(ctx, selections, v)
+			return ec.marshalNRecurringSubscriptionEdge2ᚖcorgimoneyᚗcomᚋentᚐRecurringSubscriptionEdge(ctx, selections, v)
 		},
 		true,
 		true,
@@ -13735,7 +13735,7 @@ func (ec *executionContext) _Mutation_updateRecurringSubscription(ctx context.Co
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.RecurringSubscriptionEdge) graphql.Marshaler {
-			return ec.marshalNRecurringSubscriptionEdge2ᚖbeavermoneyᚗappᚋentᚐRecurringSubscriptionEdge(ctx, selections, v)
+			return ec.marshalNRecurringSubscriptionEdge2ᚖcorgimoneyᚗcomᚋentᚐRecurringSubscriptionEdge(ctx, selections, v)
 		},
 		true,
 		true,
@@ -13779,7 +13779,7 @@ func (ec *executionContext) _Mutation_deleteRecurringSubscription(ctx context.Co
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *model.DeleteRecurringSubscriptionPayload) graphql.Marshaler {
-			return ec.marshalNDeleteRecurringSubscriptionPayload2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐDeleteRecurringSubscriptionPayload(ctx, selections, v)
+			return ec.marshalNDeleteRecurringSubscriptionPayload2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐDeleteRecurringSubscriptionPayload(ctx, selections, v)
 		},
 		true,
 		true,
@@ -13823,7 +13823,7 @@ func (ec *executionContext) _Mutation_createMerchant(ctx context.Context, field 
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Merchant) graphql.Marshaler {
-			return ec.marshalNMerchant2ᚖbeavermoneyᚗappᚋentᚐMerchant(ctx, selections, v)
+			return ec.marshalNMerchant2ᚖcorgimoneyᚗcomᚋentᚐMerchant(ctx, selections, v)
 		},
 		true,
 		true,
@@ -13867,7 +13867,7 @@ func (ec *executionContext) _Mutation_updateMerchant(ctx context.Context, field 
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Merchant) graphql.Marshaler {
-			return ec.marshalNMerchant2ᚖbeavermoneyᚗappᚋentᚐMerchant(ctx, selections, v)
+			return ec.marshalNMerchant2ᚖcorgimoneyᚗcomᚋentᚐMerchant(ctx, selections, v)
 		},
 		true,
 		true,
@@ -13911,7 +13911,7 @@ func (ec *executionContext) _Mutation_mergeMerchant(ctx context.Context, field g
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *model.MergeMerchantPayload) graphql.Marshaler {
-			return ec.marshalNMergeMerchantPayload2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐMergeMerchantPayload(ctx, selections, v)
+			return ec.marshalNMergeMerchantPayload2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐMergeMerchantPayload(ctx, selections, v)
 		},
 		true,
 		true,
@@ -13955,7 +13955,7 @@ func (ec *executionContext) _Mutation_createExpense(ctx context.Context, field g
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.TransactionEdge) graphql.Marshaler {
-			return ec.marshalNTransactionEdge2ᚖbeavermoneyᚗappᚋentᚐTransactionEdge(ctx, selections, v)
+			return ec.marshalNTransactionEdge2ᚖcorgimoneyᚗcomᚋentᚐTransactionEdge(ctx, selections, v)
 		},
 		true,
 		true,
@@ -13999,7 +13999,7 @@ func (ec *executionContext) _Mutation_createIncome(ctx context.Context, field gr
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.TransactionEdge) graphql.Marshaler {
-			return ec.marshalNTransactionEdge2ᚖbeavermoneyᚗappᚋentᚐTransactionEdge(ctx, selections, v)
+			return ec.marshalNTransactionEdge2ᚖcorgimoneyᚗcomᚋentᚐTransactionEdge(ctx, selections, v)
 		},
 		true,
 		true,
@@ -14043,7 +14043,7 @@ func (ec *executionContext) _Mutation_createTransfer(ctx context.Context, field 
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.TransactionEdge) graphql.Marshaler {
-			return ec.marshalNTransactionEdge2ᚖbeavermoneyᚗappᚋentᚐTransactionEdge(ctx, selections, v)
+			return ec.marshalNTransactionEdge2ᚖcorgimoneyᚗcomᚋentᚐTransactionEdge(ctx, selections, v)
 		},
 		true,
 		true,
@@ -14087,7 +14087,7 @@ func (ec *executionContext) _Mutation_buyInvestment(ctx context.Context, field g
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.TransactionEdge) graphql.Marshaler {
-			return ec.marshalNTransactionEdge2ᚖbeavermoneyᚗappᚋentᚐTransactionEdge(ctx, selections, v)
+			return ec.marshalNTransactionEdge2ᚖcorgimoneyᚗcomᚋentᚐTransactionEdge(ctx, selections, v)
 		},
 		true,
 		true,
@@ -14131,7 +14131,7 @@ func (ec *executionContext) _Mutation_sellInvestment(ctx context.Context, field 
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.TransactionEdge) graphql.Marshaler {
-			return ec.marshalNTransactionEdge2ᚖbeavermoneyᚗappᚋentᚐTransactionEdge(ctx, selections, v)
+			return ec.marshalNTransactionEdge2ᚖcorgimoneyᚗcomᚋentᚐTransactionEdge(ctx, selections, v)
 		},
 		true,
 		true,
@@ -14175,7 +14175,7 @@ func (ec *executionContext) _Mutation_moveInvestment(ctx context.Context, field 
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.TransactionEdge) graphql.Marshaler {
-			return ec.marshalNTransactionEdge2ᚖbeavermoneyᚗappᚋentᚐTransactionEdge(ctx, selections, v)
+			return ec.marshalNTransactionEdge2ᚖcorgimoneyᚗcomᚋentᚐTransactionEdge(ctx, selections, v)
 		},
 		true,
 		true,
@@ -14219,7 +14219,7 @@ func (ec *executionContext) _Mutation_updateTransaction(ctx context.Context, fie
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.TransactionEdge) graphql.Marshaler {
-			return ec.marshalNTransactionEdge2ᚖbeavermoneyᚗappᚋentᚐTransactionEdge(ctx, selections, v)
+			return ec.marshalNTransactionEdge2ᚖcorgimoneyᚗcomᚋentᚐTransactionEdge(ctx, selections, v)
 		},
 		true,
 		true,
@@ -14263,7 +14263,7 @@ func (ec *executionContext) _Mutation_updateTransactionEntry(ctx context.Context
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.TransactionEntryEdge) graphql.Marshaler {
-			return ec.marshalNTransactionEntryEdge2ᚖbeavermoneyᚗappᚋentᚐTransactionEntryEdge(ctx, selections, v)
+			return ec.marshalNTransactionEntryEdge2ᚖcorgimoneyᚗcomᚋentᚐTransactionEntryEdge(ctx, selections, v)
 		},
 		true,
 		true,
@@ -14307,7 +14307,7 @@ func (ec *executionContext) _Mutation_updateInvestmentLot(ctx context.Context, f
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.InvestmentLotEdge) graphql.Marshaler {
-			return ec.marshalNInvestmentLotEdge2ᚖbeavermoneyᚗappᚋentᚐInvestmentLotEdge(ctx, selections, v)
+			return ec.marshalNInvestmentLotEdge2ᚖcorgimoneyᚗcomᚋentᚐInvestmentLotEdge(ctx, selections, v)
 		},
 		true,
 		true,
@@ -14351,7 +14351,7 @@ func (ec *executionContext) _Mutation_deleteTransaction(ctx context.Context, fie
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *model.DeleteTransactionPayload) graphql.Marshaler {
-			return ec.marshalNDeleteTransactionPayload2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐDeleteTransactionPayload(ctx, selections, v)
+			return ec.marshalNDeleteTransactionPayload2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐDeleteTransactionPayload(ctx, selections, v)
 		},
 		true,
 		true,
@@ -14395,7 +14395,7 @@ func (ec *executionContext) _Mutation_createHouseholdCurrency(ctx context.Contex
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.HouseholdCurrency) graphql.Marshaler {
-			return ec.marshalNHouseholdCurrency2ᚖbeavermoneyᚗappᚋentᚐHouseholdCurrency(ctx, selections, v)
+			return ec.marshalNHouseholdCurrency2ᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrency(ctx, selections, v)
 		},
 		true,
 		true,
@@ -14439,7 +14439,7 @@ func (ec *executionContext) _Mutation_updateHouseholdCurrency(ctx context.Contex
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.HouseholdCurrency) graphql.Marshaler {
-			return ec.marshalNHouseholdCurrency2ᚖbeavermoneyᚗappᚋentᚐHouseholdCurrency(ctx, selections, v)
+			return ec.marshalNHouseholdCurrency2ᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrency(ctx, selections, v)
 		},
 		true,
 		true,
@@ -14483,7 +14483,7 @@ func (ec *executionContext) _Mutation_deleteHouseholdCurrency(ctx context.Contex
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *model.DeleteHouseholdCurrencyPayload) graphql.Marshaler {
-			return ec.marshalNDeleteHouseholdCurrencyPayload2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐDeleteHouseholdCurrencyPayload(ctx, selections, v)
+			return ec.marshalNDeleteHouseholdCurrencyPayload2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐDeleteHouseholdCurrencyPayload(ctx, selections, v)
 		},
 		true,
 		true,
@@ -14527,7 +14527,7 @@ func (ec *executionContext) _Mutation_addHouseholdUser(ctx context.Context, fiel
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.UserHousehold) graphql.Marshaler {
-			return ec.marshalNUserHousehold2ᚖbeavermoneyᚗappᚋentᚐUserHousehold(ctx, selections, v)
+			return ec.marshalNUserHousehold2ᚖcorgimoneyᚗcomᚋentᚐUserHousehold(ctx, selections, v)
 		},
 		true,
 		true,
@@ -14571,7 +14571,7 @@ func (ec *executionContext) _Mutation_removeHouseholdUser(ctx context.Context, f
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *model.RemoveHouseholdUserPayload) graphql.Marshaler {
-			return ec.marshalNRemoveHouseholdUserPayload2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐRemoveHouseholdUserPayload(ctx, selections, v)
+			return ec.marshalNRemoveHouseholdUserPayload2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐRemoveHouseholdUserPayload(ctx, selections, v)
 		},
 		true,
 		true,
@@ -14615,7 +14615,7 @@ func (ec *executionContext) _Mutation_updateHouseholdUserRole(ctx context.Contex
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.UserHousehold) graphql.Marshaler {
-			return ec.marshalNUserHousehold2ᚖbeavermoneyᚗappᚋentᚐUserHousehold(ctx, selections, v)
+			return ec.marshalNUserHousehold2ᚖcorgimoneyᚗcomᚋentᚐUserHousehold(ctx, selections, v)
 		},
 		true,
 		true,
@@ -14659,7 +14659,7 @@ func (ec *executionContext) _Mutation_confirmInvestmentAverage(ctx context.Conte
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Investment) graphql.Marshaler {
-			return ec.marshalNInvestment2ᚖbeavermoneyᚗappᚋentᚐInvestment(ctx, selections, v)
+			return ec.marshalNInvestment2ᚖcorgimoneyᚗcomᚋentᚐInvestment(ctx, selections, v)
 		},
 		true,
 		true,
@@ -14703,7 +14703,7 @@ func (ec *executionContext) _Mutation_createSnapshot(ctx context.Context, field 
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.SnapshotEdge) graphql.Marshaler {
-			return ec.marshalNSnapshotEdge2ᚖbeavermoneyᚗappᚋentᚐSnapshotEdge(ctx, selections, v)
+			return ec.marshalNSnapshotEdge2ᚖcorgimoneyᚗcomᚋentᚐSnapshotEdge(ctx, selections, v)
 		},
 		true,
 		true,
@@ -14747,7 +14747,7 @@ func (ec *executionContext) _Mutation_updateSnapshot(ctx context.Context, field 
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.SnapshotEdge) graphql.Marshaler {
-			return ec.marshalNSnapshotEdge2ᚖbeavermoneyᚗappᚋentᚐSnapshotEdge(ctx, selections, v)
+			return ec.marshalNSnapshotEdge2ᚖcorgimoneyᚗcomᚋentᚐSnapshotEdge(ctx, selections, v)
 		},
 		true,
 		true,
@@ -14791,7 +14791,7 @@ func (ec *executionContext) _Mutation_deleteSnapshot(ctx context.Context, field 
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *model.DeleteSnapshotPayload) graphql.Marshaler {
-			return ec.marshalNDeleteSnapshotPayload2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐDeleteSnapshotPayload(ctx, selections, v)
+			return ec.marshalNDeleteSnapshotPayload2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐDeleteSnapshotPayload(ctx, selections, v)
 		},
 		true,
 		true,
@@ -14950,7 +14950,7 @@ func (ec *executionContext) _Query_node(ctx context.Context, field graphql.Colle
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v ent.Noder) graphql.Marshaler {
-			return ec.marshalONode2beavermoneyᚗappᚋentᚐNoder(ctx, selections, v)
+			return ec.marshalONode2corgimoneyᚗcomᚋentᚐNoder(ctx, selections, v)
 		},
 		true,
 		false,
@@ -14994,7 +14994,7 @@ func (ec *executionContext) _Query_nodes(ctx context.Context, field graphql.Coll
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []ent.Noder) graphql.Marshaler {
-			return ec.marshalNNode2ᚕbeavermoneyᚗappᚋentᚐNoder(ctx, selections, v)
+			return ec.marshalNNode2ᚕcorgimoneyᚗcomᚋentᚐNoder(ctx, selections, v)
 		},
 		true,
 		true,
@@ -15038,7 +15038,7 @@ func (ec *executionContext) _Query_accounts(ctx context.Context, field graphql.C
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.AccountConnection) graphql.Marshaler {
-			return ec.marshalNAccountConnection2ᚖbeavermoneyᚗappᚋentᚐAccountConnection(ctx, selections, v)
+			return ec.marshalNAccountConnection2ᚖcorgimoneyᚗcomᚋentᚐAccountConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -15081,7 +15081,7 @@ func (ec *executionContext) _Query_households(ctx context.Context, field graphql
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.Household) graphql.Marshaler {
-			return ec.marshalNHousehold2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdᚄ(ctx, selections, v)
+			return ec.marshalNHousehold2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdᚄ(ctx, selections, v)
 		},
 		true,
 		true,
@@ -15114,7 +15114,7 @@ func (ec *executionContext) _Query_householdCurrencies(ctx context.Context, fiel
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.HouseholdCurrencyConnection) graphql.Marshaler {
-			return ec.marshalNHouseholdCurrencyConnection2ᚖbeavermoneyᚗappᚋentᚐHouseholdCurrencyConnection(ctx, selections, v)
+			return ec.marshalNHouseholdCurrencyConnection2ᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrencyConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -15158,7 +15158,7 @@ func (ec *executionContext) _Query_investments(ctx context.Context, field graphq
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.InvestmentConnection) graphql.Marshaler {
-			return ec.marshalNInvestmentConnection2ᚖbeavermoneyᚗappᚋentᚐInvestmentConnection(ctx, selections, v)
+			return ec.marshalNInvestmentConnection2ᚖcorgimoneyᚗcomᚋentᚐInvestmentConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -15202,7 +15202,7 @@ func (ec *executionContext) _Query_investmentLots(ctx context.Context, field gra
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.InvestmentLotConnection) graphql.Marshaler {
-			return ec.marshalNInvestmentLotConnection2ᚖbeavermoneyᚗappᚋentᚐInvestmentLotConnection(ctx, selections, v)
+			return ec.marshalNInvestmentLotConnection2ᚖcorgimoneyᚗcomᚋentᚐInvestmentLotConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -15246,7 +15246,7 @@ func (ec *executionContext) _Query_merchants(ctx context.Context, field graphql.
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.MerchantConnection) graphql.Marshaler {
-			return ec.marshalNMerchantConnection2ᚖbeavermoneyᚗappᚋentᚐMerchantConnection(ctx, selections, v)
+			return ec.marshalNMerchantConnection2ᚖcorgimoneyᚗcomᚋentᚐMerchantConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -15290,7 +15290,7 @@ func (ec *executionContext) _Query_recurringSubscriptions(ctx context.Context, f
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.RecurringSubscriptionConnection) graphql.Marshaler {
-			return ec.marshalNRecurringSubscriptionConnection2ᚖbeavermoneyᚗappᚋentᚐRecurringSubscriptionConnection(ctx, selections, v)
+			return ec.marshalNRecurringSubscriptionConnection2ᚖcorgimoneyᚗcomᚋentᚐRecurringSubscriptionConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -15334,7 +15334,7 @@ func (ec *executionContext) _Query_snapshots(ctx context.Context, field graphql.
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.SnapshotConnection) graphql.Marshaler {
-			return ec.marshalNSnapshotConnection2ᚖbeavermoneyᚗappᚋentᚐSnapshotConnection(ctx, selections, v)
+			return ec.marshalNSnapshotConnection2ᚖcorgimoneyᚗcomᚋentᚐSnapshotConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -15378,7 +15378,7 @@ func (ec *executionContext) _Query_snapshotEntries(ctx context.Context, field gr
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.SnapshotEntryConnection) graphql.Marshaler {
-			return ec.marshalNSnapshotEntryConnection2ᚖbeavermoneyᚗappᚋentᚐSnapshotEntryConnection(ctx, selections, v)
+			return ec.marshalNSnapshotEntryConnection2ᚖcorgimoneyᚗcomᚋentᚐSnapshotEntryConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -15422,7 +15422,7 @@ func (ec *executionContext) _Query_transactions(ctx context.Context, field graph
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.TransactionConnection) graphql.Marshaler {
-			return ec.marshalNTransactionConnection2ᚖbeavermoneyᚗappᚋentᚐTransactionConnection(ctx, selections, v)
+			return ec.marshalNTransactionConnection2ᚖcorgimoneyᚗcomᚋentᚐTransactionConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -15466,7 +15466,7 @@ func (ec *executionContext) _Query_transactionCategories(ctx context.Context, fi
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.TransactionCategoryConnection) graphql.Marshaler {
-			return ec.marshalNTransactionCategoryConnection2ᚖbeavermoneyᚗappᚋentᚐTransactionCategoryConnection(ctx, selections, v)
+			return ec.marshalNTransactionCategoryConnection2ᚖcorgimoneyᚗcomᚋentᚐTransactionCategoryConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -15510,7 +15510,7 @@ func (ec *executionContext) _Query_transactionEntries(ctx context.Context, field
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.TransactionEntryConnection) graphql.Marshaler {
-			return ec.marshalNTransactionEntryConnection2ᚖbeavermoneyᚗappᚋentᚐTransactionEntryConnection(ctx, selections, v)
+			return ec.marshalNTransactionEntryConnection2ᚖcorgimoneyᚗcomᚋentᚐTransactionEntryConnection(ctx, selections, v)
 		},
 		true,
 		true,
@@ -15553,7 +15553,7 @@ func (ec *executionContext) _Query_userHouseholds(ctx context.Context, field gra
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.UserHousehold) graphql.Marshaler {
-			return ec.marshalNUserHousehold2ᚕᚖbeavermoneyᚗappᚋentᚐUserHouseholdᚄ(ctx, selections, v)
+			return ec.marshalNUserHousehold2ᚕᚖcorgimoneyᚗcomᚋentᚐUserHouseholdᚄ(ctx, selections, v)
 		},
 		true,
 		true,
@@ -15585,7 +15585,7 @@ func (ec *executionContext) _Query_user(ctx context.Context, field graphql.Colle
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.User) graphql.Marshaler {
-			return ec.marshalNUser2ᚖbeavermoneyᚗappᚋentᚐUser(ctx, selections, v)
+			return ec.marshalNUser2ᚖcorgimoneyᚗcomᚋentᚐUser(ctx, selections, v)
 		},
 		true,
 		true,
@@ -15617,7 +15617,7 @@ func (ec *executionContext) _Query_household(ctx context.Context, field graphql.
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Household) graphql.Marshaler {
-			return ec.marshalNHousehold2ᚖbeavermoneyᚗappᚋentᚐHousehold(ctx, selections, v)
+			return ec.marshalNHousehold2ᚖcorgimoneyᚗcomᚋentᚐHousehold(ctx, selections, v)
 		},
 		true,
 		true,
@@ -15649,7 +15649,7 @@ func (ec *executionContext) _Query_userHousehold(ctx context.Context, field grap
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.UserHousehold) graphql.Marshaler {
-			return ec.marshalNUserHousehold2ᚖbeavermoneyᚗappᚋentᚐUserHousehold(ctx, selections, v)
+			return ec.marshalNUserHousehold2ᚖcorgimoneyᚗcomᚋentᚐUserHousehold(ctx, selections, v)
 		},
 		true,
 		true,
@@ -15682,7 +15682,7 @@ func (ec *executionContext) _Query_stockQuote(ctx context.Context, field graphql
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *model.StockQuoteResult) graphql.Marshaler {
-			return ec.marshalOStockQuoteResult2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐStockQuoteResult(ctx, selections, v)
+			return ec.marshalOStockQuoteResult2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐStockQuoteResult(ctx, selections, v)
 		},
 		true,
 		false,
@@ -15726,7 +15726,7 @@ func (ec *executionContext) _Query_cryptoQuote(ctx context.Context, field graphq
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *model.CryptoQuoteResult) graphql.Marshaler {
-			return ec.marshalOCryptoQuoteResult2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐCryptoQuoteResult(ctx, selections, v)
+			return ec.marshalOCryptoQuoteResult2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐCryptoQuoteResult(ctx, selections, v)
 		},
 		true,
 		false,
@@ -15960,7 +15960,7 @@ func (ec *executionContext) _RecurringSubscription_interval(ctx context.Context,
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v recurringsubscription.Interval) graphql.Marshaler {
-			return ec.marshalNRecurringSubscriptionInterval2beavermoneyᚗappᚋentᚋrecurringsubscriptionᚐInterval(ctx, selections, v)
+			return ec.marshalNRecurringSubscriptionInterval2corgimoneyᚗcomᚋentᚋrecurringsubscriptionᚐInterval(ctx, selections, v)
 		},
 		true,
 		true,
@@ -16144,7 +16144,7 @@ func (ec *executionContext) _RecurringSubscription_household(ctx context.Context
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Household) graphql.Marshaler {
-			return ec.marshalNHousehold2ᚖbeavermoneyᚗappᚋentᚐHousehold(ctx, selections, v)
+			return ec.marshalNHousehold2ᚖcorgimoneyᚗcomᚋentᚐHousehold(ctx, selections, v)
 		},
 		true,
 		true,
@@ -16176,7 +16176,7 @@ func (ec *executionContext) _RecurringSubscription_householdCurrency(ctx context
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.HouseholdCurrency) graphql.Marshaler {
-			return ec.marshalNHouseholdCurrency2ᚖbeavermoneyᚗappᚋentᚐHouseholdCurrency(ctx, selections, v)
+			return ec.marshalNHouseholdCurrency2ᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrency(ctx, selections, v)
 		},
 		true,
 		true,
@@ -16208,7 +16208,7 @@ func (ec *executionContext) _RecurringSubscription_user(ctx context.Context, fie
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.User) graphql.Marshaler {
-			return ec.marshalNUser2ᚖbeavermoneyᚗappᚋentᚐUser(ctx, selections, v)
+			return ec.marshalNUser2ᚖcorgimoneyᚗcomᚋentᚐUser(ctx, selections, v)
 		},
 		true,
 		true,
@@ -16240,7 +16240,7 @@ func (ec *executionContext) _RecurringSubscriptionConnection_edges(ctx context.C
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.RecurringSubscriptionEdge) graphql.Marshaler {
-			return ec.marshalORecurringSubscriptionEdge2ᚕᚖbeavermoneyᚗappᚋentᚐRecurringSubscriptionEdge(ctx, selections, v)
+			return ec.marshalORecurringSubscriptionEdge2ᚕᚖcorgimoneyᚗcomᚋentᚐRecurringSubscriptionEdge(ctx, selections, v)
 		},
 		true,
 		false,
@@ -16327,7 +16327,7 @@ func (ec *executionContext) _RecurringSubscriptionEdge_node(ctx context.Context,
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.RecurringSubscription) graphql.Marshaler {
-			return ec.marshalORecurringSubscription2ᚖbeavermoneyᚗappᚋentᚐRecurringSubscription(ctx, selections, v)
+			return ec.marshalORecurringSubscription2ᚖcorgimoneyᚗcomᚋentᚐRecurringSubscription(ctx, selections, v)
 		},
 		true,
 		false,
@@ -16543,7 +16543,7 @@ func (ec *executionContext) _Snapshot_household(ctx context.Context, field graph
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Household) graphql.Marshaler {
-			return ec.marshalNHousehold2ᚖbeavermoneyᚗappᚋentᚐHousehold(ctx, selections, v)
+			return ec.marshalNHousehold2ᚖcorgimoneyᚗcomᚋentᚐHousehold(ctx, selections, v)
 		},
 		true,
 		true,
@@ -16575,7 +16575,7 @@ func (ec *executionContext) _Snapshot_snapshotEntries(ctx context.Context, field
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.SnapshotEntry) graphql.Marshaler {
-			return ec.marshalOSnapshotEntry2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotEntryᚄ(ctx, selections, v)
+			return ec.marshalOSnapshotEntry2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotEntryᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -16607,7 +16607,7 @@ func (ec *executionContext) _Snapshot_snapshotRates(ctx context.Context, field g
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.SnapshotRate) graphql.Marshaler {
-			return ec.marshalOSnapshotRate2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotRateᚄ(ctx, selections, v)
+			return ec.marshalOSnapshotRate2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotRateᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -16639,7 +16639,7 @@ func (ec *executionContext) _Snapshot_review(ctx context.Context, field graphql.
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *model.SnapshotReview) graphql.Marshaler {
-			return ec.marshalOSnapshotReview2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐSnapshotReview(ctx, selections, v)
+			return ec.marshalOSnapshotReview2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐSnapshotReview(ctx, selections, v)
 		},
 		true,
 		false,
@@ -16924,7 +16924,7 @@ func (ec *executionContext) _SnapshotAccountState_holdings(ctx context.Context, 
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*model.SnapshotInvestmentState) graphql.Marshaler {
-			return ec.marshalNSnapshotInvestmentState2ᚕᚖbeavermoneyᚗappᚋgqlᚋmodelᚐSnapshotInvestmentStateᚄ(ctx, selections, v)
+			return ec.marshalNSnapshotInvestmentState2ᚕᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐSnapshotInvestmentStateᚄ(ctx, selections, v)
 		},
 		true,
 		true,
@@ -16956,7 +16956,7 @@ func (ec *executionContext) _SnapshotConnection_edges(ctx context.Context, field
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.SnapshotEdge) graphql.Marshaler {
-			return ec.marshalOSnapshotEdge2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotEdge(ctx, selections, v)
+			return ec.marshalOSnapshotEdge2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotEdge(ctx, selections, v)
 		},
 		true,
 		false,
@@ -17043,7 +17043,7 @@ func (ec *executionContext) _SnapshotEdge_node(ctx context.Context, field graphq
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Snapshot) graphql.Marshaler {
-			return ec.marshalOSnapshot2ᚖbeavermoneyᚗappᚋentᚐSnapshot(ctx, selections, v)
+			return ec.marshalOSnapshot2ᚖcorgimoneyᚗcomᚋentᚐSnapshot(ctx, selections, v)
 		},
 		true,
 		false,
@@ -17374,7 +17374,7 @@ func (ec *executionContext) _SnapshotEntry_household(ctx context.Context, field 
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Household) graphql.Marshaler {
-			return ec.marshalNHousehold2ᚖbeavermoneyᚗappᚋentᚐHousehold(ctx, selections, v)
+			return ec.marshalNHousehold2ᚖcorgimoneyᚗcomᚋentᚐHousehold(ctx, selections, v)
 		},
 		true,
 		true,
@@ -17406,7 +17406,7 @@ func (ec *executionContext) _SnapshotEntry_householdCurrency(ctx context.Context
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.HouseholdCurrency) graphql.Marshaler {
-			return ec.marshalNHouseholdCurrency2ᚖbeavermoneyᚗappᚋentᚐHouseholdCurrency(ctx, selections, v)
+			return ec.marshalNHouseholdCurrency2ᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrency(ctx, selections, v)
 		},
 		true,
 		true,
@@ -17438,7 +17438,7 @@ func (ec *executionContext) _SnapshotEntry_user(ctx context.Context, field graph
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.User) graphql.Marshaler {
-			return ec.marshalNUser2ᚖbeavermoneyᚗappᚋentᚐUser(ctx, selections, v)
+			return ec.marshalNUser2ᚖcorgimoneyᚗcomᚋentᚐUser(ctx, selections, v)
 		},
 		true,
 		true,
@@ -17470,7 +17470,7 @@ func (ec *executionContext) _SnapshotEntry_snapshot(ctx context.Context, field g
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Snapshot) graphql.Marshaler {
-			return ec.marshalNSnapshot2ᚖbeavermoneyᚗappᚋentᚐSnapshot(ctx, selections, v)
+			return ec.marshalNSnapshot2ᚖcorgimoneyᚗcomᚋentᚐSnapshot(ctx, selections, v)
 		},
 		true,
 		true,
@@ -17502,7 +17502,7 @@ func (ec *executionContext) _SnapshotEntryConnection_edges(ctx context.Context, 
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.SnapshotEntryEdge) graphql.Marshaler {
-			return ec.marshalOSnapshotEntryEdge2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotEntryEdge(ctx, selections, v)
+			return ec.marshalOSnapshotEntryEdge2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotEntryEdge(ctx, selections, v)
 		},
 		true,
 		false,
@@ -17589,7 +17589,7 @@ func (ec *executionContext) _SnapshotEntryEdge_node(ctx context.Context, field g
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.SnapshotEntry) graphql.Marshaler {
-			return ec.marshalOSnapshotEntry2ᚖbeavermoneyᚗappᚋentᚐSnapshotEntry(ctx, selections, v)
+			return ec.marshalOSnapshotEntry2ᚖcorgimoneyᚗcomᚋentᚐSnapshotEntry(ctx, selections, v)
 		},
 		true,
 		false,
@@ -18081,7 +18081,7 @@ func (ec *executionContext) _SnapshotRate_household(ctx context.Context, field g
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Household) graphql.Marshaler {
-			return ec.marshalNHousehold2ᚖbeavermoneyᚗappᚋentᚐHousehold(ctx, selections, v)
+			return ec.marshalNHousehold2ᚖcorgimoneyᚗcomᚋentᚐHousehold(ctx, selections, v)
 		},
 		true,
 		true,
@@ -18113,7 +18113,7 @@ func (ec *executionContext) _SnapshotRate_snapshot(ctx context.Context, field gr
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Snapshot) graphql.Marshaler {
-			return ec.marshalNSnapshot2ᚖbeavermoneyᚗappᚋentᚐSnapshot(ctx, selections, v)
+			return ec.marshalNSnapshot2ᚖcorgimoneyᚗcomᚋentᚐSnapshot(ctx, selections, v)
 		},
 		true,
 		true,
@@ -18145,7 +18145,7 @@ func (ec *executionContext) _SnapshotRate_fromCurrency(ctx context.Context, fiel
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.HouseholdCurrency) graphql.Marshaler {
-			return ec.marshalNHouseholdCurrency2ᚖbeavermoneyᚗappᚋentᚐHouseholdCurrency(ctx, selections, v)
+			return ec.marshalNHouseholdCurrency2ᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrency(ctx, selections, v)
 		},
 		true,
 		true,
@@ -18177,7 +18177,7 @@ func (ec *executionContext) _SnapshotRate_toCurrency(ctx context.Context, field 
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.HouseholdCurrency) graphql.Marshaler {
-			return ec.marshalNHouseholdCurrency2ᚖbeavermoneyᚗappᚋentᚐHouseholdCurrency(ctx, selections, v)
+			return ec.marshalNHouseholdCurrency2ᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrency(ctx, selections, v)
 		},
 		true,
 		true,
@@ -18209,7 +18209,7 @@ func (ec *executionContext) _SnapshotRateConnection_edges(ctx context.Context, f
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.SnapshotRateEdge) graphql.Marshaler {
-			return ec.marshalOSnapshotRateEdge2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotRateEdge(ctx, selections, v)
+			return ec.marshalOSnapshotRateEdge2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotRateEdge(ctx, selections, v)
 		},
 		true,
 		false,
@@ -18296,7 +18296,7 @@ func (ec *executionContext) _SnapshotRateEdge_node(ctx context.Context, field gr
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.SnapshotRate) graphql.Marshaler {
-			return ec.marshalOSnapshotRate2ᚖbeavermoneyᚗappᚋentᚐSnapshotRate(ctx, selections, v)
+			return ec.marshalOSnapshotRate2ᚖcorgimoneyᚗcomᚋentᚐSnapshotRate(ctx, selections, v)
 		},
 		true,
 		false,
@@ -18489,7 +18489,7 @@ func (ec *executionContext) _SnapshotReview_accounts(ctx context.Context, field 
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*model.SnapshotAccountState) graphql.Marshaler {
-			return ec.marshalNSnapshotAccountState2ᚕᚖbeavermoneyᚗappᚋgqlᚋmodelᚐSnapshotAccountStateᚄ(ctx, selections, v)
+			return ec.marshalNSnapshotAccountState2ᚕᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐSnapshotAccountStateᚄ(ctx, selections, v)
 		},
 		true,
 		true,
@@ -18521,7 +18521,7 @@ func (ec *executionContext) _SnapshotReview_rates(ctx context.Context, field gra
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*model.SnapshotRateState) graphql.Marshaler {
-			return ec.marshalNSnapshotRateState2ᚕᚖbeavermoneyᚗappᚋgqlᚋmodelᚐSnapshotRateStateᚄ(ctx, selections, v)
+			return ec.marshalNSnapshotRateState2ᚕᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐSnapshotRateStateᚄ(ctx, selections, v)
 		},
 		true,
 		true,
@@ -18921,7 +18921,7 @@ func (ec *executionContext) _Transaction_merchant(ctx context.Context, field gra
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Merchant) graphql.Marshaler {
-			return ec.marshalOMerchant2ᚖbeavermoneyᚗappᚋentᚐMerchant(ctx, selections, v)
+			return ec.marshalOMerchant2ᚖcorgimoneyᚗcomᚋentᚐMerchant(ctx, selections, v)
 		},
 		true,
 		false,
@@ -18953,7 +18953,7 @@ func (ec *executionContext) _Transaction_user(ctx context.Context, field graphql
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.User) graphql.Marshaler {
-			return ec.marshalNUser2ᚖbeavermoneyᚗappᚋentᚐUser(ctx, selections, v)
+			return ec.marshalNUser2ᚖcorgimoneyᚗcomᚋentᚐUser(ctx, selections, v)
 		},
 		true,
 		true,
@@ -18985,7 +18985,7 @@ func (ec *executionContext) _Transaction_household(ctx context.Context, field gr
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Household) graphql.Marshaler {
-			return ec.marshalNHousehold2ᚖbeavermoneyᚗappᚋentᚐHousehold(ctx, selections, v)
+			return ec.marshalNHousehold2ᚖcorgimoneyᚗcomᚋentᚐHousehold(ctx, selections, v)
 		},
 		true,
 		true,
@@ -19017,7 +19017,7 @@ func (ec *executionContext) _Transaction_category(ctx context.Context, field gra
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.TransactionCategory) graphql.Marshaler {
-			return ec.marshalNTransactionCategory2ᚖbeavermoneyᚗappᚋentᚐTransactionCategory(ctx, selections, v)
+			return ec.marshalNTransactionCategory2ᚖcorgimoneyᚗcomᚋentᚐTransactionCategory(ctx, selections, v)
 		},
 		true,
 		true,
@@ -19049,7 +19049,7 @@ func (ec *executionContext) _Transaction_transactionEntries(ctx context.Context,
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.TransactionEntry) graphql.Marshaler {
-			return ec.marshalOTransactionEntry2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionEntryᚄ(ctx, selections, v)
+			return ec.marshalOTransactionEntry2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionEntryᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -19081,7 +19081,7 @@ func (ec *executionContext) _Transaction_investmentLots(ctx context.Context, fie
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.InvestmentLot) graphql.Marshaler {
-			return ec.marshalOInvestmentLot2ᚕᚖbeavermoneyᚗappᚋentᚐInvestmentLotᚄ(ctx, selections, v)
+			return ec.marshalOInvestmentLot2ᚕᚖcorgimoneyᚗcomᚋentᚐInvestmentLotᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -19228,7 +19228,7 @@ func (ec *executionContext) _TransactionCategory_type(ctx context.Context, field
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v transactioncategory.Type) graphql.Marshaler {
-			return ec.marshalNTransactionCategoryType2beavermoneyᚗappᚋentᚋtransactioncategoryᚐType(ctx, selections, v)
+			return ec.marshalNTransactionCategoryType2corgimoneyᚗcomᚋentᚋtransactioncategoryᚐType(ctx, selections, v)
 		},
 		true,
 		true,
@@ -19297,7 +19297,7 @@ func (ec *executionContext) _TransactionCategory_household(ctx context.Context, 
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Household) graphql.Marshaler {
-			return ec.marshalNHousehold2ᚖbeavermoneyᚗappᚋentᚐHousehold(ctx, selections, v)
+			return ec.marshalNHousehold2ᚖcorgimoneyᚗcomᚋentᚐHousehold(ctx, selections, v)
 		},
 		true,
 		true,
@@ -19329,7 +19329,7 @@ func (ec *executionContext) _TransactionCategory_transactions(ctx context.Contex
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.Transaction) graphql.Marshaler {
-			return ec.marshalOTransaction2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionᚄ(ctx, selections, v)
+			return ec.marshalOTransaction2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -19361,7 +19361,7 @@ func (ec *executionContext) _TransactionCategory_latestTransaction(ctx context.C
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Transaction) graphql.Marshaler {
-			return ec.marshalOTransaction2ᚖbeavermoneyᚗappᚋentᚐTransaction(ctx, selections, v)
+			return ec.marshalOTransaction2ᚖcorgimoneyᚗcomᚋentᚐTransaction(ctx, selections, v)
 		},
 		true,
 		false,
@@ -19393,7 +19393,7 @@ func (ec *executionContext) _TransactionCategoryConnection_edges(ctx context.Con
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.TransactionCategoryEdge) graphql.Marshaler {
-			return ec.marshalOTransactionCategoryEdge2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionCategoryEdge(ctx, selections, v)
+			return ec.marshalOTransactionCategoryEdge2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionCategoryEdge(ctx, selections, v)
 		},
 		true,
 		false,
@@ -19480,7 +19480,7 @@ func (ec *executionContext) _TransactionCategoryEdge_node(ctx context.Context, f
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.TransactionCategory) graphql.Marshaler {
-			return ec.marshalOTransactionCategory2ᚖbeavermoneyᚗappᚋentᚐTransactionCategory(ctx, selections, v)
+			return ec.marshalOTransactionCategory2ᚖcorgimoneyᚗcomᚋentᚐTransactionCategory(ctx, selections, v)
 		},
 		true,
 		false,
@@ -19535,7 +19535,7 @@ func (ec *executionContext) _TransactionConnection_edges(ctx context.Context, fi
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.TransactionEdge) graphql.Marshaler {
-			return ec.marshalOTransactionEdge2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionEdge(ctx, selections, v)
+			return ec.marshalOTransactionEdge2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionEdge(ctx, selections, v)
 		},
 		true,
 		false,
@@ -19622,7 +19622,7 @@ func (ec *executionContext) _TransactionEdge_node(ctx context.Context, field gra
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Transaction) graphql.Marshaler {
-			return ec.marshalOTransaction2ᚖbeavermoneyᚗappᚋentᚐTransaction(ctx, selections, v)
+			return ec.marshalOTransaction2ᚖcorgimoneyᚗcomᚋentᚐTransaction(ctx, selections, v)
 		},
 		true,
 		false,
@@ -19838,7 +19838,7 @@ func (ec *executionContext) _TransactionEntry_household(ctx context.Context, fie
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Household) graphql.Marshaler {
-			return ec.marshalNHousehold2ᚖbeavermoneyᚗappᚋentᚐHousehold(ctx, selections, v)
+			return ec.marshalNHousehold2ᚖcorgimoneyᚗcomᚋentᚐHousehold(ctx, selections, v)
 		},
 		true,
 		true,
@@ -19870,7 +19870,7 @@ func (ec *executionContext) _TransactionEntry_account(ctx context.Context, field
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Account) graphql.Marshaler {
-			return ec.marshalNAccount2ᚖbeavermoneyᚗappᚋentᚐAccount(ctx, selections, v)
+			return ec.marshalNAccount2ᚖcorgimoneyᚗcomᚋentᚐAccount(ctx, selections, v)
 		},
 		true,
 		true,
@@ -19902,7 +19902,7 @@ func (ec *executionContext) _TransactionEntry_transaction(ctx context.Context, f
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Transaction) graphql.Marshaler {
-			return ec.marshalNTransaction2ᚖbeavermoneyᚗappᚋentᚐTransaction(ctx, selections, v)
+			return ec.marshalNTransaction2ᚖcorgimoneyᚗcomᚋentᚐTransaction(ctx, selections, v)
 		},
 		true,
 		true,
@@ -19934,7 +19934,7 @@ func (ec *executionContext) _TransactionEntryConnection_edges(ctx context.Contex
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.TransactionEntryEdge) graphql.Marshaler {
-			return ec.marshalOTransactionEntryEdge2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionEntryEdge(ctx, selections, v)
+			return ec.marshalOTransactionEntryEdge2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionEntryEdge(ctx, selections, v)
 		},
 		true,
 		false,
@@ -20021,7 +20021,7 @@ func (ec *executionContext) _TransactionEntryEdge_node(ctx context.Context, fiel
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.TransactionEntry) graphql.Marshaler {
-			return ec.marshalOTransactionEntry2ᚖbeavermoneyᚗappᚋentᚐTransactionEntry(ctx, selections, v)
+			return ec.marshalOTransactionEntry2ᚖcorgimoneyᚗcomᚋentᚐTransactionEntry(ctx, selections, v)
 		},
 		true,
 		false,
@@ -20214,7 +20214,7 @@ func (ec *executionContext) _User_households(ctx context.Context, field graphql.
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.Household) graphql.Marshaler {
-			return ec.marshalOHousehold2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdᚄ(ctx, selections, v)
+			return ec.marshalOHousehold2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -20246,7 +20246,7 @@ func (ec *executionContext) _User_accounts(ctx context.Context, field graphql.Co
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.Account) graphql.Marshaler {
-			return ec.marshalOAccount2ᚕᚖbeavermoneyᚗappᚋentᚐAccountᚄ(ctx, selections, v)
+			return ec.marshalOAccount2ᚕᚖcorgimoneyᚗcomᚋentᚐAccountᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -20278,7 +20278,7 @@ func (ec *executionContext) _User_investments(ctx context.Context, field graphql
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.Investment) graphql.Marshaler {
-			return ec.marshalOInvestment2ᚕᚖbeavermoneyᚗappᚋentᚐInvestmentᚄ(ctx, selections, v)
+			return ec.marshalOInvestment2ᚕᚖcorgimoneyᚗcomᚋentᚐInvestmentᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -20310,7 +20310,7 @@ func (ec *executionContext) _User_transactions(ctx context.Context, field graphq
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.Transaction) graphql.Marshaler {
-			return ec.marshalOTransaction2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionᚄ(ctx, selections, v)
+			return ec.marshalOTransaction2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -20342,7 +20342,7 @@ func (ec *executionContext) _User_userKeys(ctx context.Context, field graphql.Co
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.UserKey) graphql.Marshaler {
-			return ec.marshalOUserKey2ᚕᚖbeavermoneyᚗappᚋentᚐUserKeyᚄ(ctx, selections, v)
+			return ec.marshalOUserKey2ᚕᚖcorgimoneyᚗcomᚋentᚐUserKeyᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -20374,7 +20374,7 @@ func (ec *executionContext) _User_recurringSubscriptions(ctx context.Context, fi
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.RecurringSubscription) graphql.Marshaler {
-			return ec.marshalORecurringSubscription2ᚕᚖbeavermoneyᚗappᚋentᚐRecurringSubscriptionᚄ(ctx, selections, v)
+			return ec.marshalORecurringSubscription2ᚕᚖcorgimoneyᚗcomᚋentᚐRecurringSubscriptionᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -20406,7 +20406,7 @@ func (ec *executionContext) _User_snapshotEntries(ctx context.Context, field gra
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.SnapshotEntry) graphql.Marshaler {
-			return ec.marshalOSnapshotEntry2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotEntryᚄ(ctx, selections, v)
+			return ec.marshalOSnapshotEntry2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotEntryᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -20438,7 +20438,7 @@ func (ec *executionContext) _User_userHouseholds(ctx context.Context, field grap
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v []*ent.UserHousehold) graphql.Marshaler {
-			return ec.marshalOUserHousehold2ᚕᚖbeavermoneyᚗappᚋentᚐUserHouseholdᚄ(ctx, selections, v)
+			return ec.marshalOUserHousehold2ᚕᚖcorgimoneyᚗcomᚋentᚐUserHouseholdᚄ(ctx, selections, v)
 		},
 		true,
 		false,
@@ -20585,7 +20585,7 @@ func (ec *executionContext) _UserHousehold_role(ctx context.Context, field graph
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v userhousehold.Role) graphql.Marshaler {
-			return ec.marshalNUserHouseholdRole2beavermoneyᚗappᚋentᚋuserhouseholdᚐRole(ctx, selections, v)
+			return ec.marshalNUserHouseholdRole2corgimoneyᚗcomᚋentᚋuserhouseholdᚐRole(ctx, selections, v)
 		},
 		true,
 		true,
@@ -20631,7 +20631,7 @@ func (ec *executionContext) _UserHousehold_user(ctx context.Context, field graph
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.User) graphql.Marshaler {
-			return ec.marshalNUser2ᚖbeavermoneyᚗappᚋentᚐUser(ctx, selections, v)
+			return ec.marshalNUser2ᚖcorgimoneyᚗcomᚋentᚐUser(ctx, selections, v)
 		},
 		true,
 		true,
@@ -20663,7 +20663,7 @@ func (ec *executionContext) _UserHousehold_household(ctx context.Context, field 
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.Household) graphql.Marshaler {
-			return ec.marshalNHousehold2ᚖbeavermoneyᚗappᚋentᚐHousehold(ctx, selections, v)
+			return ec.marshalNHousehold2ᚖcorgimoneyᚗcomᚋentᚐHousehold(ctx, selections, v)
 		},
 		true,
 		true,
@@ -20695,7 +20695,7 @@ func (ec *executionContext) _UserHousehold_householdCurrency(ctx context.Context
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.HouseholdCurrency) graphql.Marshaler {
-			return ec.marshalNHouseholdCurrency2ᚖbeavermoneyᚗappᚋentᚐHouseholdCurrency(ctx, selections, v)
+			return ec.marshalNHouseholdCurrency2ᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrency(ctx, selections, v)
 		},
 		true,
 		true,
@@ -20796,7 +20796,7 @@ func (ec *executionContext) _UserKey_provider(ctx context.Context, field graphql
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v userkey.Provider) graphql.Marshaler {
-			return ec.marshalNUserKeyProvider2beavermoneyᚗappᚋentᚋuserkeyᚐProvider(ctx, selections, v)
+			return ec.marshalNUserKeyProvider2corgimoneyᚗcomᚋentᚋuserkeyᚐProvider(ctx, selections, v)
 		},
 		true,
 		true,
@@ -20865,7 +20865,7 @@ func (ec *executionContext) _UserKey_user(ctx context.Context, field graphql.Col
 		},
 		nil,
 		func(ctx context.Context, selections ast.SelectionSet, v *ent.User) graphql.Marshaler {
-			return ec.marshalNUser2ᚖbeavermoneyᚗappᚋentᚐUser(ctx, selections, v)
+			return ec.marshalNUser2ᚖcorgimoneyᚗcomᚋentᚐUser(ctx, selections, v)
 		},
 		true,
 		true,
@@ -21963,21 +21963,21 @@ func (ec *executionContext) unmarshalInputAccountWhereInput(ctx context.Context,
 		switch k {
 		case "not":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("not"))
-			data, err := ec.unmarshalOAccountWhereInput2ᚖbeavermoneyᚗappᚋentᚐAccountWhereInput(ctx, v)
+			data, err := ec.unmarshalOAccountWhereInput2ᚖcorgimoneyᚗcomᚋentᚐAccountWhereInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Not = data
 		case "and":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("and"))
-			data, err := ec.unmarshalOAccountWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐAccountWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOAccountWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐAccountWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.And = data
 		case "or":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("or"))
-			data, err := ec.unmarshalOAccountWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐAccountWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOAccountWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐAccountWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -22271,28 +22271,28 @@ func (ec *executionContext) unmarshalInputAccountWhereInput(ctx context.Context,
 			it.NameContainsFold = data
 		case "type":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("type"))
-			data, err := ec.unmarshalOAccountType2ᚖbeavermoneyᚗappᚋentᚋaccountᚐType(ctx, v)
+			data, err := ec.unmarshalOAccountType2ᚖcorgimoneyᚗcomᚋentᚋaccountᚐType(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Type = data
 		case "typeNEQ":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("typeNEQ"))
-			data, err := ec.unmarshalOAccountType2ᚖbeavermoneyᚗappᚋentᚋaccountᚐType(ctx, v)
+			data, err := ec.unmarshalOAccountType2ᚖcorgimoneyᚗcomᚋentᚋaccountᚐType(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.TypeNEQ = data
 		case "typeIn":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("typeIn"))
-			data, err := ec.unmarshalOAccountType2ᚕbeavermoneyᚗappᚋentᚋaccountᚐTypeᚄ(ctx, v)
+			data, err := ec.unmarshalOAccountType2ᚕcorgimoneyᚗcomᚋentᚋaccountᚐTypeᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.TypeIn = data
 		case "typeNotIn":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("typeNotIn"))
-			data, err := ec.unmarshalOAccountType2ᚕbeavermoneyᚗappᚋentᚋaccountᚐTypeᚄ(ctx, v)
+			data, err := ec.unmarshalOAccountType2ᚕcorgimoneyᚗcomᚋentᚋaccountᚐTypeᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -22371,28 +22371,28 @@ func (ec *executionContext) unmarshalInputAccountWhereInput(ctx context.Context,
 			}
 		case "category":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("category"))
-			data, err := ec.unmarshalOAccountCategory2ᚖbeavermoneyᚗappᚋentᚋaccountᚐCategory(ctx, v)
+			data, err := ec.unmarshalOAccountCategory2ᚖcorgimoneyᚗcomᚋentᚋaccountᚐCategory(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Category = data
 		case "categoryNEQ":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("categoryNEQ"))
-			data, err := ec.unmarshalOAccountCategory2ᚖbeavermoneyᚗappᚋentᚋaccountᚐCategory(ctx, v)
+			data, err := ec.unmarshalOAccountCategory2ᚖcorgimoneyᚗcomᚋentᚋaccountᚐCategory(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.CategoryNEQ = data
 		case "categoryIn":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("categoryIn"))
-			data, err := ec.unmarshalOAccountCategory2ᚕbeavermoneyᚗappᚋentᚋaccountᚐCategoryᚄ(ctx, v)
+			data, err := ec.unmarshalOAccountCategory2ᚕcorgimoneyᚗcomᚋentᚋaccountᚐCategoryᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.CategoryIn = data
 		case "categoryNotIn":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("categoryNotIn"))
-			data, err := ec.unmarshalOAccountCategory2ᚕbeavermoneyᚗappᚋentᚋaccountᚐCategoryᚄ(ctx, v)
+			data, err := ec.unmarshalOAccountCategory2ᚕcorgimoneyᚗcomᚋentᚋaccountᚐCategoryᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -22667,7 +22667,7 @@ func (ec *executionContext) unmarshalInputAccountWhereInput(ctx context.Context,
 			it.HasHousehold = data
 		case "hasHouseholdWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasHouseholdWith"))
-			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -22681,7 +22681,7 @@ func (ec *executionContext) unmarshalInputAccountWhereInput(ctx context.Context,
 			it.HasHouseholdCurrency = data
 		case "hasHouseholdCurrencyWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasHouseholdCurrencyWith"))
-			data, err := ec.unmarshalOHouseholdCurrencyWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdCurrencyWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdCurrencyWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrencyWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -22695,7 +22695,7 @@ func (ec *executionContext) unmarshalInputAccountWhereInput(ctx context.Context,
 			it.HasUser = data
 		case "hasUserWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasUserWith"))
-			data, err := ec.unmarshalOUserWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐUserWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOUserWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐUserWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -22709,7 +22709,7 @@ func (ec *executionContext) unmarshalInputAccountWhereInput(ctx context.Context,
 			it.HasTransactionEntries = data
 		case "hasTransactionEntriesWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasTransactionEntriesWith"))
-			data, err := ec.unmarshalOTransactionEntryWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionEntryWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOTransactionEntryWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionEntryWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -22723,7 +22723,7 @@ func (ec *executionContext) unmarshalInputAccountWhereInput(ctx context.Context,
 			it.HasInvestments = data
 		case "hasInvestmentsWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasInvestmentsWith"))
-			data, err := ec.unmarshalOInvestmentWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐInvestmentWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOInvestmentWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐInvestmentWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -22760,7 +22760,7 @@ func (ec *executionContext) unmarshalInputAddHouseholdUserInput(ctx context.Cont
 			it.Email = data
 		case "role":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("role"))
-			data, err := ec.unmarshalNUserHouseholdRole2beavermoneyᚗappᚋentᚋuserhouseholdᚐRole(ctx, v)
+			data, err := ec.unmarshalNUserHouseholdRole2corgimoneyᚗcomᚋentᚋuserhouseholdᚐRole(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -22801,28 +22801,28 @@ func (ec *executionContext) unmarshalInputBuyInvestmentInputCustom(ctx context.C
 		switch k {
 		case "transaction":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("transaction"))
-			data, err := ec.unmarshalNCreateTransactionInput2ᚖbeavermoneyᚗappᚋentᚐCreateTransactionInput(ctx, v)
+			data, err := ec.unmarshalNCreateTransactionInput2ᚖcorgimoneyᚗcomᚋentᚐCreateTransactionInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Transaction = data
 		case "transactionEntry":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("transactionEntry"))
-			data, err := ec.unmarshalNCreateTransactionEntryInput2ᚖbeavermoneyᚗappᚋentᚐCreateTransactionEntryInput(ctx, v)
+			data, err := ec.unmarshalNCreateTransactionEntryInput2ᚖcorgimoneyᚗcomᚋentᚐCreateTransactionEntryInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.TransactionEntry = data
 		case "investmentLot":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("investmentLot"))
-			data, err := ec.unmarshalNCreateInvestmentLotInput2ᚖbeavermoneyᚗappᚋentᚐCreateInvestmentLotInput(ctx, v)
+			data, err := ec.unmarshalNCreateInvestmentLotInput2ᚖcorgimoneyᚗcomᚋentᚐCreateInvestmentLotInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.InvestmentLot = data
 		case "fees":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("fees"))
-			data, err := ec.unmarshalNCreateTransactionEntryInput2ᚕᚖbeavermoneyᚗappᚋentᚐCreateTransactionEntryInputᚄ(ctx, v)
+			data, err := ec.unmarshalNCreateTransactionEntryInput2ᚕᚖcorgimoneyᚗcomᚋentᚐCreateTransactionEntryInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -22859,7 +22859,7 @@ func (ec *executionContext) unmarshalInputCreateAccountInput(ctx context.Context
 			it.Name = data
 		case "type":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("type"))
-			data, err := ec.unmarshalNAccountType2beavermoneyᚗappᚋentᚋaccountᚐType(ctx, v)
+			data, err := ec.unmarshalNAccountType2corgimoneyᚗcomᚋentᚋaccountᚐType(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -22875,7 +22875,7 @@ func (ec *executionContext) unmarshalInputCreateAccountInput(ctx context.Context
 			}
 		case "category":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("category"))
-			data, err := ec.unmarshalOAccountCategory2ᚖbeavermoneyᚗappᚋentᚋaccountᚐCategory(ctx, v)
+			data, err := ec.unmarshalOAccountCategory2ᚖcorgimoneyᚗcomᚋentᚋaccountᚐCategory(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -22944,21 +22944,21 @@ func (ec *executionContext) unmarshalInputCreateExpenseInputCustom(ctx context.C
 			it.MerchantName = data
 		case "transaction":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("transaction"))
-			data, err := ec.unmarshalNCreateTransactionInput2ᚖbeavermoneyᚗappᚋentᚐCreateTransactionInput(ctx, v)
+			data, err := ec.unmarshalNCreateTransactionInput2ᚖcorgimoneyᚗcomᚋentᚐCreateTransactionInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Transaction = data
 		case "transactionEntry":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("transactionEntry"))
-			data, err := ec.unmarshalNCreateTransactionEntryInput2ᚖbeavermoneyᚗappᚋentᚐCreateTransactionEntryInput(ctx, v)
+			data, err := ec.unmarshalNCreateTransactionEntryInput2ᚖcorgimoneyᚗcomᚋentᚐCreateTransactionEntryInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.TransactionEntry = data
 		case "fees":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("fees"))
-			data, err := ec.unmarshalNCreateTransactionEntryInput2ᚕᚖbeavermoneyᚗappᚋentᚐCreateTransactionEntryInputᚄ(ctx, v)
+			data, err := ec.unmarshalNCreateTransactionEntryInput2ᚕᚖcorgimoneyᚗcomᚋentᚐCreateTransactionEntryInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -23125,7 +23125,7 @@ func (ec *executionContext) unmarshalInputCreateHouseholdInputCustom(ctx context
 		switch k {
 		case "input":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-			data, err := ec.unmarshalNCreateHouseholdInput2ᚖbeavermoneyᚗappᚋentᚐCreateHouseholdInput(ctx, v)
+			data, err := ec.unmarshalNCreateHouseholdInput2ᚖcorgimoneyᚗcomᚋentᚐCreateHouseholdInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -23166,21 +23166,21 @@ func (ec *executionContext) unmarshalInputCreateIncomeInputCustom(ctx context.Co
 		switch k {
 		case "transaction":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("transaction"))
-			data, err := ec.unmarshalNCreateTransactionInput2ᚖbeavermoneyᚗappᚋentᚐCreateTransactionInput(ctx, v)
+			data, err := ec.unmarshalNCreateTransactionInput2ᚖcorgimoneyᚗcomᚋentᚐCreateTransactionInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Transaction = data
 		case "transactionEntry":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("transactionEntry"))
-			data, err := ec.unmarshalNCreateTransactionEntryInput2ᚖbeavermoneyᚗappᚋentᚐCreateTransactionEntryInput(ctx, v)
+			data, err := ec.unmarshalNCreateTransactionEntryInput2ᚖcorgimoneyᚗcomᚋentᚐCreateTransactionEntryInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.TransactionEntry = data
 		case "fees":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("fees"))
-			data, err := ec.unmarshalNCreateTransactionEntryInput2ᚕᚖbeavermoneyᚗappᚋentᚐCreateTransactionEntryInputᚄ(ctx, v)
+			data, err := ec.unmarshalNCreateTransactionEntryInput2ᚕᚖcorgimoneyᚗcomᚋentᚐCreateTransactionEntryInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -23217,7 +23217,7 @@ func (ec *executionContext) unmarshalInputCreateInvestmentInput(ctx context.Cont
 			it.Name = data
 		case "type":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("type"))
-			data, err := ec.unmarshalNInvestmentType2beavermoneyᚗappᚋentᚋinvestmentᚐType(ctx, v)
+			data, err := ec.unmarshalNInvestmentType2corgimoneyᚗcomᚋentᚋinvestmentᚐType(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -23270,7 +23270,7 @@ func (ec *executionContext) unmarshalInputCreateInvestmentInputCustom(ctx contex
 		switch k {
 		case "input":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-			data, err := ec.unmarshalNCreateInvestmentInput2ᚖbeavermoneyᚗappᚋentᚐCreateInvestmentInput(ctx, v)
+			data, err := ec.unmarshalNCreateInvestmentInput2ᚖcorgimoneyᚗcomᚋentᚐCreateInvestmentInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -23362,7 +23362,7 @@ func (ec *executionContext) unmarshalInputCreateRecurringSubscriptionInput(ctx c
 			it.Name = data
 		case "interval":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("interval"))
-			data, err := ec.unmarshalNRecurringSubscriptionInterval2beavermoneyᚗappᚋentᚋrecurringsubscriptionᚐInterval(ctx, v)
+			data, err := ec.unmarshalNRecurringSubscriptionInterval2corgimoneyᚗcomᚋentᚋrecurringsubscriptionᚐInterval(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -23480,7 +23480,7 @@ func (ec *executionContext) unmarshalInputCreateTransactionCategoryInput(ctx con
 			it.Name = data
 		case "type":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("type"))
-			data, err := ec.unmarshalNTransactionCategoryType2beavermoneyᚗappᚋentᚋtransactioncategoryᚐType(ctx, v)
+			data, err := ec.unmarshalNTransactionCategoryType2corgimoneyᚗcomᚋentᚋtransactioncategoryᚐType(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -23625,21 +23625,21 @@ func (ec *executionContext) unmarshalInputCreateTransferInputCustom(ctx context.
 		switch k {
 		case "transaction":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("transaction"))
-			data, err := ec.unmarshalNCreateTransactionInput2ᚖbeavermoneyᚗappᚋentᚐCreateTransactionInput(ctx, v)
+			data, err := ec.unmarshalNCreateTransactionInput2ᚖcorgimoneyᚗcomᚋentᚐCreateTransactionInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Transaction = data
 		case "transactionEntries":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("transactionEntries"))
-			data, err := ec.unmarshalNCreateTransactionEntryInput2ᚕᚖbeavermoneyᚗappᚋentᚐCreateTransactionEntryInputᚄ(ctx, v)
+			data, err := ec.unmarshalNCreateTransactionEntryInput2ᚕᚖcorgimoneyᚗcomᚋentᚐCreateTransactionEntryInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.TransactionEntries = data
 		case "fees":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("fees"))
-			data, err := ec.unmarshalNCreateTransactionEntryInput2ᚕᚖbeavermoneyᚗappᚋentᚐCreateTransactionEntryInputᚄ(ctx, v)
+			data, err := ec.unmarshalNCreateTransactionEntryInput2ᚕᚖcorgimoneyᚗcomᚋentᚐCreateTransactionEntryInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -23669,21 +23669,21 @@ func (ec *executionContext) unmarshalInputHouseholdCurrencyWhereInput(ctx contex
 		switch k {
 		case "not":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("not"))
-			data, err := ec.unmarshalOHouseholdCurrencyWhereInput2ᚖbeavermoneyᚗappᚋentᚐHouseholdCurrencyWhereInput(ctx, v)
+			data, err := ec.unmarshalOHouseholdCurrencyWhereInput2ᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrencyWhereInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Not = data
 		case "and":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("and"))
-			data, err := ec.unmarshalOHouseholdCurrencyWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdCurrencyWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdCurrencyWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrencyWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.And = data
 		case "or":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("or"))
-			data, err := ec.unmarshalOHouseholdCurrencyWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdCurrencyWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdCurrencyWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrencyWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -23998,7 +23998,7 @@ func (ec *executionContext) unmarshalInputHouseholdCurrencyWhereInput(ctx contex
 			it.HasHousehold = data
 		case "hasHouseholdWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasHouseholdWith"))
-			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -24012,7 +24012,7 @@ func (ec *executionContext) unmarshalInputHouseholdCurrencyWhereInput(ctx contex
 			it.HasAccounts = data
 		case "hasAccountsWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasAccountsWith"))
-			data, err := ec.unmarshalOAccountWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐAccountWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOAccountWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐAccountWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -24026,7 +24026,7 @@ func (ec *executionContext) unmarshalInputHouseholdCurrencyWhereInput(ctx contex
 			it.HasInvestments = data
 		case "hasInvestmentsWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasInvestmentsWith"))
-			data, err := ec.unmarshalOInvestmentWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐInvestmentWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOInvestmentWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐInvestmentWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -24040,7 +24040,7 @@ func (ec *executionContext) unmarshalInputHouseholdCurrencyWhereInput(ctx contex
 			it.HasRecurringSubscriptions = data
 		case "hasRecurringSubscriptionsWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasRecurringSubscriptionsWith"))
-			data, err := ec.unmarshalORecurringSubscriptionWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐRecurringSubscriptionWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalORecurringSubscriptionWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐRecurringSubscriptionWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -24054,7 +24054,7 @@ func (ec *executionContext) unmarshalInputHouseholdCurrencyWhereInput(ctx contex
 			it.HasSnapshotEntries = data
 		case "hasSnapshotEntriesWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasSnapshotEntriesWith"))
-			data, err := ec.unmarshalOSnapshotEntryWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotEntryWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOSnapshotEntryWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotEntryWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -24068,7 +24068,7 @@ func (ec *executionContext) unmarshalInputHouseholdCurrencyWhereInput(ctx contex
 			it.HasSnapshotRatesFrom = data
 		case "hasSnapshotRatesFromWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasSnapshotRatesFromWith"))
-			data, err := ec.unmarshalOSnapshotRateWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotRateWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOSnapshotRateWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotRateWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -24082,7 +24082,7 @@ func (ec *executionContext) unmarshalInputHouseholdCurrencyWhereInput(ctx contex
 			it.HasSnapshotRatesTo = data
 		case "hasSnapshotRatesToWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasSnapshotRatesToWith"))
-			data, err := ec.unmarshalOSnapshotRateWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotRateWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOSnapshotRateWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotRateWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -24096,7 +24096,7 @@ func (ec *executionContext) unmarshalInputHouseholdCurrencyWhereInput(ctx contex
 			it.HasHouseholdRatesFrom = data
 		case "hasHouseholdRatesFromWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasHouseholdRatesFromWith"))
-			data, err := ec.unmarshalOHouseholdRateWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdRateWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdRateWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdRateWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -24110,7 +24110,7 @@ func (ec *executionContext) unmarshalInputHouseholdCurrencyWhereInput(ctx contex
 			it.HasHouseholdRatesTo = data
 		case "hasHouseholdRatesToWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasHouseholdRatesToWith"))
-			data, err := ec.unmarshalOHouseholdRateWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdRateWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdRateWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdRateWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -24140,21 +24140,21 @@ func (ec *executionContext) unmarshalInputHouseholdRateWhereInput(ctx context.Co
 		switch k {
 		case "not":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("not"))
-			data, err := ec.unmarshalOHouseholdRateWhereInput2ᚖbeavermoneyᚗappᚋentᚐHouseholdRateWhereInput(ctx, v)
+			data, err := ec.unmarshalOHouseholdRateWhereInput2ᚖcorgimoneyᚗcomᚋentᚐHouseholdRateWhereInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Not = data
 		case "and":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("and"))
-			data, err := ec.unmarshalOHouseholdRateWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdRateWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdRateWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdRateWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.And = data
 		case "or":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("or"))
-			data, err := ec.unmarshalOHouseholdRateWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdRateWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdRateWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdRateWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -24492,7 +24492,7 @@ func (ec *executionContext) unmarshalInputHouseholdRateWhereInput(ctx context.Co
 			it.HasHousehold = data
 		case "hasHouseholdWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasHouseholdWith"))
-			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -24506,7 +24506,7 @@ func (ec *executionContext) unmarshalInputHouseholdRateWhereInput(ctx context.Co
 			it.HasFromCurrency = data
 		case "hasFromCurrencyWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasFromCurrencyWith"))
-			data, err := ec.unmarshalOHouseholdCurrencyWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdCurrencyWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdCurrencyWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrencyWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -24520,7 +24520,7 @@ func (ec *executionContext) unmarshalInputHouseholdRateWhereInput(ctx context.Co
 			it.HasToCurrency = data
 		case "hasToCurrencyWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasToCurrencyWith"))
-			data, err := ec.unmarshalOHouseholdCurrencyWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdCurrencyWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdCurrencyWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrencyWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -24550,21 +24550,21 @@ func (ec *executionContext) unmarshalInputHouseholdWhereInput(ctx context.Contex
 		switch k {
 		case "not":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("not"))
-			data, err := ec.unmarshalOHouseholdWhereInput2ᚖbeavermoneyᚗappᚋentᚐHouseholdWhereInput(ctx, v)
+			data, err := ec.unmarshalOHouseholdWhereInput2ᚖcorgimoneyᚗcomᚋentᚐHouseholdWhereInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Not = data
 		case "and":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("and"))
-			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.And = data
 		case "or":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("or"))
-			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -24942,7 +24942,7 @@ func (ec *executionContext) unmarshalInputHouseholdWhereInput(ctx context.Contex
 			it.HasMerchants = data
 		case "hasMerchantsWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasMerchantsWith"))
-			data, err := ec.unmarshalOMerchantWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐMerchantWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOMerchantWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐMerchantWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -24956,7 +24956,7 @@ func (ec *executionContext) unmarshalInputHouseholdWhereInput(ctx context.Contex
 			it.HasUsers = data
 		case "hasUsersWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasUsersWith"))
-			data, err := ec.unmarshalOUserWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐUserWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOUserWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐUserWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -24970,7 +24970,7 @@ func (ec *executionContext) unmarshalInputHouseholdWhereInput(ctx context.Contex
 			it.HasAccounts = data
 		case "hasAccountsWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasAccountsWith"))
-			data, err := ec.unmarshalOAccountWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐAccountWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOAccountWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐAccountWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -24984,7 +24984,7 @@ func (ec *executionContext) unmarshalInputHouseholdWhereInput(ctx context.Contex
 			it.HasTransactions = data
 		case "hasTransactionsWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasTransactionsWith"))
-			data, err := ec.unmarshalOTransactionWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOTransactionWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -24998,7 +24998,7 @@ func (ec *executionContext) unmarshalInputHouseholdWhereInput(ctx context.Contex
 			it.HasInvestments = data
 		case "hasInvestmentsWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasInvestmentsWith"))
-			data, err := ec.unmarshalOInvestmentWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐInvestmentWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOInvestmentWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐInvestmentWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -25012,7 +25012,7 @@ func (ec *executionContext) unmarshalInputHouseholdWhereInput(ctx context.Contex
 			it.HasInvestmentLots = data
 		case "hasInvestmentLotsWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasInvestmentLotsWith"))
-			data, err := ec.unmarshalOInvestmentLotWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐInvestmentLotWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOInvestmentLotWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐInvestmentLotWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -25026,7 +25026,7 @@ func (ec *executionContext) unmarshalInputHouseholdWhereInput(ctx context.Contex
 			it.HasTransactionCategories = data
 		case "hasTransactionCategoriesWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasTransactionCategoriesWith"))
-			data, err := ec.unmarshalOTransactionCategoryWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionCategoryWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOTransactionCategoryWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionCategoryWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -25040,7 +25040,7 @@ func (ec *executionContext) unmarshalInputHouseholdWhereInput(ctx context.Contex
 			it.HasTransactionEntries = data
 		case "hasTransactionEntriesWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasTransactionEntriesWith"))
-			data, err := ec.unmarshalOTransactionEntryWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionEntryWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOTransactionEntryWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionEntryWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -25054,7 +25054,7 @@ func (ec *executionContext) unmarshalInputHouseholdWhereInput(ctx context.Contex
 			it.HasRecurringSubscriptions = data
 		case "hasRecurringSubscriptionsWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasRecurringSubscriptionsWith"))
-			data, err := ec.unmarshalORecurringSubscriptionWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐRecurringSubscriptionWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalORecurringSubscriptionWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐRecurringSubscriptionWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -25068,7 +25068,7 @@ func (ec *executionContext) unmarshalInputHouseholdWhereInput(ctx context.Contex
 			it.HasSnapshots = data
 		case "hasSnapshotsWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasSnapshotsWith"))
-			data, err := ec.unmarshalOSnapshotWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOSnapshotWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -25082,7 +25082,7 @@ func (ec *executionContext) unmarshalInputHouseholdWhereInput(ctx context.Contex
 			it.HasSnapshotEntries = data
 		case "hasSnapshotEntriesWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasSnapshotEntriesWith"))
-			data, err := ec.unmarshalOSnapshotEntryWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotEntryWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOSnapshotEntryWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotEntryWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -25096,7 +25096,7 @@ func (ec *executionContext) unmarshalInputHouseholdWhereInput(ctx context.Contex
 			it.HasSnapshotRates = data
 		case "hasSnapshotRatesWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasSnapshotRatesWith"))
-			data, err := ec.unmarshalOSnapshotRateWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotRateWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOSnapshotRateWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotRateWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -25110,7 +25110,7 @@ func (ec *executionContext) unmarshalInputHouseholdWhereInput(ctx context.Contex
 			it.HasHouseholdCurrencies = data
 		case "hasHouseholdCurrenciesWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasHouseholdCurrenciesWith"))
-			data, err := ec.unmarshalOHouseholdCurrencyWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdCurrencyWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdCurrencyWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrencyWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -25124,7 +25124,7 @@ func (ec *executionContext) unmarshalInputHouseholdWhereInput(ctx context.Contex
 			it.HasHouseholdRates = data
 		case "hasHouseholdRatesWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasHouseholdRatesWith"))
-			data, err := ec.unmarshalOHouseholdRateWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdRateWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdRateWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdRateWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -25138,7 +25138,7 @@ func (ec *executionContext) unmarshalInputHouseholdWhereInput(ctx context.Contex
 			it.HasUserHouseholds = data
 		case "hasUserHouseholdsWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasUserHouseholdsWith"))
-			data, err := ec.unmarshalOUserHouseholdWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐUserHouseholdWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOUserHouseholdWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐUserHouseholdWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -25168,21 +25168,21 @@ func (ec *executionContext) unmarshalInputInvestmentLotWhereInput(ctx context.Co
 		switch k {
 		case "not":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("not"))
-			data, err := ec.unmarshalOInvestmentLotWhereInput2ᚖbeavermoneyᚗappᚋentᚐInvestmentLotWhereInput(ctx, v)
+			data, err := ec.unmarshalOInvestmentLotWhereInput2ᚖcorgimoneyᚗcomᚋentᚐInvestmentLotWhereInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Not = data
 		case "and":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("and"))
-			data, err := ec.unmarshalOInvestmentLotWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐInvestmentLotWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOInvestmentLotWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐInvestmentLotWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.And = data
 		case "or":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("or"))
-			data, err := ec.unmarshalOInvestmentLotWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐInvestmentLotWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOInvestmentLotWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐInvestmentLotWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -25592,7 +25592,7 @@ func (ec *executionContext) unmarshalInputInvestmentLotWhereInput(ctx context.Co
 			it.HasHousehold = data
 		case "hasHouseholdWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasHouseholdWith"))
-			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -25606,7 +25606,7 @@ func (ec *executionContext) unmarshalInputInvestmentLotWhereInput(ctx context.Co
 			it.HasInvestment = data
 		case "hasInvestmentWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasInvestmentWith"))
-			data, err := ec.unmarshalOInvestmentWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐInvestmentWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOInvestmentWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐInvestmentWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -25620,7 +25620,7 @@ func (ec *executionContext) unmarshalInputInvestmentLotWhereInput(ctx context.Co
 			it.HasTransaction = data
 		case "hasTransactionWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasTransactionWith"))
-			data, err := ec.unmarshalOTransactionWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOTransactionWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -25650,21 +25650,21 @@ func (ec *executionContext) unmarshalInputInvestmentWhereInput(ctx context.Conte
 		switch k {
 		case "not":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("not"))
-			data, err := ec.unmarshalOInvestmentWhereInput2ᚖbeavermoneyᚗappᚋentᚐInvestmentWhereInput(ctx, v)
+			data, err := ec.unmarshalOInvestmentWhereInput2ᚖcorgimoneyᚗcomᚋentᚐInvestmentWhereInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Not = data
 		case "and":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("and"))
-			data, err := ec.unmarshalOInvestmentWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐInvestmentWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOInvestmentWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐInvestmentWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.And = data
 		case "or":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("or"))
-			data, err := ec.unmarshalOInvestmentWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐInvestmentWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOInvestmentWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐInvestmentWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -26217,28 +26217,28 @@ func (ec *executionContext) unmarshalInputInvestmentWhereInput(ctx context.Conte
 			it.NameContainsFold = data
 		case "type":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("type"))
-			data, err := ec.unmarshalOInvestmentType2ᚖbeavermoneyᚗappᚋentᚋinvestmentᚐType(ctx, v)
+			data, err := ec.unmarshalOInvestmentType2ᚖcorgimoneyᚗcomᚋentᚋinvestmentᚐType(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Type = data
 		case "typeNEQ":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("typeNEQ"))
-			data, err := ec.unmarshalOInvestmentType2ᚖbeavermoneyᚗappᚋentᚋinvestmentᚐType(ctx, v)
+			data, err := ec.unmarshalOInvestmentType2ᚖcorgimoneyᚗcomᚋentᚋinvestmentᚐType(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.TypeNEQ = data
 		case "typeIn":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("typeIn"))
-			data, err := ec.unmarshalOInvestmentType2ᚕbeavermoneyᚗappᚋentᚋinvestmentᚐTypeᚄ(ctx, v)
+			data, err := ec.unmarshalOInvestmentType2ᚕcorgimoneyᚗcomᚋentᚋinvestmentᚐTypeᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.TypeIn = data
 		case "typeNotIn":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("typeNotIn"))
-			data, err := ec.unmarshalOInvestmentType2ᚕbeavermoneyᚗappᚋentᚋinvestmentᚐTypeᚄ(ctx, v)
+			data, err := ec.unmarshalOInvestmentType2ᚕcorgimoneyᚗcomᚋentᚋinvestmentᚐTypeᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -26643,7 +26643,7 @@ func (ec *executionContext) unmarshalInputInvestmentWhereInput(ctx context.Conte
 			it.HasAccount = data
 		case "hasAccountWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasAccountWith"))
-			data, err := ec.unmarshalOAccountWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐAccountWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOAccountWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐAccountWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -26657,7 +26657,7 @@ func (ec *executionContext) unmarshalInputInvestmentWhereInput(ctx context.Conte
 			it.HasHousehold = data
 		case "hasHouseholdWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasHouseholdWith"))
-			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -26671,7 +26671,7 @@ func (ec *executionContext) unmarshalInputInvestmentWhereInput(ctx context.Conte
 			it.HasHouseholdCurrency = data
 		case "hasHouseholdCurrencyWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasHouseholdCurrencyWith"))
-			data, err := ec.unmarshalOHouseholdCurrencyWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdCurrencyWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdCurrencyWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrencyWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -26685,7 +26685,7 @@ func (ec *executionContext) unmarshalInputInvestmentWhereInput(ctx context.Conte
 			it.HasUser = data
 		case "hasUserWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasUserWith"))
-			data, err := ec.unmarshalOUserWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐUserWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOUserWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐUserWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -26699,7 +26699,7 @@ func (ec *executionContext) unmarshalInputInvestmentWhereInput(ctx context.Conte
 			it.HasInvestmentLots = data
 		case "hasInvestmentLotsWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasInvestmentLotsWith"))
-			data, err := ec.unmarshalOInvestmentLotWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐInvestmentLotWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOInvestmentLotWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐInvestmentLotWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -26729,21 +26729,21 @@ func (ec *executionContext) unmarshalInputMerchantWhereInput(ctx context.Context
 		switch k {
 		case "not":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("not"))
-			data, err := ec.unmarshalOMerchantWhereInput2ᚖbeavermoneyᚗappᚋentᚐMerchantWhereInput(ctx, v)
+			data, err := ec.unmarshalOMerchantWhereInput2ᚖcorgimoneyᚗcomᚋentᚐMerchantWhereInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Not = data
 		case "and":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("and"))
-			data, err := ec.unmarshalOMerchantWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐMerchantWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOMerchantWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐMerchantWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.And = data
 		case "or":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("or"))
-			data, err := ec.unmarshalOMerchantWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐMerchantWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOMerchantWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐMerchantWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -27149,7 +27149,7 @@ func (ec *executionContext) unmarshalInputMerchantWhereInput(ctx context.Context
 			it.HasHousehold = data
 		case "hasHouseholdWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasHouseholdWith"))
-			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -27163,7 +27163,7 @@ func (ec *executionContext) unmarshalInputMerchantWhereInput(ctx context.Context
 			it.HasTransactions = data
 		case "hasTransactionsWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasTransactionsWith"))
-			data, err := ec.unmarshalOTransactionWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOTransactionWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -27197,21 +27197,21 @@ func (ec *executionContext) unmarshalInputMoveInvestmentInputCustom(ctx context.
 		switch k {
 		case "transaction":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("transaction"))
-			data, err := ec.unmarshalNCreateTransactionInput2ᚖbeavermoneyᚗappᚋentᚐCreateTransactionInput(ctx, v)
+			data, err := ec.unmarshalNCreateTransactionInput2ᚖcorgimoneyᚗcomᚋentᚐCreateTransactionInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Transaction = data
 		case "investmentLots":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("investmentLots"))
-			data, err := ec.unmarshalNCreateInvestmentLotInput2ᚕᚖbeavermoneyᚗappᚋentᚐCreateInvestmentLotInputᚄ(ctx, v)
+			data, err := ec.unmarshalNCreateInvestmentLotInput2ᚕᚖcorgimoneyᚗcomᚋentᚐCreateInvestmentLotInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.InvestmentLots = data
 		case "fees":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("fees"))
-			data, err := ec.unmarshalNCreateTransactionEntryInput2ᚕᚖbeavermoneyᚗappᚋentᚐCreateTransactionEntryInputᚄ(ctx, v)
+			data, err := ec.unmarshalNCreateTransactionEntryInput2ᚕᚖcorgimoneyᚗcomᚋentᚐCreateTransactionEntryInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -27241,21 +27241,21 @@ func (ec *executionContext) unmarshalInputRecurringSubscriptionWhereInput(ctx co
 		switch k {
 		case "not":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("not"))
-			data, err := ec.unmarshalORecurringSubscriptionWhereInput2ᚖbeavermoneyᚗappᚋentᚐRecurringSubscriptionWhereInput(ctx, v)
+			data, err := ec.unmarshalORecurringSubscriptionWhereInput2ᚖcorgimoneyᚗcomᚋentᚐRecurringSubscriptionWhereInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Not = data
 		case "and":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("and"))
-			data, err := ec.unmarshalORecurringSubscriptionWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐRecurringSubscriptionWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalORecurringSubscriptionWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐRecurringSubscriptionWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.And = data
 		case "or":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("or"))
-			data, err := ec.unmarshalORecurringSubscriptionWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐRecurringSubscriptionWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalORecurringSubscriptionWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐRecurringSubscriptionWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -27549,28 +27549,28 @@ func (ec *executionContext) unmarshalInputRecurringSubscriptionWhereInput(ctx co
 			it.NameContainsFold = data
 		case "interval":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("interval"))
-			data, err := ec.unmarshalORecurringSubscriptionInterval2ᚖbeavermoneyᚗappᚋentᚋrecurringsubscriptionᚐInterval(ctx, v)
+			data, err := ec.unmarshalORecurringSubscriptionInterval2ᚖcorgimoneyᚗcomᚋentᚋrecurringsubscriptionᚐInterval(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Interval = data
 		case "intervalNEQ":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("intervalNEQ"))
-			data, err := ec.unmarshalORecurringSubscriptionInterval2ᚖbeavermoneyᚗappᚋentᚋrecurringsubscriptionᚐInterval(ctx, v)
+			data, err := ec.unmarshalORecurringSubscriptionInterval2ᚖcorgimoneyᚗcomᚋentᚋrecurringsubscriptionᚐInterval(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.IntervalNEQ = data
 		case "intervalIn":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("intervalIn"))
-			data, err := ec.unmarshalORecurringSubscriptionInterval2ᚕbeavermoneyᚗappᚋentᚋrecurringsubscriptionᚐIntervalᚄ(ctx, v)
+			data, err := ec.unmarshalORecurringSubscriptionInterval2ᚕcorgimoneyᚗcomᚋentᚋrecurringsubscriptionᚐIntervalᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.IntervalIn = data
 		case "intervalNotIn":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("intervalNotIn"))
-			data, err := ec.unmarshalORecurringSubscriptionInterval2ᚕbeavermoneyᚗappᚋentᚋrecurringsubscriptionᚐIntervalᚄ(ctx, v)
+			data, err := ec.unmarshalORecurringSubscriptionInterval2ᚕcorgimoneyᚗcomᚋentᚋrecurringsubscriptionᚐIntervalᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -27943,7 +27943,7 @@ func (ec *executionContext) unmarshalInputRecurringSubscriptionWhereInput(ctx co
 			it.HasHousehold = data
 		case "hasHouseholdWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasHouseholdWith"))
-			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -27957,7 +27957,7 @@ func (ec *executionContext) unmarshalInputRecurringSubscriptionWhereInput(ctx co
 			it.HasHouseholdCurrency = data
 		case "hasHouseholdCurrencyWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasHouseholdCurrencyWith"))
-			data, err := ec.unmarshalOHouseholdCurrencyWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdCurrencyWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdCurrencyWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrencyWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -27971,7 +27971,7 @@ func (ec *executionContext) unmarshalInputRecurringSubscriptionWhereInput(ctx co
 			it.HasUser = data
 		case "hasUserWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasUserWith"))
-			data, err := ec.unmarshalOUserWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐUserWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOUserWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐUserWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -28042,28 +28042,28 @@ func (ec *executionContext) unmarshalInputSellInvestmentInputCustom(ctx context.
 		switch k {
 		case "transaction":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("transaction"))
-			data, err := ec.unmarshalNCreateTransactionInput2ᚖbeavermoneyᚗappᚋentᚐCreateTransactionInput(ctx, v)
+			data, err := ec.unmarshalNCreateTransactionInput2ᚖcorgimoneyᚗcomᚋentᚐCreateTransactionInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Transaction = data
 		case "transactionEntry":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("transactionEntry"))
-			data, err := ec.unmarshalNCreateTransactionEntryInput2ᚖbeavermoneyᚗappᚋentᚐCreateTransactionEntryInput(ctx, v)
+			data, err := ec.unmarshalNCreateTransactionEntryInput2ᚖcorgimoneyᚗcomᚋentᚐCreateTransactionEntryInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.TransactionEntry = data
 		case "investmentLot":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("investmentLot"))
-			data, err := ec.unmarshalNCreateInvestmentLotInput2ᚖbeavermoneyᚗappᚋentᚐCreateInvestmentLotInput(ctx, v)
+			data, err := ec.unmarshalNCreateInvestmentLotInput2ᚖcorgimoneyᚗcomᚋentᚐCreateInvestmentLotInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.InvestmentLot = data
 		case "fees":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("fees"))
-			data, err := ec.unmarshalNCreateTransactionEntryInput2ᚕᚖbeavermoneyᚗappᚋentᚐCreateTransactionEntryInputᚄ(ctx, v)
+			data, err := ec.unmarshalNCreateTransactionEntryInput2ᚕᚖcorgimoneyᚗcomᚋentᚐCreateTransactionEntryInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -28093,21 +28093,21 @@ func (ec *executionContext) unmarshalInputSnapshotEntryWhereInput(ctx context.Co
 		switch k {
 		case "not":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("not"))
-			data, err := ec.unmarshalOSnapshotEntryWhereInput2ᚖbeavermoneyᚗappᚋentᚐSnapshotEntryWhereInput(ctx, v)
+			data, err := ec.unmarshalOSnapshotEntryWhereInput2ᚖcorgimoneyᚗcomᚋentᚐSnapshotEntryWhereInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Not = data
 		case "and":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("and"))
-			data, err := ec.unmarshalOSnapshotEntryWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotEntryWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOSnapshotEntryWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotEntryWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.And = data
 		case "or":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("or"))
-			data, err := ec.unmarshalOSnapshotEntryWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotEntryWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOSnapshotEntryWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotEntryWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -28761,7 +28761,7 @@ func (ec *executionContext) unmarshalInputSnapshotEntryWhereInput(ctx context.Co
 			it.HasHousehold = data
 		case "hasHouseholdWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasHouseholdWith"))
-			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -28775,7 +28775,7 @@ func (ec *executionContext) unmarshalInputSnapshotEntryWhereInput(ctx context.Co
 			it.HasHouseholdCurrency = data
 		case "hasHouseholdCurrencyWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasHouseholdCurrencyWith"))
-			data, err := ec.unmarshalOHouseholdCurrencyWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdCurrencyWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdCurrencyWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrencyWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -28789,7 +28789,7 @@ func (ec *executionContext) unmarshalInputSnapshotEntryWhereInput(ctx context.Co
 			it.HasUser = data
 		case "hasUserWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasUserWith"))
-			data, err := ec.unmarshalOUserWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐUserWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOUserWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐUserWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -28803,7 +28803,7 @@ func (ec *executionContext) unmarshalInputSnapshotEntryWhereInput(ctx context.Co
 			it.HasSnapshot = data
 		case "hasSnapshotWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasSnapshotWith"))
-			data, err := ec.unmarshalOSnapshotWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOSnapshotWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -28833,21 +28833,21 @@ func (ec *executionContext) unmarshalInputSnapshotRateWhereInput(ctx context.Con
 		switch k {
 		case "not":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("not"))
-			data, err := ec.unmarshalOSnapshotRateWhereInput2ᚖbeavermoneyᚗappᚋentᚐSnapshotRateWhereInput(ctx, v)
+			data, err := ec.unmarshalOSnapshotRateWhereInput2ᚖcorgimoneyᚗcomᚋentᚐSnapshotRateWhereInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Not = data
 		case "and":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("and"))
-			data, err := ec.unmarshalOSnapshotRateWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotRateWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOSnapshotRateWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotRateWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.And = data
 		case "or":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("or"))
-			data, err := ec.unmarshalOSnapshotRateWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotRateWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOSnapshotRateWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotRateWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -29213,7 +29213,7 @@ func (ec *executionContext) unmarshalInputSnapshotRateWhereInput(ctx context.Con
 			it.HasHousehold = data
 		case "hasHouseholdWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasHouseholdWith"))
-			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -29227,7 +29227,7 @@ func (ec *executionContext) unmarshalInputSnapshotRateWhereInput(ctx context.Con
 			it.HasSnapshot = data
 		case "hasSnapshotWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasSnapshotWith"))
-			data, err := ec.unmarshalOSnapshotWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOSnapshotWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -29241,7 +29241,7 @@ func (ec *executionContext) unmarshalInputSnapshotRateWhereInput(ctx context.Con
 			it.HasFromCurrency = data
 		case "hasFromCurrencyWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasFromCurrencyWith"))
-			data, err := ec.unmarshalOHouseholdCurrencyWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdCurrencyWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdCurrencyWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrencyWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -29255,7 +29255,7 @@ func (ec *executionContext) unmarshalInputSnapshotRateWhereInput(ctx context.Con
 			it.HasToCurrency = data
 		case "hasToCurrencyWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasToCurrencyWith"))
-			data, err := ec.unmarshalOHouseholdCurrencyWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdCurrencyWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdCurrencyWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrencyWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -29285,21 +29285,21 @@ func (ec *executionContext) unmarshalInputSnapshotWhereInput(ctx context.Context
 		switch k {
 		case "not":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("not"))
-			data, err := ec.unmarshalOSnapshotWhereInput2ᚖbeavermoneyᚗappᚋentᚐSnapshotWhereInput(ctx, v)
+			data, err := ec.unmarshalOSnapshotWhereInput2ᚖcorgimoneyᚗcomᚋentᚐSnapshotWhereInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Not = data
 		case "and":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("and"))
-			data, err := ec.unmarshalOSnapshotWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOSnapshotWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.And = data
 		case "or":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("or"))
-			data, err := ec.unmarshalOSnapshotWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOSnapshotWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -29670,7 +29670,7 @@ func (ec *executionContext) unmarshalInputSnapshotWhereInput(ctx context.Context
 			it.HasHousehold = data
 		case "hasHouseholdWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasHouseholdWith"))
-			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -29684,7 +29684,7 @@ func (ec *executionContext) unmarshalInputSnapshotWhereInput(ctx context.Context
 			it.HasSnapshotEntries = data
 		case "hasSnapshotEntriesWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasSnapshotEntriesWith"))
-			data, err := ec.unmarshalOSnapshotEntryWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotEntryWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOSnapshotEntryWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotEntryWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -29698,7 +29698,7 @@ func (ec *executionContext) unmarshalInputSnapshotWhereInput(ctx context.Context
 			it.HasSnapshotRates = data
 		case "hasSnapshotRatesWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasSnapshotRatesWith"))
-			data, err := ec.unmarshalOSnapshotRateWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotRateWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOSnapshotRateWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotRateWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -29765,21 +29765,21 @@ func (ec *executionContext) unmarshalInputTransactionCategoryWhereInput(ctx cont
 		switch k {
 		case "not":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("not"))
-			data, err := ec.unmarshalOTransactionCategoryWhereInput2ᚖbeavermoneyᚗappᚋentᚐTransactionCategoryWhereInput(ctx, v)
+			data, err := ec.unmarshalOTransactionCategoryWhereInput2ᚖcorgimoneyᚗcomᚋentᚐTransactionCategoryWhereInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Not = data
 		case "and":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("and"))
-			data, err := ec.unmarshalOTransactionCategoryWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionCategoryWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOTransactionCategoryWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionCategoryWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.And = data
 		case "or":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("or"))
-			data, err := ec.unmarshalOTransactionCategoryWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionCategoryWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOTransactionCategoryWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionCategoryWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -30073,28 +30073,28 @@ func (ec *executionContext) unmarshalInputTransactionCategoryWhereInput(ctx cont
 			it.NameContainsFold = data
 		case "type":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("type"))
-			data, err := ec.unmarshalOTransactionCategoryType2ᚖbeavermoneyᚗappᚋentᚋtransactioncategoryᚐType(ctx, v)
+			data, err := ec.unmarshalOTransactionCategoryType2ᚖcorgimoneyᚗcomᚋentᚋtransactioncategoryᚐType(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Type = data
 		case "typeNEQ":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("typeNEQ"))
-			data, err := ec.unmarshalOTransactionCategoryType2ᚖbeavermoneyᚗappᚋentᚋtransactioncategoryᚐType(ctx, v)
+			data, err := ec.unmarshalOTransactionCategoryType2ᚖcorgimoneyᚗcomᚋentᚋtransactioncategoryᚐType(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.TypeNEQ = data
 		case "typeIn":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("typeIn"))
-			data, err := ec.unmarshalOTransactionCategoryType2ᚕbeavermoneyᚗappᚋentᚋtransactioncategoryᚐTypeᚄ(ctx, v)
+			data, err := ec.unmarshalOTransactionCategoryType2ᚕcorgimoneyᚗcomᚋentᚋtransactioncategoryᚐTypeᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.TypeIn = data
 		case "typeNotIn":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("typeNotIn"))
-			data, err := ec.unmarshalOTransactionCategoryType2ᚕbeavermoneyᚗappᚋentᚋtransactioncategoryᚐTypeᚄ(ctx, v)
+			data, err := ec.unmarshalOTransactionCategoryType2ᚕcorgimoneyᚗcomᚋentᚋtransactioncategoryᚐTypeᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -30213,7 +30213,7 @@ func (ec *executionContext) unmarshalInputTransactionCategoryWhereInput(ctx cont
 			it.HasHousehold = data
 		case "hasHouseholdWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasHouseholdWith"))
-			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -30227,7 +30227,7 @@ func (ec *executionContext) unmarshalInputTransactionCategoryWhereInput(ctx cont
 			it.HasTransactions = data
 		case "hasTransactionsWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasTransactionsWith"))
-			data, err := ec.unmarshalOTransactionWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOTransactionWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -30257,21 +30257,21 @@ func (ec *executionContext) unmarshalInputTransactionEntryWhereInput(ctx context
 		switch k {
 		case "not":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("not"))
-			data, err := ec.unmarshalOTransactionEntryWhereInput2ᚖbeavermoneyᚗappᚋentᚐTransactionEntryWhereInput(ctx, v)
+			data, err := ec.unmarshalOTransactionEntryWhereInput2ᚖcorgimoneyᚗcomᚋentᚐTransactionEntryWhereInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Not = data
 		case "and":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("and"))
-			data, err := ec.unmarshalOTransactionEntryWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionEntryWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOTransactionEntryWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionEntryWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.And = data
 		case "or":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("or"))
-			data, err := ec.unmarshalOTransactionEntryWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionEntryWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOTransactionEntryWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionEntryWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -30609,7 +30609,7 @@ func (ec *executionContext) unmarshalInputTransactionEntryWhereInput(ctx context
 			it.HasHousehold = data
 		case "hasHouseholdWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasHouseholdWith"))
-			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -30623,7 +30623,7 @@ func (ec *executionContext) unmarshalInputTransactionEntryWhereInput(ctx context
 			it.HasAccount = data
 		case "hasAccountWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasAccountWith"))
-			data, err := ec.unmarshalOAccountWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐAccountWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOAccountWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐAccountWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -30637,7 +30637,7 @@ func (ec *executionContext) unmarshalInputTransactionEntryWhereInput(ctx context
 			it.HasTransaction = data
 		case "hasTransactionWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasTransactionWith"))
-			data, err := ec.unmarshalOTransactionWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOTransactionWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -30678,7 +30678,7 @@ func (ec *executionContext) unmarshalInputTransactionOrder(ctx context.Context, 
 			it.Direction = data
 		case "field":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("field"))
-			data, err := ec.unmarshalNTransactionOrderField2ᚖbeavermoneyᚗappᚋentᚐTransactionOrderField(ctx, v)
+			data, err := ec.unmarshalNTransactionOrderField2ᚖcorgimoneyᚗcomᚋentᚐTransactionOrderField(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -30708,21 +30708,21 @@ func (ec *executionContext) unmarshalInputTransactionWhereInput(ctx context.Cont
 		switch k {
 		case "not":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("not"))
-			data, err := ec.unmarshalOTransactionWhereInput2ᚖbeavermoneyᚗappᚋentᚐTransactionWhereInput(ctx, v)
+			data, err := ec.unmarshalOTransactionWhereInput2ᚖcorgimoneyᚗcomᚋentᚐTransactionWhereInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Not = data
 		case "and":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("and"))
-			data, err := ec.unmarshalOTransactionWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOTransactionWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.And = data
 		case "or":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("or"))
-			data, err := ec.unmarshalOTransactionWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOTransactionWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -31219,7 +31219,7 @@ func (ec *executionContext) unmarshalInputTransactionWhereInput(ctx context.Cont
 			it.HasMerchant = data
 		case "hasMerchantWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasMerchantWith"))
-			data, err := ec.unmarshalOMerchantWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐMerchantWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOMerchantWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐMerchantWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -31233,7 +31233,7 @@ func (ec *executionContext) unmarshalInputTransactionWhereInput(ctx context.Cont
 			it.HasUser = data
 		case "hasUserWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasUserWith"))
-			data, err := ec.unmarshalOUserWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐUserWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOUserWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐUserWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -31247,7 +31247,7 @@ func (ec *executionContext) unmarshalInputTransactionWhereInput(ctx context.Cont
 			it.HasHousehold = data
 		case "hasHouseholdWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasHouseholdWith"))
-			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -31261,7 +31261,7 @@ func (ec *executionContext) unmarshalInputTransactionWhereInput(ctx context.Cont
 			it.HasCategory = data
 		case "hasCategoryWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasCategoryWith"))
-			data, err := ec.unmarshalOTransactionCategoryWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionCategoryWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOTransactionCategoryWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionCategoryWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -31275,7 +31275,7 @@ func (ec *executionContext) unmarshalInputTransactionWhereInput(ctx context.Cont
 			it.HasTransactionEntries = data
 		case "hasTransactionEntriesWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasTransactionEntriesWith"))
-			data, err := ec.unmarshalOTransactionEntryWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionEntryWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOTransactionEntryWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionEntryWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -31289,7 +31289,7 @@ func (ec *executionContext) unmarshalInputTransactionWhereInput(ctx context.Cont
 			it.HasInvestmentLots = data
 		case "hasInvestmentLotsWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasInvestmentLotsWith"))
-			data, err := ec.unmarshalOInvestmentLotWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐInvestmentLotWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOInvestmentLotWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐInvestmentLotWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -31683,7 +31683,7 @@ func (ec *executionContext) unmarshalInputUpdateRecurringSubscriptionInput(ctx c
 			it.Name = data
 		case "interval":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("interval"))
-			data, err := ec.unmarshalORecurringSubscriptionInterval2ᚖbeavermoneyᚗappᚋentᚋrecurringsubscriptionᚐInterval(ctx, v)
+			data, err := ec.unmarshalORecurringSubscriptionInterval2ᚖcorgimoneyᚗcomᚋentᚋrecurringsubscriptionᚐInterval(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -31984,21 +31984,21 @@ func (ec *executionContext) unmarshalInputUserHouseholdWhereInput(ctx context.Co
 		switch k {
 		case "not":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("not"))
-			data, err := ec.unmarshalOUserHouseholdWhereInput2ᚖbeavermoneyᚗappᚋentᚐUserHouseholdWhereInput(ctx, v)
+			data, err := ec.unmarshalOUserHouseholdWhereInput2ᚖcorgimoneyᚗcomᚋentᚐUserHouseholdWhereInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Not = data
 		case "and":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("and"))
-			data, err := ec.unmarshalOUserHouseholdWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐUserHouseholdWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOUserHouseholdWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐUserHouseholdWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.And = data
 		case "or":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("or"))
-			data, err := ec.unmarshalOUserHouseholdWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐUserHouseholdWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOUserHouseholdWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐUserHouseholdWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -32173,28 +32173,28 @@ func (ec *executionContext) unmarshalInputUserHouseholdWhereInput(ctx context.Co
 			it.UpdateTimeLTE = data
 		case "role":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("role"))
-			data, err := ec.unmarshalOUserHouseholdRole2ᚖbeavermoneyᚗappᚋentᚋuserhouseholdᚐRole(ctx, v)
+			data, err := ec.unmarshalOUserHouseholdRole2ᚖcorgimoneyᚗcomᚋentᚋuserhouseholdᚐRole(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Role = data
 		case "roleNEQ":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("roleNEQ"))
-			data, err := ec.unmarshalOUserHouseholdRole2ᚖbeavermoneyᚗappᚋentᚋuserhouseholdᚐRole(ctx, v)
+			data, err := ec.unmarshalOUserHouseholdRole2ᚖcorgimoneyᚗcomᚋentᚋuserhouseholdᚐRole(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.RoleNEQ = data
 		case "roleIn":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("roleIn"))
-			data, err := ec.unmarshalOUserHouseholdRole2ᚕbeavermoneyᚗappᚋentᚋuserhouseholdᚐRoleᚄ(ctx, v)
+			data, err := ec.unmarshalOUserHouseholdRole2ᚕcorgimoneyᚗcomᚋentᚋuserhouseholdᚐRoleᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.RoleIn = data
 		case "roleNotIn":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("roleNotIn"))
-			data, err := ec.unmarshalOUserHouseholdRole2ᚕbeavermoneyᚗappᚋentᚋuserhouseholdᚐRoleᚄ(ctx, v)
+			data, err := ec.unmarshalOUserHouseholdRole2ᚕcorgimoneyᚗcomᚋentᚋuserhouseholdᚐRoleᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -32224,21 +32224,21 @@ func (ec *executionContext) unmarshalInputUserKeyWhereInput(ctx context.Context,
 		switch k {
 		case "not":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("not"))
-			data, err := ec.unmarshalOUserKeyWhereInput2ᚖbeavermoneyᚗappᚋentᚐUserKeyWhereInput(ctx, v)
+			data, err := ec.unmarshalOUserKeyWhereInput2ᚖcorgimoneyᚗcomᚋentᚐUserKeyWhereInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Not = data
 		case "and":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("and"))
-			data, err := ec.unmarshalOUserKeyWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐUserKeyWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOUserKeyWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐUserKeyWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.And = data
 		case "or":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("or"))
-			data, err := ec.unmarshalOUserKeyWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐUserKeyWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOUserKeyWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐUserKeyWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -32413,28 +32413,28 @@ func (ec *executionContext) unmarshalInputUserKeyWhereInput(ctx context.Context,
 			it.UpdateTimeLTE = data
 		case "provider":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("provider"))
-			data, err := ec.unmarshalOUserKeyProvider2ᚖbeavermoneyᚗappᚋentᚋuserkeyᚐProvider(ctx, v)
+			data, err := ec.unmarshalOUserKeyProvider2ᚖcorgimoneyᚗcomᚋentᚋuserkeyᚐProvider(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Provider = data
 		case "providerNEQ":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("providerNEQ"))
-			data, err := ec.unmarshalOUserKeyProvider2ᚖbeavermoneyᚗappᚋentᚋuserkeyᚐProvider(ctx, v)
+			data, err := ec.unmarshalOUserKeyProvider2ᚖcorgimoneyᚗcomᚋentᚋuserkeyᚐProvider(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.ProviderNEQ = data
 		case "providerIn":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("providerIn"))
-			data, err := ec.unmarshalOUserKeyProvider2ᚕbeavermoneyᚗappᚋentᚋuserkeyᚐProviderᚄ(ctx, v)
+			data, err := ec.unmarshalOUserKeyProvider2ᚕcorgimoneyᚗcomᚋentᚋuserkeyᚐProviderᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.ProviderIn = data
 		case "providerNotIn":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("providerNotIn"))
-			data, err := ec.unmarshalOUserKeyProvider2ᚕbeavermoneyᚗappᚋentᚋuserkeyᚐProviderᚄ(ctx, v)
+			data, err := ec.unmarshalOUserKeyProvider2ᚕcorgimoneyᚗcomᚋentᚋuserkeyᚐProviderᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -32567,7 +32567,7 @@ func (ec *executionContext) unmarshalInputUserKeyWhereInput(ctx context.Context,
 			it.HasUser = data
 		case "hasUserWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasUserWith"))
-			data, err := ec.unmarshalOUserWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐUserWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOUserWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐUserWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -32597,21 +32597,21 @@ func (ec *executionContext) unmarshalInputUserWhereInput(ctx context.Context, ob
 		switch k {
 		case "not":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("not"))
-			data, err := ec.unmarshalOUserWhereInput2ᚖbeavermoneyᚗappᚋentᚐUserWhereInput(ctx, v)
+			data, err := ec.unmarshalOUserWhereInput2ᚖcorgimoneyᚗcomᚋentᚐUserWhereInput(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.Not = data
 		case "and":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("and"))
-			data, err := ec.unmarshalOUserWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐUserWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOUserWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐUserWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
 			it.And = data
 		case "or":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("or"))
-			data, err := ec.unmarshalOUserWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐUserWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOUserWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐUserWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -33003,7 +33003,7 @@ func (ec *executionContext) unmarshalInputUserWhereInput(ctx context.Context, ob
 			it.HasHouseholds = data
 		case "hasHouseholdsWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasHouseholdsWith"))
-			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOHouseholdWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -33017,7 +33017,7 @@ func (ec *executionContext) unmarshalInputUserWhereInput(ctx context.Context, ob
 			it.HasAccounts = data
 		case "hasAccountsWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasAccountsWith"))
-			data, err := ec.unmarshalOAccountWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐAccountWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOAccountWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐAccountWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -33031,7 +33031,7 @@ func (ec *executionContext) unmarshalInputUserWhereInput(ctx context.Context, ob
 			it.HasInvestments = data
 		case "hasInvestmentsWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasInvestmentsWith"))
-			data, err := ec.unmarshalOInvestmentWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐInvestmentWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOInvestmentWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐInvestmentWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -33045,7 +33045,7 @@ func (ec *executionContext) unmarshalInputUserWhereInput(ctx context.Context, ob
 			it.HasTransactions = data
 		case "hasTransactionsWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasTransactionsWith"))
-			data, err := ec.unmarshalOTransactionWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOTransactionWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -33059,7 +33059,7 @@ func (ec *executionContext) unmarshalInputUserWhereInput(ctx context.Context, ob
 			it.HasUserKeys = data
 		case "hasUserKeysWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasUserKeysWith"))
-			data, err := ec.unmarshalOUserKeyWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐUserKeyWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOUserKeyWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐUserKeyWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -33073,7 +33073,7 @@ func (ec *executionContext) unmarshalInputUserWhereInput(ctx context.Context, ob
 			it.HasRecurringSubscriptions = data
 		case "hasRecurringSubscriptionsWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasRecurringSubscriptionsWith"))
-			data, err := ec.unmarshalORecurringSubscriptionWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐRecurringSubscriptionWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalORecurringSubscriptionWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐRecurringSubscriptionWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -33087,7 +33087,7 @@ func (ec *executionContext) unmarshalInputUserWhereInput(ctx context.Context, ob
 			it.HasSnapshotEntries = data
 		case "hasSnapshotEntriesWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasSnapshotEntriesWith"))
-			data, err := ec.unmarshalOSnapshotEntryWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotEntryWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOSnapshotEntryWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotEntryWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -33101,7 +33101,7 @@ func (ec *executionContext) unmarshalInputUserWhereInput(ctx context.Context, ob
 			it.HasUserHouseholds = data
 		case "hasUserHouseholdsWith":
 			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("hasUserHouseholdsWith"))
-			data, err := ec.unmarshalOUserHouseholdWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐUserHouseholdWhereInputᚄ(ctx, v)
+			data, err := ec.unmarshalOUserHouseholdWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐUserHouseholdWhereInputᚄ(ctx, v)
 			if err != nil {
 				return it, err
 			}
@@ -42238,7 +42238,7 @@ func (ec *executionContext) ___Type(ctx context.Context, sel ast.SelectionSet, o
 
 // region    ***************************** type.gotpl *****************************
 
-func (ec *executionContext) marshalNAccount2ᚖbeavermoneyᚗappᚋentᚐAccount(ctx context.Context, sel ast.SelectionSet, v *ent.Account) graphql.Marshaler {
+func (ec *executionContext) marshalNAccount2ᚖcorgimoneyᚗcomᚋentᚐAccount(ctx context.Context, sel ast.SelectionSet, v *ent.Account) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42248,17 +42248,17 @@ func (ec *executionContext) marshalNAccount2ᚖbeavermoneyᚗappᚋentᚐAccount
 	return ec._Account(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalNAccountCategory2beavermoneyᚗappᚋentᚋaccountᚐCategory(ctx context.Context, v any) (account.Category, error) {
+func (ec *executionContext) unmarshalNAccountCategory2corgimoneyᚗcomᚋentᚋaccountᚐCategory(ctx context.Context, v any) (account.Category, error) {
 	var res account.Category
 	err := res.UnmarshalGQL(v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalNAccountCategory2beavermoneyᚗappᚋentᚋaccountᚐCategory(ctx context.Context, sel ast.SelectionSet, v account.Category) graphql.Marshaler {
+func (ec *executionContext) marshalNAccountCategory2corgimoneyᚗcomᚋentᚋaccountᚐCategory(ctx context.Context, sel ast.SelectionSet, v account.Category) graphql.Marshaler {
 	return v
 }
 
-func (ec *executionContext) marshalNAccountConnection2ᚖbeavermoneyᚗappᚋentᚐAccountConnection(ctx context.Context, sel ast.SelectionSet, v *ent.AccountConnection) graphql.Marshaler {
+func (ec *executionContext) marshalNAccountConnection2ᚖcorgimoneyᚗcomᚋentᚐAccountConnection(ctx context.Context, sel ast.SelectionSet, v *ent.AccountConnection) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42268,7 +42268,7 @@ func (ec *executionContext) marshalNAccountConnection2ᚖbeavermoneyᚗappᚋent
 	return ec._AccountConnection(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNAccountEdge2ᚖbeavermoneyᚗappᚋentᚐAccountEdge(ctx context.Context, sel ast.SelectionSet, v *ent.AccountEdge) graphql.Marshaler {
+func (ec *executionContext) marshalNAccountEdge2ᚖcorgimoneyᚗcomᚋentᚐAccountEdge(ctx context.Context, sel ast.SelectionSet, v *ent.AccountEdge) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42278,22 +42278,22 @@ func (ec *executionContext) marshalNAccountEdge2ᚖbeavermoneyᚗappᚋentᚐAcc
 	return ec._AccountEdge(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalNAccountType2beavermoneyᚗappᚋentᚋaccountᚐType(ctx context.Context, v any) (account.Type, error) {
+func (ec *executionContext) unmarshalNAccountType2corgimoneyᚗcomᚋentᚋaccountᚐType(ctx context.Context, v any) (account.Type, error) {
 	var res account.Type
 	err := res.UnmarshalGQL(v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalNAccountType2beavermoneyᚗappᚋentᚋaccountᚐType(ctx context.Context, sel ast.SelectionSet, v account.Type) graphql.Marshaler {
+func (ec *executionContext) marshalNAccountType2corgimoneyᚗcomᚋentᚋaccountᚐType(ctx context.Context, sel ast.SelectionSet, v account.Type) graphql.Marshaler {
 	return v
 }
 
-func (ec *executionContext) unmarshalNAccountWhereInput2ᚖbeavermoneyᚗappᚋentᚐAccountWhereInput(ctx context.Context, v any) (*ent.AccountWhereInput, error) {
+func (ec *executionContext) unmarshalNAccountWhereInput2ᚖcorgimoneyᚗcomᚋentᚐAccountWhereInput(ctx context.Context, v any) (*ent.AccountWhereInput, error) {
 	res, err := ec.unmarshalInputAccountWhereInput(ctx, v)
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNAddHouseholdUserInput2beavermoneyᚗappᚋgqlᚋmodelᚐAddHouseholdUserInput(ctx context.Context, v any) (model.AddHouseholdUserInput, error) {
+func (ec *executionContext) unmarshalNAddHouseholdUserInput2corgimoneyᚗcomᚋgqlᚋmodelᚐAddHouseholdUserInput(ctx context.Context, v any) (model.AddHouseholdUserInput, error) {
 	res, err := ec.unmarshalInputAddHouseholdUserInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
@@ -42314,16 +42314,16 @@ func (ec *executionContext) marshalNBoolean2bool(ctx context.Context, sel ast.Se
 	return res
 }
 
-func (ec *executionContext) unmarshalNBuyInvestmentInputCustom2beavermoneyᚗappᚋgqlᚋmodelᚐBuyInvestmentInputCustom(ctx context.Context, v any) (model.BuyInvestmentInputCustom, error) {
+func (ec *executionContext) unmarshalNBuyInvestmentInputCustom2corgimoneyᚗcomᚋgqlᚋmodelᚐBuyInvestmentInputCustom(ctx context.Context, v any) (model.BuyInvestmentInputCustom, error) {
 	res, err := ec.unmarshalInputBuyInvestmentInputCustom(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalNCategoryAggregate2ᚕᚖbeavermoneyᚗappᚋgqlᚋmodelᚐCategoryAggregateᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.CategoryAggregate) graphql.Marshaler {
+func (ec *executionContext) marshalNCategoryAggregate2ᚕᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐCategoryAggregateᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.CategoryAggregate) graphql.Marshaler {
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNCategoryAggregate2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐCategoryAggregate(ctx, sel, v[i])
+		return ec.marshalNCategoryAggregate2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐCategoryAggregate(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -42335,7 +42335,7 @@ func (ec *executionContext) marshalNCategoryAggregate2ᚕᚖbeavermoneyᚗappᚋ
 	return ret
 }
 
-func (ec *executionContext) marshalNCategoryAggregate2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐCategoryAggregate(ctx context.Context, sel ast.SelectionSet, v *model.CategoryAggregate) graphql.Marshaler {
+func (ec *executionContext) marshalNCategoryAggregate2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐCategoryAggregate(ctx context.Context, sel ast.SelectionSet, v *model.CategoryAggregate) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42345,7 +42345,7 @@ func (ec *executionContext) marshalNCategoryAggregate2ᚖbeavermoneyᚗappᚋgql
 	return ec._CategoryAggregate(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNCategoryTypeAggregate2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐCategoryTypeAggregate(ctx context.Context, sel ast.SelectionSet, v *model.CategoryTypeAggregate) graphql.Marshaler {
+func (ec *executionContext) marshalNCategoryTypeAggregate2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐCategoryTypeAggregate(ctx context.Context, sel ast.SelectionSet, v *model.CategoryTypeAggregate) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42355,53 +42355,53 @@ func (ec *executionContext) marshalNCategoryTypeAggregate2ᚖbeavermoneyᚗapp�
 	return ec._CategoryTypeAggregate(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalNCreateAccountInput2beavermoneyᚗappᚋentᚐCreateAccountInput(ctx context.Context, v any) (ent.CreateAccountInput, error) {
+func (ec *executionContext) unmarshalNCreateAccountInput2corgimoneyᚗcomᚋentᚐCreateAccountInput(ctx context.Context, v any) (ent.CreateAccountInput, error) {
 	res, err := ec.unmarshalInputCreateAccountInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNCreateExpenseInputCustom2beavermoneyᚗappᚋgqlᚋmodelᚐCreateExpenseInputCustom(ctx context.Context, v any) (model.CreateExpenseInputCustom, error) {
+func (ec *executionContext) unmarshalNCreateExpenseInputCustom2corgimoneyᚗcomᚋgqlᚋmodelᚐCreateExpenseInputCustom(ctx context.Context, v any) (model.CreateExpenseInputCustom, error) {
 	res, err := ec.unmarshalInputCreateExpenseInputCustom(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNCreateHouseholdCurrencyInput2beavermoneyᚗappᚋentᚐCreateHouseholdCurrencyInput(ctx context.Context, v any) (ent.CreateHouseholdCurrencyInput, error) {
+func (ec *executionContext) unmarshalNCreateHouseholdCurrencyInput2corgimoneyᚗcomᚋentᚐCreateHouseholdCurrencyInput(ctx context.Context, v any) (ent.CreateHouseholdCurrencyInput, error) {
 	res, err := ec.unmarshalInputCreateHouseholdCurrencyInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNCreateHouseholdInput2ᚖbeavermoneyᚗappᚋentᚐCreateHouseholdInput(ctx context.Context, v any) (*ent.CreateHouseholdInput, error) {
+func (ec *executionContext) unmarshalNCreateHouseholdInput2ᚖcorgimoneyᚗcomᚋentᚐCreateHouseholdInput(ctx context.Context, v any) (*ent.CreateHouseholdInput, error) {
 	res, err := ec.unmarshalInputCreateHouseholdInput(ctx, v)
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNCreateHouseholdInputCustom2beavermoneyᚗappᚋgqlᚋmodelᚐCreateHouseholdInputCustom(ctx context.Context, v any) (model.CreateHouseholdInputCustom, error) {
+func (ec *executionContext) unmarshalNCreateHouseholdInputCustom2corgimoneyᚗcomᚋgqlᚋmodelᚐCreateHouseholdInputCustom(ctx context.Context, v any) (model.CreateHouseholdInputCustom, error) {
 	res, err := ec.unmarshalInputCreateHouseholdInputCustom(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNCreateIncomeInputCustom2beavermoneyᚗappᚋgqlᚋmodelᚐCreateIncomeInputCustom(ctx context.Context, v any) (model.CreateIncomeInputCustom, error) {
+func (ec *executionContext) unmarshalNCreateIncomeInputCustom2corgimoneyᚗcomᚋgqlᚋmodelᚐCreateIncomeInputCustom(ctx context.Context, v any) (model.CreateIncomeInputCustom, error) {
 	res, err := ec.unmarshalInputCreateIncomeInputCustom(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNCreateInvestmentInput2ᚖbeavermoneyᚗappᚋentᚐCreateInvestmentInput(ctx context.Context, v any) (*ent.CreateInvestmentInput, error) {
+func (ec *executionContext) unmarshalNCreateInvestmentInput2ᚖcorgimoneyᚗcomᚋentᚐCreateInvestmentInput(ctx context.Context, v any) (*ent.CreateInvestmentInput, error) {
 	res, err := ec.unmarshalInputCreateInvestmentInput(ctx, v)
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNCreateInvestmentInputCustom2beavermoneyᚗappᚋgqlᚋmodelᚐCreateInvestmentInputCustom(ctx context.Context, v any) (model.CreateInvestmentInputCustom, error) {
+func (ec *executionContext) unmarshalNCreateInvestmentInputCustom2corgimoneyᚗcomᚋgqlᚋmodelᚐCreateInvestmentInputCustom(ctx context.Context, v any) (model.CreateInvestmentInputCustom, error) {
 	res, err := ec.unmarshalInputCreateInvestmentInputCustom(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNCreateInvestmentLotInput2ᚕᚖbeavermoneyᚗappᚋentᚐCreateInvestmentLotInputᚄ(ctx context.Context, v any) ([]*ent.CreateInvestmentLotInput, error) {
+func (ec *executionContext) unmarshalNCreateInvestmentLotInput2ᚕᚖcorgimoneyᚗcomᚋentᚐCreateInvestmentLotInputᚄ(ctx context.Context, v any) ([]*ent.CreateInvestmentLotInput, error) {
 	vSlice := graphql.CoerceList(v)
 	var err error
 	res := make([]*ent.CreateInvestmentLotInput, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNCreateInvestmentLotInput2ᚖbeavermoneyᚗappᚋentᚐCreateInvestmentLotInput(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNCreateInvestmentLotInput2ᚖcorgimoneyᚗcomᚋentᚐCreateInvestmentLotInput(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -42409,33 +42409,33 @@ func (ec *executionContext) unmarshalNCreateInvestmentLotInput2ᚕᚖbeavermoney
 	return res, nil
 }
 
-func (ec *executionContext) unmarshalNCreateInvestmentLotInput2ᚖbeavermoneyᚗappᚋentᚐCreateInvestmentLotInput(ctx context.Context, v any) (*ent.CreateInvestmentLotInput, error) {
+func (ec *executionContext) unmarshalNCreateInvestmentLotInput2ᚖcorgimoneyᚗcomᚋentᚐCreateInvestmentLotInput(ctx context.Context, v any) (*ent.CreateInvestmentLotInput, error) {
 	res, err := ec.unmarshalInputCreateInvestmentLotInput(ctx, v)
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNCreateRecurringSubscriptionInput2beavermoneyᚗappᚋentᚐCreateRecurringSubscriptionInput(ctx context.Context, v any) (ent.CreateRecurringSubscriptionInput, error) {
+func (ec *executionContext) unmarshalNCreateRecurringSubscriptionInput2corgimoneyᚗcomᚋentᚐCreateRecurringSubscriptionInput(ctx context.Context, v any) (ent.CreateRecurringSubscriptionInput, error) {
 	res, err := ec.unmarshalInputCreateRecurringSubscriptionInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNCreateSnapshotInput2beavermoneyᚗappᚋentᚐCreateSnapshotInput(ctx context.Context, v any) (ent.CreateSnapshotInput, error) {
+func (ec *executionContext) unmarshalNCreateSnapshotInput2corgimoneyᚗcomᚋentᚐCreateSnapshotInput(ctx context.Context, v any) (ent.CreateSnapshotInput, error) {
 	res, err := ec.unmarshalInputCreateSnapshotInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNCreateTransactionCategoryInput2beavermoneyᚗappᚋentᚐCreateTransactionCategoryInput(ctx context.Context, v any) (ent.CreateTransactionCategoryInput, error) {
+func (ec *executionContext) unmarshalNCreateTransactionCategoryInput2corgimoneyᚗcomᚋentᚐCreateTransactionCategoryInput(ctx context.Context, v any) (ent.CreateTransactionCategoryInput, error) {
 	res, err := ec.unmarshalInputCreateTransactionCategoryInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNCreateTransactionEntryInput2ᚕᚖbeavermoneyᚗappᚋentᚐCreateTransactionEntryInputᚄ(ctx context.Context, v any) ([]*ent.CreateTransactionEntryInput, error) {
+func (ec *executionContext) unmarshalNCreateTransactionEntryInput2ᚕᚖcorgimoneyᚗcomᚋentᚐCreateTransactionEntryInputᚄ(ctx context.Context, v any) ([]*ent.CreateTransactionEntryInput, error) {
 	vSlice := graphql.CoerceList(v)
 	var err error
 	res := make([]*ent.CreateTransactionEntryInput, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNCreateTransactionEntryInput2ᚖbeavermoneyᚗappᚋentᚐCreateTransactionEntryInput(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNCreateTransactionEntryInput2ᚖcorgimoneyᚗcomᚋentᚐCreateTransactionEntryInput(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -42443,17 +42443,17 @@ func (ec *executionContext) unmarshalNCreateTransactionEntryInput2ᚕᚖbeavermo
 	return res, nil
 }
 
-func (ec *executionContext) unmarshalNCreateTransactionEntryInput2ᚖbeavermoneyᚗappᚋentᚐCreateTransactionEntryInput(ctx context.Context, v any) (*ent.CreateTransactionEntryInput, error) {
+func (ec *executionContext) unmarshalNCreateTransactionEntryInput2ᚖcorgimoneyᚗcomᚋentᚐCreateTransactionEntryInput(ctx context.Context, v any) (*ent.CreateTransactionEntryInput, error) {
 	res, err := ec.unmarshalInputCreateTransactionEntryInput(ctx, v)
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNCreateTransactionInput2ᚖbeavermoneyᚗappᚋentᚐCreateTransactionInput(ctx context.Context, v any) (*ent.CreateTransactionInput, error) {
+func (ec *executionContext) unmarshalNCreateTransactionInput2ᚖcorgimoneyᚗcomᚋentᚐCreateTransactionInput(ctx context.Context, v any) (*ent.CreateTransactionInput, error) {
 	res, err := ec.unmarshalInputCreateTransactionInput(ctx, v)
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNCreateTransferInputCustom2beavermoneyᚗappᚋgqlᚋmodelᚐCreateTransferInputCustom(ctx context.Context, v any) (model.CreateTransferInputCustom, error) {
+func (ec *executionContext) unmarshalNCreateTransferInputCustom2corgimoneyᚗcomᚋgqlᚋmodelᚐCreateTransferInputCustom(ctx context.Context, v any) (model.CreateTransferInputCustom, error) {
 	res, err := ec.unmarshalInputCreateTransferInputCustom(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
@@ -42468,7 +42468,7 @@ func (ec *executionContext) marshalNCursor2entgoᚗioᚋcontribᚋentgqlᚐCurso
 	return v
 }
 
-func (ec *executionContext) marshalNDeleteAccountPayload2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐDeleteAccountPayload(ctx context.Context, sel ast.SelectionSet, v *model.DeleteAccountPayload) graphql.Marshaler {
+func (ec *executionContext) marshalNDeleteAccountPayload2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐDeleteAccountPayload(ctx context.Context, sel ast.SelectionSet, v *model.DeleteAccountPayload) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42478,7 +42478,7 @@ func (ec *executionContext) marshalNDeleteAccountPayload2ᚖbeavermoneyᚗappᚋ
 	return ec._DeleteAccountPayload(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNDeleteHouseholdCurrencyPayload2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐDeleteHouseholdCurrencyPayload(ctx context.Context, sel ast.SelectionSet, v *model.DeleteHouseholdCurrencyPayload) graphql.Marshaler {
+func (ec *executionContext) marshalNDeleteHouseholdCurrencyPayload2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐDeleteHouseholdCurrencyPayload(ctx context.Context, sel ast.SelectionSet, v *model.DeleteHouseholdCurrencyPayload) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42488,7 +42488,7 @@ func (ec *executionContext) marshalNDeleteHouseholdCurrencyPayload2ᚖbeavermone
 	return ec._DeleteHouseholdCurrencyPayload(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNDeleteHouseholdPayload2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐDeleteHouseholdPayload(ctx context.Context, sel ast.SelectionSet, v *model.DeleteHouseholdPayload) graphql.Marshaler {
+func (ec *executionContext) marshalNDeleteHouseholdPayload2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐDeleteHouseholdPayload(ctx context.Context, sel ast.SelectionSet, v *model.DeleteHouseholdPayload) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42498,7 +42498,7 @@ func (ec *executionContext) marshalNDeleteHouseholdPayload2ᚖbeavermoneyᚗapp�
 	return ec._DeleteHouseholdPayload(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNDeleteRecurringSubscriptionPayload2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐDeleteRecurringSubscriptionPayload(ctx context.Context, sel ast.SelectionSet, v *model.DeleteRecurringSubscriptionPayload) graphql.Marshaler {
+func (ec *executionContext) marshalNDeleteRecurringSubscriptionPayload2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐDeleteRecurringSubscriptionPayload(ctx context.Context, sel ast.SelectionSet, v *model.DeleteRecurringSubscriptionPayload) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42508,7 +42508,7 @@ func (ec *executionContext) marshalNDeleteRecurringSubscriptionPayload2ᚖbeaver
 	return ec._DeleteRecurringSubscriptionPayload(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNDeleteSnapshotPayload2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐDeleteSnapshotPayload(ctx context.Context, sel ast.SelectionSet, v *model.DeleteSnapshotPayload) graphql.Marshaler {
+func (ec *executionContext) marshalNDeleteSnapshotPayload2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐDeleteSnapshotPayload(ctx context.Context, sel ast.SelectionSet, v *model.DeleteSnapshotPayload) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42518,7 +42518,7 @@ func (ec *executionContext) marshalNDeleteSnapshotPayload2ᚖbeavermoneyᚗapp�
 	return ec._DeleteSnapshotPayload(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNDeleteTransactionCategoryPayload2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐDeleteTransactionCategoryPayload(ctx context.Context, sel ast.SelectionSet, v *model.DeleteTransactionCategoryPayload) graphql.Marshaler {
+func (ec *executionContext) marshalNDeleteTransactionCategoryPayload2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐDeleteTransactionCategoryPayload(ctx context.Context, sel ast.SelectionSet, v *model.DeleteTransactionCategoryPayload) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42528,7 +42528,7 @@ func (ec *executionContext) marshalNDeleteTransactionCategoryPayload2ᚖbeavermo
 	return ec._DeleteTransactionCategoryPayload(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNDeleteTransactionPayload2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐDeleteTransactionPayload(ctx context.Context, sel ast.SelectionSet, v *model.DeleteTransactionPayload) graphql.Marshaler {
+func (ec *executionContext) marshalNDeleteTransactionPayload2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐDeleteTransactionPayload(ctx context.Context, sel ast.SelectionSet, v *model.DeleteTransactionPayload) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42538,7 +42538,7 @@ func (ec *executionContext) marshalNDeleteTransactionPayload2ᚖbeavermoneyᚗap
 	return ec._DeleteTransactionPayload(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNFinancialReport2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐFinancialReport(ctx context.Context, sel ast.SelectionSet, v *model.FinancialReport) graphql.Marshaler {
+func (ec *executionContext) marshalNFinancialReport2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐFinancialReport(ctx context.Context, sel ast.SelectionSet, v *model.FinancialReport) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42548,11 +42548,11 @@ func (ec *executionContext) marshalNFinancialReport2ᚖbeavermoneyᚗappᚋgql�
 	return ec._FinancialReport(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNHousehold2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.Household) graphql.Marshaler {
+func (ec *executionContext) marshalNHousehold2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.Household) graphql.Marshaler {
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNHousehold2ᚖbeavermoneyᚗappᚋentᚐHousehold(ctx, sel, v[i])
+		return ec.marshalNHousehold2ᚖcorgimoneyᚗcomᚋentᚐHousehold(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -42564,7 +42564,7 @@ func (ec *executionContext) marshalNHousehold2ᚕᚖbeavermoneyᚗappᚋentᚐHo
 	return ret
 }
 
-func (ec *executionContext) marshalNHousehold2ᚖbeavermoneyᚗappᚋentᚐHousehold(ctx context.Context, sel ast.SelectionSet, v *ent.Household) graphql.Marshaler {
+func (ec *executionContext) marshalNHousehold2ᚖcorgimoneyᚗcomᚋentᚐHousehold(ctx context.Context, sel ast.SelectionSet, v *ent.Household) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42574,7 +42574,7 @@ func (ec *executionContext) marshalNHousehold2ᚖbeavermoneyᚗappᚋentᚐHouse
 	return ec._Household(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNHouseholdCurrency2ᚖbeavermoneyᚗappᚋentᚐHouseholdCurrency(ctx context.Context, sel ast.SelectionSet, v *ent.HouseholdCurrency) graphql.Marshaler {
+func (ec *executionContext) marshalNHouseholdCurrency2ᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrency(ctx context.Context, sel ast.SelectionSet, v *ent.HouseholdCurrency) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42584,7 +42584,7 @@ func (ec *executionContext) marshalNHouseholdCurrency2ᚖbeavermoneyᚗappᚋent
 	return ec._HouseholdCurrency(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNHouseholdCurrencyConnection2ᚖbeavermoneyᚗappᚋentᚐHouseholdCurrencyConnection(ctx context.Context, sel ast.SelectionSet, v *ent.HouseholdCurrencyConnection) graphql.Marshaler {
+func (ec *executionContext) marshalNHouseholdCurrencyConnection2ᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrencyConnection(ctx context.Context, sel ast.SelectionSet, v *ent.HouseholdCurrencyConnection) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42594,12 +42594,12 @@ func (ec *executionContext) marshalNHouseholdCurrencyConnection2ᚖbeavermoney�
 	return ec._HouseholdCurrencyConnection(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalNHouseholdCurrencyWhereInput2ᚖbeavermoneyᚗappᚋentᚐHouseholdCurrencyWhereInput(ctx context.Context, v any) (*ent.HouseholdCurrencyWhereInput, error) {
+func (ec *executionContext) unmarshalNHouseholdCurrencyWhereInput2ᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrencyWhereInput(ctx context.Context, v any) (*ent.HouseholdCurrencyWhereInput, error) {
 	res, err := ec.unmarshalInputHouseholdCurrencyWhereInput(ctx, v)
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalNHouseholdRate2ᚖbeavermoneyᚗappᚋentᚐHouseholdRate(ctx context.Context, sel ast.SelectionSet, v *ent.HouseholdRate) graphql.Marshaler {
+func (ec *executionContext) marshalNHouseholdRate2ᚖcorgimoneyᚗcomᚋentᚐHouseholdRate(ctx context.Context, sel ast.SelectionSet, v *ent.HouseholdRate) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42609,12 +42609,12 @@ func (ec *executionContext) marshalNHouseholdRate2ᚖbeavermoneyᚗappᚋentᚐH
 	return ec._HouseholdRate(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalNHouseholdRateWhereInput2ᚖbeavermoneyᚗappᚋentᚐHouseholdRateWhereInput(ctx context.Context, v any) (*ent.HouseholdRateWhereInput, error) {
+func (ec *executionContext) unmarshalNHouseholdRateWhereInput2ᚖcorgimoneyᚗcomᚋentᚐHouseholdRateWhereInput(ctx context.Context, v any) (*ent.HouseholdRateWhereInput, error) {
 	res, err := ec.unmarshalInputHouseholdRateWhereInput(ctx, v)
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNHouseholdWhereInput2ᚖbeavermoneyᚗappᚋentᚐHouseholdWhereInput(ctx context.Context, v any) (*ent.HouseholdWhereInput, error) {
+func (ec *executionContext) unmarshalNHouseholdWhereInput2ᚖcorgimoneyᚗcomᚋentᚐHouseholdWhereInput(ctx context.Context, v any) (*ent.HouseholdWhereInput, error) {
 	res, err := ec.unmarshalInputHouseholdWhereInput(ctx, v)
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
@@ -42680,7 +42680,7 @@ func (ec *executionContext) marshalNInt2int(ctx context.Context, sel ast.Selecti
 	return res
 }
 
-func (ec *executionContext) marshalNInvestment2ᚖbeavermoneyᚗappᚋentᚐInvestment(ctx context.Context, sel ast.SelectionSet, v *ent.Investment) graphql.Marshaler {
+func (ec *executionContext) marshalNInvestment2ᚖcorgimoneyᚗcomᚋentᚐInvestment(ctx context.Context, sel ast.SelectionSet, v *ent.Investment) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42690,7 +42690,7 @@ func (ec *executionContext) marshalNInvestment2ᚖbeavermoneyᚗappᚋentᚐInve
 	return ec._Investment(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNInvestmentConnection2ᚖbeavermoneyᚗappᚋentᚐInvestmentConnection(ctx context.Context, sel ast.SelectionSet, v *ent.InvestmentConnection) graphql.Marshaler {
+func (ec *executionContext) marshalNInvestmentConnection2ᚖcorgimoneyᚗcomᚋentᚐInvestmentConnection(ctx context.Context, sel ast.SelectionSet, v *ent.InvestmentConnection) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42700,7 +42700,7 @@ func (ec *executionContext) marshalNInvestmentConnection2ᚖbeavermoneyᚗappᚋ
 	return ec._InvestmentConnection(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNInvestmentEdge2ᚖbeavermoneyᚗappᚋentᚐInvestmentEdge(ctx context.Context, sel ast.SelectionSet, v *ent.InvestmentEdge) graphql.Marshaler {
+func (ec *executionContext) marshalNInvestmentEdge2ᚖcorgimoneyᚗcomᚋentᚐInvestmentEdge(ctx context.Context, sel ast.SelectionSet, v *ent.InvestmentEdge) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42710,7 +42710,7 @@ func (ec *executionContext) marshalNInvestmentEdge2ᚖbeavermoneyᚗappᚋentᚐ
 	return ec._InvestmentEdge(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNInvestmentLot2ᚖbeavermoneyᚗappᚋentᚐInvestmentLot(ctx context.Context, sel ast.SelectionSet, v *ent.InvestmentLot) graphql.Marshaler {
+func (ec *executionContext) marshalNInvestmentLot2ᚖcorgimoneyᚗcomᚋentᚐInvestmentLot(ctx context.Context, sel ast.SelectionSet, v *ent.InvestmentLot) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42720,7 +42720,7 @@ func (ec *executionContext) marshalNInvestmentLot2ᚖbeavermoneyᚗappᚋentᚐI
 	return ec._InvestmentLot(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNInvestmentLotConnection2ᚖbeavermoneyᚗappᚋentᚐInvestmentLotConnection(ctx context.Context, sel ast.SelectionSet, v *ent.InvestmentLotConnection) graphql.Marshaler {
+func (ec *executionContext) marshalNInvestmentLotConnection2ᚖcorgimoneyᚗcomᚋentᚐInvestmentLotConnection(ctx context.Context, sel ast.SelectionSet, v *ent.InvestmentLotConnection) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42730,7 +42730,7 @@ func (ec *executionContext) marshalNInvestmentLotConnection2ᚖbeavermoneyᚗapp
 	return ec._InvestmentLotConnection(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNInvestmentLotEdge2ᚖbeavermoneyᚗappᚋentᚐInvestmentLotEdge(ctx context.Context, sel ast.SelectionSet, v *ent.InvestmentLotEdge) graphql.Marshaler {
+func (ec *executionContext) marshalNInvestmentLotEdge2ᚖcorgimoneyᚗcomᚋentᚐInvestmentLotEdge(ctx context.Context, sel ast.SelectionSet, v *ent.InvestmentLotEdge) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42740,31 +42740,31 @@ func (ec *executionContext) marshalNInvestmentLotEdge2ᚖbeavermoneyᚗappᚋent
 	return ec._InvestmentLotEdge(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalNInvestmentLotWhereInput2ᚖbeavermoneyᚗappᚋentᚐInvestmentLotWhereInput(ctx context.Context, v any) (*ent.InvestmentLotWhereInput, error) {
+func (ec *executionContext) unmarshalNInvestmentLotWhereInput2ᚖcorgimoneyᚗcomᚋentᚐInvestmentLotWhereInput(ctx context.Context, v any) (*ent.InvestmentLotWhereInput, error) {
 	res, err := ec.unmarshalInputInvestmentLotWhereInput(ctx, v)
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNInvestmentType2beavermoneyᚗappᚋentᚋinvestmentᚐType(ctx context.Context, v any) (investment.Type, error) {
+func (ec *executionContext) unmarshalNInvestmentType2corgimoneyᚗcomᚋentᚋinvestmentᚐType(ctx context.Context, v any) (investment.Type, error) {
 	var res investment.Type
 	err := res.UnmarshalGQL(v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalNInvestmentType2beavermoneyᚗappᚋentᚋinvestmentᚐType(ctx context.Context, sel ast.SelectionSet, v investment.Type) graphql.Marshaler {
+func (ec *executionContext) marshalNInvestmentType2corgimoneyᚗcomᚋentᚋinvestmentᚐType(ctx context.Context, sel ast.SelectionSet, v investment.Type) graphql.Marshaler {
 	return v
 }
 
-func (ec *executionContext) unmarshalNInvestmentWhereInput2ᚖbeavermoneyᚗappᚋentᚐInvestmentWhereInput(ctx context.Context, v any) (*ent.InvestmentWhereInput, error) {
+func (ec *executionContext) unmarshalNInvestmentWhereInput2ᚖcorgimoneyᚗcomᚋentᚐInvestmentWhereInput(ctx context.Context, v any) (*ent.InvestmentWhereInput, error) {
 	res, err := ec.unmarshalInputInvestmentWhereInput(ctx, v)
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalNMerchant2ᚕᚖbeavermoneyᚗappᚋentᚐMerchantᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.Merchant) graphql.Marshaler {
+func (ec *executionContext) marshalNMerchant2ᚕᚖcorgimoneyᚗcomᚋentᚐMerchantᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.Merchant) graphql.Marshaler {
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNMerchant2ᚖbeavermoneyᚗappᚋentᚐMerchant(ctx, sel, v[i])
+		return ec.marshalNMerchant2ᚖcorgimoneyᚗcomᚋentᚐMerchant(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -42776,7 +42776,7 @@ func (ec *executionContext) marshalNMerchant2ᚕᚖbeavermoneyᚗappᚋentᚐMer
 	return ret
 }
 
-func (ec *executionContext) marshalNMerchant2ᚖbeavermoneyᚗappᚋentᚐMerchant(ctx context.Context, sel ast.SelectionSet, v *ent.Merchant) graphql.Marshaler {
+func (ec *executionContext) marshalNMerchant2ᚖcorgimoneyᚗcomᚋentᚐMerchant(ctx context.Context, sel ast.SelectionSet, v *ent.Merchant) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42786,11 +42786,11 @@ func (ec *executionContext) marshalNMerchant2ᚖbeavermoneyᚗappᚋentᚐMercha
 	return ec._Merchant(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNMerchantCategorySummary2ᚕᚖbeavermoneyᚗappᚋgqlᚋmodelᚐMerchantCategorySummaryᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.MerchantCategorySummary) graphql.Marshaler {
+func (ec *executionContext) marshalNMerchantCategorySummary2ᚕᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐMerchantCategorySummaryᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.MerchantCategorySummary) graphql.Marshaler {
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNMerchantCategorySummary2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐMerchantCategorySummary(ctx, sel, v[i])
+		return ec.marshalNMerchantCategorySummary2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐMerchantCategorySummary(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -42802,7 +42802,7 @@ func (ec *executionContext) marshalNMerchantCategorySummary2ᚕᚖbeavermoneyᚗ
 	return ret
 }
 
-func (ec *executionContext) marshalNMerchantCategorySummary2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐMerchantCategorySummary(ctx context.Context, sel ast.SelectionSet, v *model.MerchantCategorySummary) graphql.Marshaler {
+func (ec *executionContext) marshalNMerchantCategorySummary2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐMerchantCategorySummary(ctx context.Context, sel ast.SelectionSet, v *model.MerchantCategorySummary) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42812,7 +42812,7 @@ func (ec *executionContext) marshalNMerchantCategorySummary2ᚖbeavermoneyᚗapp
 	return ec._MerchantCategorySummary(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNMerchantConnection2ᚖbeavermoneyᚗappᚋentᚐMerchantConnection(ctx context.Context, sel ast.SelectionSet, v *ent.MerchantConnection) graphql.Marshaler {
+func (ec *executionContext) marshalNMerchantConnection2ᚖcorgimoneyᚗcomᚋentᚐMerchantConnection(ctx context.Context, sel ast.SelectionSet, v *ent.MerchantConnection) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42822,7 +42822,7 @@ func (ec *executionContext) marshalNMerchantConnection2ᚖbeavermoneyᚗappᚋen
 	return ec._MerchantConnection(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNMerchantInsights2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐMerchantInsights(ctx context.Context, sel ast.SelectionSet, v *model.MerchantInsights) graphql.Marshaler {
+func (ec *executionContext) marshalNMerchantInsights2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐMerchantInsights(ctx context.Context, sel ast.SelectionSet, v *model.MerchantInsights) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42832,11 +42832,11 @@ func (ec *executionContext) marshalNMerchantInsights2ᚖbeavermoneyᚗappᚋgql�
 	return ec._MerchantInsights(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNMerchantMonthlySummary2ᚕᚖbeavermoneyᚗappᚋgqlᚋmodelᚐMerchantMonthlySummaryᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.MerchantMonthlySummary) graphql.Marshaler {
+func (ec *executionContext) marshalNMerchantMonthlySummary2ᚕᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐMerchantMonthlySummaryᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.MerchantMonthlySummary) graphql.Marshaler {
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNMerchantMonthlySummary2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐMerchantMonthlySummary(ctx, sel, v[i])
+		return ec.marshalNMerchantMonthlySummary2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐMerchantMonthlySummary(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -42848,7 +42848,7 @@ func (ec *executionContext) marshalNMerchantMonthlySummary2ᚕᚖbeavermoneyᚗa
 	return ret
 }
 
-func (ec *executionContext) marshalNMerchantMonthlySummary2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐMerchantMonthlySummary(ctx context.Context, sel ast.SelectionSet, v *model.MerchantMonthlySummary) graphql.Marshaler {
+func (ec *executionContext) marshalNMerchantMonthlySummary2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐMerchantMonthlySummary(ctx context.Context, sel ast.SelectionSet, v *model.MerchantMonthlySummary) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42858,7 +42858,7 @@ func (ec *executionContext) marshalNMerchantMonthlySummary2ᚖbeavermoneyᚗapp�
 	return ec._MerchantMonthlySummary(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNMerchantOverview2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐMerchantOverview(ctx context.Context, sel ast.SelectionSet, v *model.MerchantOverview) graphql.Marshaler {
+func (ec *executionContext) marshalNMerchantOverview2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐMerchantOverview(ctx context.Context, sel ast.SelectionSet, v *model.MerchantOverview) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42868,11 +42868,11 @@ func (ec *executionContext) marshalNMerchantOverview2ᚖbeavermoneyᚗappᚋgql�
 	return ec._MerchantOverview(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNMerchantPeriodSummary2ᚕᚖbeavermoneyᚗappᚋgqlᚋmodelᚐMerchantPeriodSummaryᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.MerchantPeriodSummary) graphql.Marshaler {
+func (ec *executionContext) marshalNMerchantPeriodSummary2ᚕᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐMerchantPeriodSummaryᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.MerchantPeriodSummary) graphql.Marshaler {
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNMerchantPeriodSummary2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐMerchantPeriodSummary(ctx, sel, v[i])
+		return ec.marshalNMerchantPeriodSummary2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐMerchantPeriodSummary(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -42884,7 +42884,7 @@ func (ec *executionContext) marshalNMerchantPeriodSummary2ᚕᚖbeavermoneyᚗap
 	return ret
 }
 
-func (ec *executionContext) marshalNMerchantPeriodSummary2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐMerchantPeriodSummary(ctx context.Context, sel ast.SelectionSet, v *model.MerchantPeriodSummary) graphql.Marshaler {
+func (ec *executionContext) marshalNMerchantPeriodSummary2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐMerchantPeriodSummary(ctx context.Context, sel ast.SelectionSet, v *model.MerchantPeriodSummary) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42894,7 +42894,7 @@ func (ec *executionContext) marshalNMerchantPeriodSummary2ᚖbeavermoneyᚗapp�
 	return ec._MerchantPeriodSummary(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNMerchantSpendSummary2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐMerchantSpendSummary(ctx context.Context, sel ast.SelectionSet, v *model.MerchantSpendSummary) graphql.Marshaler {
+func (ec *executionContext) marshalNMerchantSpendSummary2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐMerchantSpendSummary(ctx context.Context, sel ast.SelectionSet, v *model.MerchantSpendSummary) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42904,12 +42904,12 @@ func (ec *executionContext) marshalNMerchantSpendSummary2ᚖbeavermoneyᚗappᚋ
 	return ec._MerchantSpendSummary(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalNMerchantWhereInput2ᚖbeavermoneyᚗappᚋentᚐMerchantWhereInput(ctx context.Context, v any) (*ent.MerchantWhereInput, error) {
+func (ec *executionContext) unmarshalNMerchantWhereInput2ᚖcorgimoneyᚗcomᚋentᚐMerchantWhereInput(ctx context.Context, v any) (*ent.MerchantWhereInput, error) {
 	res, err := ec.unmarshalInputMerchantWhereInput(ctx, v)
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalNMergeMerchantPayload2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐMergeMerchantPayload(ctx context.Context, sel ast.SelectionSet, v *model.MergeMerchantPayload) graphql.Marshaler {
+func (ec *executionContext) marshalNMergeMerchantPayload2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐMergeMerchantPayload(ctx context.Context, sel ast.SelectionSet, v *model.MergeMerchantPayload) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42919,16 +42919,16 @@ func (ec *executionContext) marshalNMergeMerchantPayload2ᚖbeavermoneyᚗappᚋ
 	return ec._MergeMerchantPayload(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalNMoveInvestmentInputCustom2beavermoneyᚗappᚋgqlᚋmodelᚐMoveInvestmentInputCustom(ctx context.Context, v any) (model.MoveInvestmentInputCustom, error) {
+func (ec *executionContext) unmarshalNMoveInvestmentInputCustom2corgimoneyᚗcomᚋgqlᚋmodelᚐMoveInvestmentInputCustom(ctx context.Context, v any) (model.MoveInvestmentInputCustom, error) {
 	res, err := ec.unmarshalInputMoveInvestmentInputCustom(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalNNode2ᚕbeavermoneyᚗappᚋentᚐNoder(ctx context.Context, sel ast.SelectionSet, v []ent.Noder) graphql.Marshaler {
+func (ec *executionContext) marshalNNode2ᚕcorgimoneyᚗcomᚋentᚐNoder(ctx context.Context, sel ast.SelectionSet, v []ent.Noder) graphql.Marshaler {
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalONode2beavermoneyᚗappᚋentᚐNoder(ctx, sel, v[i])
+		return ec.marshalONode2corgimoneyᚗcomᚋentᚐNoder(ctx, sel, v[i])
 	})
 
 	return ret
@@ -42948,7 +42948,7 @@ func (ec *executionContext) marshalNPageInfo2entgoᚗioᚋcontribᚋentgqlᚐPag
 	return ec._PageInfo(ctx, sel, &v)
 }
 
-func (ec *executionContext) marshalNRecurringSubscription2ᚖbeavermoneyᚗappᚋentᚐRecurringSubscription(ctx context.Context, sel ast.SelectionSet, v *ent.RecurringSubscription) graphql.Marshaler {
+func (ec *executionContext) marshalNRecurringSubscription2ᚖcorgimoneyᚗcomᚋentᚐRecurringSubscription(ctx context.Context, sel ast.SelectionSet, v *ent.RecurringSubscription) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42958,7 +42958,7 @@ func (ec *executionContext) marshalNRecurringSubscription2ᚖbeavermoneyᚗapp�
 	return ec._RecurringSubscription(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNRecurringSubscriptionConnection2ᚖbeavermoneyᚗappᚋentᚐRecurringSubscriptionConnection(ctx context.Context, sel ast.SelectionSet, v *ent.RecurringSubscriptionConnection) graphql.Marshaler {
+func (ec *executionContext) marshalNRecurringSubscriptionConnection2ᚖcorgimoneyᚗcomᚋentᚐRecurringSubscriptionConnection(ctx context.Context, sel ast.SelectionSet, v *ent.RecurringSubscriptionConnection) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42968,7 +42968,7 @@ func (ec *executionContext) marshalNRecurringSubscriptionConnection2ᚖbeavermon
 	return ec._RecurringSubscriptionConnection(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNRecurringSubscriptionEdge2ᚖbeavermoneyᚗappᚋentᚐRecurringSubscriptionEdge(ctx context.Context, sel ast.SelectionSet, v *ent.RecurringSubscriptionEdge) graphql.Marshaler {
+func (ec *executionContext) marshalNRecurringSubscriptionEdge2ᚖcorgimoneyᚗcomᚋentᚐRecurringSubscriptionEdge(ctx context.Context, sel ast.SelectionSet, v *ent.RecurringSubscriptionEdge) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -42978,22 +42978,22 @@ func (ec *executionContext) marshalNRecurringSubscriptionEdge2ᚖbeavermoneyᚗa
 	return ec._RecurringSubscriptionEdge(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalNRecurringSubscriptionInterval2beavermoneyᚗappᚋentᚋrecurringsubscriptionᚐInterval(ctx context.Context, v any) (recurringsubscription.Interval, error) {
+func (ec *executionContext) unmarshalNRecurringSubscriptionInterval2corgimoneyᚗcomᚋentᚋrecurringsubscriptionᚐInterval(ctx context.Context, v any) (recurringsubscription.Interval, error) {
 	var res recurringsubscription.Interval
 	err := res.UnmarshalGQL(v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalNRecurringSubscriptionInterval2beavermoneyᚗappᚋentᚋrecurringsubscriptionᚐInterval(ctx context.Context, sel ast.SelectionSet, v recurringsubscription.Interval) graphql.Marshaler {
+func (ec *executionContext) marshalNRecurringSubscriptionInterval2corgimoneyᚗcomᚋentᚋrecurringsubscriptionᚐInterval(ctx context.Context, sel ast.SelectionSet, v recurringsubscription.Interval) graphql.Marshaler {
 	return v
 }
 
-func (ec *executionContext) unmarshalNRecurringSubscriptionWhereInput2ᚖbeavermoneyᚗappᚋentᚐRecurringSubscriptionWhereInput(ctx context.Context, v any) (*ent.RecurringSubscriptionWhereInput, error) {
+func (ec *executionContext) unmarshalNRecurringSubscriptionWhereInput2ᚖcorgimoneyᚗcomᚋentᚐRecurringSubscriptionWhereInput(ctx context.Context, v any) (*ent.RecurringSubscriptionWhereInput, error) {
 	res, err := ec.unmarshalInputRecurringSubscriptionWhereInput(ctx, v)
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalNRemoveHouseholdUserPayload2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐRemoveHouseholdUserPayload(ctx context.Context, sel ast.SelectionSet, v *model.RemoveHouseholdUserPayload) graphql.Marshaler {
+func (ec *executionContext) marshalNRemoveHouseholdUserPayload2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐRemoveHouseholdUserPayload(ctx context.Context, sel ast.SelectionSet, v *model.RemoveHouseholdUserPayload) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -43003,17 +43003,17 @@ func (ec *executionContext) marshalNRemoveHouseholdUserPayload2ᚖbeavermoneyᚗ
 	return ec._RemoveHouseholdUserPayload(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalNReviewAccountVersion2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐReviewAccountVersion(ctx context.Context, v any) (*model.ReviewAccountVersion, error) {
+func (ec *executionContext) unmarshalNReviewAccountVersion2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐReviewAccountVersion(ctx context.Context, v any) (*model.ReviewAccountVersion, error) {
 	res, err := ec.unmarshalInputReviewAccountVersion(ctx, v)
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNSellInvestmentInputCustom2beavermoneyᚗappᚋgqlᚋmodelᚐSellInvestmentInputCustom(ctx context.Context, v any) (model.SellInvestmentInputCustom, error) {
+func (ec *executionContext) unmarshalNSellInvestmentInputCustom2corgimoneyᚗcomᚋgqlᚋmodelᚐSellInvestmentInputCustom(ctx context.Context, v any) (model.SellInvestmentInputCustom, error) {
 	res, err := ec.unmarshalInputSellInvestmentInputCustom(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalNSnapshot2ᚖbeavermoneyᚗappᚋentᚐSnapshot(ctx context.Context, sel ast.SelectionSet, v *ent.Snapshot) graphql.Marshaler {
+func (ec *executionContext) marshalNSnapshot2ᚖcorgimoneyᚗcomᚋentᚐSnapshot(ctx context.Context, sel ast.SelectionSet, v *ent.Snapshot) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -43023,11 +43023,11 @@ func (ec *executionContext) marshalNSnapshot2ᚖbeavermoneyᚗappᚋentᚐSnapsh
 	return ec._Snapshot(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNSnapshotAccountState2ᚕᚖbeavermoneyᚗappᚋgqlᚋmodelᚐSnapshotAccountStateᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.SnapshotAccountState) graphql.Marshaler {
+func (ec *executionContext) marshalNSnapshotAccountState2ᚕᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐSnapshotAccountStateᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.SnapshotAccountState) graphql.Marshaler {
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNSnapshotAccountState2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐSnapshotAccountState(ctx, sel, v[i])
+		return ec.marshalNSnapshotAccountState2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐSnapshotAccountState(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -43039,7 +43039,7 @@ func (ec *executionContext) marshalNSnapshotAccountState2ᚕᚖbeavermoneyᚗapp
 	return ret
 }
 
-func (ec *executionContext) marshalNSnapshotAccountState2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐSnapshotAccountState(ctx context.Context, sel ast.SelectionSet, v *model.SnapshotAccountState) graphql.Marshaler {
+func (ec *executionContext) marshalNSnapshotAccountState2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐSnapshotAccountState(ctx context.Context, sel ast.SelectionSet, v *model.SnapshotAccountState) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -43049,7 +43049,7 @@ func (ec *executionContext) marshalNSnapshotAccountState2ᚖbeavermoneyᚗappᚋ
 	return ec._SnapshotAccountState(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNSnapshotConnection2ᚖbeavermoneyᚗappᚋentᚐSnapshotConnection(ctx context.Context, sel ast.SelectionSet, v *ent.SnapshotConnection) graphql.Marshaler {
+func (ec *executionContext) marshalNSnapshotConnection2ᚖcorgimoneyᚗcomᚋentᚐSnapshotConnection(ctx context.Context, sel ast.SelectionSet, v *ent.SnapshotConnection) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -43059,7 +43059,7 @@ func (ec *executionContext) marshalNSnapshotConnection2ᚖbeavermoneyᚗappᚋen
 	return ec._SnapshotConnection(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNSnapshotEdge2ᚖbeavermoneyᚗappᚋentᚐSnapshotEdge(ctx context.Context, sel ast.SelectionSet, v *ent.SnapshotEdge) graphql.Marshaler {
+func (ec *executionContext) marshalNSnapshotEdge2ᚖcorgimoneyᚗcomᚋentᚐSnapshotEdge(ctx context.Context, sel ast.SelectionSet, v *ent.SnapshotEdge) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -43069,7 +43069,7 @@ func (ec *executionContext) marshalNSnapshotEdge2ᚖbeavermoneyᚗappᚋentᚐSn
 	return ec._SnapshotEdge(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNSnapshotEntry2ᚖbeavermoneyᚗappᚋentᚐSnapshotEntry(ctx context.Context, sel ast.SelectionSet, v *ent.SnapshotEntry) graphql.Marshaler {
+func (ec *executionContext) marshalNSnapshotEntry2ᚖcorgimoneyᚗcomᚋentᚐSnapshotEntry(ctx context.Context, sel ast.SelectionSet, v *ent.SnapshotEntry) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -43079,7 +43079,7 @@ func (ec *executionContext) marshalNSnapshotEntry2ᚖbeavermoneyᚗappᚋentᚐS
 	return ec._SnapshotEntry(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNSnapshotEntryConnection2ᚖbeavermoneyᚗappᚋentᚐSnapshotEntryConnection(ctx context.Context, sel ast.SelectionSet, v *ent.SnapshotEntryConnection) graphql.Marshaler {
+func (ec *executionContext) marshalNSnapshotEntryConnection2ᚖcorgimoneyᚗcomᚋentᚐSnapshotEntryConnection(ctx context.Context, sel ast.SelectionSet, v *ent.SnapshotEntryConnection) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -43089,16 +43089,16 @@ func (ec *executionContext) marshalNSnapshotEntryConnection2ᚖbeavermoneyᚗapp
 	return ec._SnapshotEntryConnection(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalNSnapshotEntryWhereInput2ᚖbeavermoneyᚗappᚋentᚐSnapshotEntryWhereInput(ctx context.Context, v any) (*ent.SnapshotEntryWhereInput, error) {
+func (ec *executionContext) unmarshalNSnapshotEntryWhereInput2ᚖcorgimoneyᚗcomᚋentᚐSnapshotEntryWhereInput(ctx context.Context, v any) (*ent.SnapshotEntryWhereInput, error) {
 	res, err := ec.unmarshalInputSnapshotEntryWhereInput(ctx, v)
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalNSnapshotInvestmentState2ᚕᚖbeavermoneyᚗappᚋgqlᚋmodelᚐSnapshotInvestmentStateᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.SnapshotInvestmentState) graphql.Marshaler {
+func (ec *executionContext) marshalNSnapshotInvestmentState2ᚕᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐSnapshotInvestmentStateᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.SnapshotInvestmentState) graphql.Marshaler {
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNSnapshotInvestmentState2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐSnapshotInvestmentState(ctx, sel, v[i])
+		return ec.marshalNSnapshotInvestmentState2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐSnapshotInvestmentState(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -43110,7 +43110,7 @@ func (ec *executionContext) marshalNSnapshotInvestmentState2ᚕᚖbeavermoneyᚗ
 	return ret
 }
 
-func (ec *executionContext) marshalNSnapshotInvestmentState2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐSnapshotInvestmentState(ctx context.Context, sel ast.SelectionSet, v *model.SnapshotInvestmentState) graphql.Marshaler {
+func (ec *executionContext) marshalNSnapshotInvestmentState2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐSnapshotInvestmentState(ctx context.Context, sel ast.SelectionSet, v *model.SnapshotInvestmentState) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -43120,7 +43120,7 @@ func (ec *executionContext) marshalNSnapshotInvestmentState2ᚖbeavermoneyᚗapp
 	return ec._SnapshotInvestmentState(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNSnapshotRate2ᚖbeavermoneyᚗappᚋentᚐSnapshotRate(ctx context.Context, sel ast.SelectionSet, v *ent.SnapshotRate) graphql.Marshaler {
+func (ec *executionContext) marshalNSnapshotRate2ᚖcorgimoneyᚗcomᚋentᚐSnapshotRate(ctx context.Context, sel ast.SelectionSet, v *ent.SnapshotRate) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -43130,7 +43130,7 @@ func (ec *executionContext) marshalNSnapshotRate2ᚖbeavermoneyᚗappᚋentᚐSn
 	return ec._SnapshotRate(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNSnapshotRateConnection2ᚖbeavermoneyᚗappᚋentᚐSnapshotRateConnection(ctx context.Context, sel ast.SelectionSet, v *ent.SnapshotRateConnection) graphql.Marshaler {
+func (ec *executionContext) marshalNSnapshotRateConnection2ᚖcorgimoneyᚗcomᚋentᚐSnapshotRateConnection(ctx context.Context, sel ast.SelectionSet, v *ent.SnapshotRateConnection) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -43140,11 +43140,11 @@ func (ec *executionContext) marshalNSnapshotRateConnection2ᚖbeavermoneyᚗapp�
 	return ec._SnapshotRateConnection(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNSnapshotRateState2ᚕᚖbeavermoneyᚗappᚋgqlᚋmodelᚐSnapshotRateStateᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.SnapshotRateState) graphql.Marshaler {
+func (ec *executionContext) marshalNSnapshotRateState2ᚕᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐSnapshotRateStateᚄ(ctx context.Context, sel ast.SelectionSet, v []*model.SnapshotRateState) graphql.Marshaler {
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNSnapshotRateState2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐSnapshotRateState(ctx, sel, v[i])
+		return ec.marshalNSnapshotRateState2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐSnapshotRateState(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -43156,7 +43156,7 @@ func (ec *executionContext) marshalNSnapshotRateState2ᚕᚖbeavermoneyᚗappᚋ
 	return ret
 }
 
-func (ec *executionContext) marshalNSnapshotRateState2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐSnapshotRateState(ctx context.Context, sel ast.SelectionSet, v *model.SnapshotRateState) graphql.Marshaler {
+func (ec *executionContext) marshalNSnapshotRateState2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐSnapshotRateState(ctx context.Context, sel ast.SelectionSet, v *model.SnapshotRateState) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -43166,12 +43166,12 @@ func (ec *executionContext) marshalNSnapshotRateState2ᚖbeavermoneyᚗappᚋgql
 	return ec._SnapshotRateState(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalNSnapshotRateWhereInput2ᚖbeavermoneyᚗappᚋentᚐSnapshotRateWhereInput(ctx context.Context, v any) (*ent.SnapshotRateWhereInput, error) {
+func (ec *executionContext) unmarshalNSnapshotRateWhereInput2ᚖcorgimoneyᚗcomᚋentᚐSnapshotRateWhereInput(ctx context.Context, v any) (*ent.SnapshotRateWhereInput, error) {
 	res, err := ec.unmarshalInputSnapshotRateWhereInput(ctx, v)
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNSnapshotWhereInput2ᚖbeavermoneyᚗappᚋentᚐSnapshotWhereInput(ctx context.Context, v any) (*ent.SnapshotWhereInput, error) {
+func (ec *executionContext) unmarshalNSnapshotWhereInput2ᚖcorgimoneyᚗcomᚋentᚐSnapshotWhereInput(ctx context.Context, v any) (*ent.SnapshotWhereInput, error) {
 	res, err := ec.unmarshalInputSnapshotWhereInput(ctx, v)
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
@@ -43208,12 +43208,12 @@ func (ec *executionContext) marshalNTime2timeᚐTime(ctx context.Context, sel as
 	return res
 }
 
-func (ec *executionContext) unmarshalNTimePeriodInput2beavermoneyᚗappᚋgqlᚋmodelᚐTimePeriodInput(ctx context.Context, v any) (model.TimePeriodInput, error) {
+func (ec *executionContext) unmarshalNTimePeriodInput2corgimoneyᚗcomᚋgqlᚋmodelᚐTimePeriodInput(ctx context.Context, v any) (model.TimePeriodInput, error) {
 	res, err := ec.unmarshalInputTimePeriodInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalNTransaction2ᚖbeavermoneyᚗappᚋentᚐTransaction(ctx context.Context, sel ast.SelectionSet, v *ent.Transaction) graphql.Marshaler {
+func (ec *executionContext) marshalNTransaction2ᚖcorgimoneyᚗcomᚋentᚐTransaction(ctx context.Context, sel ast.SelectionSet, v *ent.Transaction) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -43223,7 +43223,7 @@ func (ec *executionContext) marshalNTransaction2ᚖbeavermoneyᚗappᚋentᚐTra
 	return ec._Transaction(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNTransactionCategory2ᚖbeavermoneyᚗappᚋentᚐTransactionCategory(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionCategory) graphql.Marshaler {
+func (ec *executionContext) marshalNTransactionCategory2ᚖcorgimoneyᚗcomᚋentᚐTransactionCategory(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionCategory) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -43233,7 +43233,7 @@ func (ec *executionContext) marshalNTransactionCategory2ᚖbeavermoneyᚗappᚋe
 	return ec._TransactionCategory(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNTransactionCategoryConnection2ᚖbeavermoneyᚗappᚋentᚐTransactionCategoryConnection(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionCategoryConnection) graphql.Marshaler {
+func (ec *executionContext) marshalNTransactionCategoryConnection2ᚖcorgimoneyᚗcomᚋentᚐTransactionCategoryConnection(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionCategoryConnection) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -43243,7 +43243,7 @@ func (ec *executionContext) marshalNTransactionCategoryConnection2ᚖbeavermoney
 	return ec._TransactionCategoryConnection(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNTransactionCategoryEdge2ᚖbeavermoneyᚗappᚋentᚐTransactionCategoryEdge(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionCategoryEdge) graphql.Marshaler {
+func (ec *executionContext) marshalNTransactionCategoryEdge2ᚖcorgimoneyᚗcomᚋentᚐTransactionCategoryEdge(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionCategoryEdge) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -43253,22 +43253,22 @@ func (ec *executionContext) marshalNTransactionCategoryEdge2ᚖbeavermoneyᚗapp
 	return ec._TransactionCategoryEdge(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalNTransactionCategoryType2beavermoneyᚗappᚋentᚋtransactioncategoryᚐType(ctx context.Context, v any) (transactioncategory.Type, error) {
+func (ec *executionContext) unmarshalNTransactionCategoryType2corgimoneyᚗcomᚋentᚋtransactioncategoryᚐType(ctx context.Context, v any) (transactioncategory.Type, error) {
 	var res transactioncategory.Type
 	err := res.UnmarshalGQL(v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalNTransactionCategoryType2beavermoneyᚗappᚋentᚋtransactioncategoryᚐType(ctx context.Context, sel ast.SelectionSet, v transactioncategory.Type) graphql.Marshaler {
+func (ec *executionContext) marshalNTransactionCategoryType2corgimoneyᚗcomᚋentᚋtransactioncategoryᚐType(ctx context.Context, sel ast.SelectionSet, v transactioncategory.Type) graphql.Marshaler {
 	return v
 }
 
-func (ec *executionContext) unmarshalNTransactionCategoryWhereInput2ᚖbeavermoneyᚗappᚋentᚐTransactionCategoryWhereInput(ctx context.Context, v any) (*ent.TransactionCategoryWhereInput, error) {
+func (ec *executionContext) unmarshalNTransactionCategoryWhereInput2ᚖcorgimoneyᚗcomᚋentᚐTransactionCategoryWhereInput(ctx context.Context, v any) (*ent.TransactionCategoryWhereInput, error) {
 	res, err := ec.unmarshalInputTransactionCategoryWhereInput(ctx, v)
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalNTransactionConnection2ᚖbeavermoneyᚗappᚋentᚐTransactionConnection(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionConnection) graphql.Marshaler {
+func (ec *executionContext) marshalNTransactionConnection2ᚖcorgimoneyᚗcomᚋentᚐTransactionConnection(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionConnection) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -43278,7 +43278,7 @@ func (ec *executionContext) marshalNTransactionConnection2ᚖbeavermoneyᚗapp�
 	return ec._TransactionConnection(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNTransactionEdge2ᚖbeavermoneyᚗappᚋentᚐTransactionEdge(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionEdge) graphql.Marshaler {
+func (ec *executionContext) marshalNTransactionEdge2ᚖcorgimoneyᚗcomᚋentᚐTransactionEdge(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionEdge) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -43288,7 +43288,7 @@ func (ec *executionContext) marshalNTransactionEdge2ᚖbeavermoneyᚗappᚋent�
 	return ec._TransactionEdge(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNTransactionEntry2ᚖbeavermoneyᚗappᚋentᚐTransactionEntry(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionEntry) graphql.Marshaler {
+func (ec *executionContext) marshalNTransactionEntry2ᚖcorgimoneyᚗcomᚋentᚐTransactionEntry(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionEntry) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -43298,7 +43298,7 @@ func (ec *executionContext) marshalNTransactionEntry2ᚖbeavermoneyᚗappᚋent�
 	return ec._TransactionEntry(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNTransactionEntryConnection2ᚖbeavermoneyᚗappᚋentᚐTransactionEntryConnection(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionEntryConnection) graphql.Marshaler {
+func (ec *executionContext) marshalNTransactionEntryConnection2ᚖcorgimoneyᚗcomᚋentᚐTransactionEntryConnection(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionEntryConnection) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -43308,7 +43308,7 @@ func (ec *executionContext) marshalNTransactionEntryConnection2ᚖbeavermoneyᚗ
 	return ec._TransactionEntryConnection(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNTransactionEntryEdge2ᚖbeavermoneyᚗappᚋentᚐTransactionEntryEdge(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionEntryEdge) graphql.Marshaler {
+func (ec *executionContext) marshalNTransactionEntryEdge2ᚖcorgimoneyᚗcomᚋentᚐTransactionEntryEdge(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionEntryEdge) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -43318,18 +43318,18 @@ func (ec *executionContext) marshalNTransactionEntryEdge2ᚖbeavermoneyᚗappᚋ
 	return ec._TransactionEntryEdge(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalNTransactionEntryWhereInput2ᚖbeavermoneyᚗappᚋentᚐTransactionEntryWhereInput(ctx context.Context, v any) (*ent.TransactionEntryWhereInput, error) {
+func (ec *executionContext) unmarshalNTransactionEntryWhereInput2ᚖcorgimoneyᚗcomᚋentᚐTransactionEntryWhereInput(ctx context.Context, v any) (*ent.TransactionEntryWhereInput, error) {
 	res, err := ec.unmarshalInputTransactionEntryWhereInput(ctx, v)
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNTransactionOrderField2ᚖbeavermoneyᚗappᚋentᚐTransactionOrderField(ctx context.Context, v any) (*ent.TransactionOrderField, error) {
+func (ec *executionContext) unmarshalNTransactionOrderField2ᚖcorgimoneyᚗcomᚋentᚐTransactionOrderField(ctx context.Context, v any) (*ent.TransactionOrderField, error) {
 	var res = new(ent.TransactionOrderField)
 	err := res.UnmarshalGQL(v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalNTransactionOrderField2ᚖbeavermoneyᚗappᚋentᚐTransactionOrderField(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionOrderField) graphql.Marshaler {
+func (ec *executionContext) marshalNTransactionOrderField2ᚖcorgimoneyᚗcomᚋentᚐTransactionOrderField(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionOrderField) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -43339,57 +43339,57 @@ func (ec *executionContext) marshalNTransactionOrderField2ᚖbeavermoneyᚗapp�
 	return v
 }
 
-func (ec *executionContext) unmarshalNTransactionWhereInput2ᚖbeavermoneyᚗappᚋentᚐTransactionWhereInput(ctx context.Context, v any) (*ent.TransactionWhereInput, error) {
+func (ec *executionContext) unmarshalNTransactionWhereInput2ᚖcorgimoneyᚗcomᚋentᚐTransactionWhereInput(ctx context.Context, v any) (*ent.TransactionWhereInput, error) {
 	res, err := ec.unmarshalInputTransactionWhereInput(ctx, v)
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNUpdateAccountInput2beavermoneyᚗappᚋentᚐUpdateAccountInput(ctx context.Context, v any) (ent.UpdateAccountInput, error) {
+func (ec *executionContext) unmarshalNUpdateAccountInput2corgimoneyᚗcomᚋentᚐUpdateAccountInput(ctx context.Context, v any) (ent.UpdateAccountInput, error) {
 	res, err := ec.unmarshalInputUpdateAccountInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNUpdateHouseholdCurrencyInput2beavermoneyᚗappᚋentᚐUpdateHouseholdCurrencyInput(ctx context.Context, v any) (ent.UpdateHouseholdCurrencyInput, error) {
+func (ec *executionContext) unmarshalNUpdateHouseholdCurrencyInput2corgimoneyᚗcomᚋentᚐUpdateHouseholdCurrencyInput(ctx context.Context, v any) (ent.UpdateHouseholdCurrencyInput, error) {
 	res, err := ec.unmarshalInputUpdateHouseholdCurrencyInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNUpdateHouseholdInput2beavermoneyᚗappᚋentᚐUpdateHouseholdInput(ctx context.Context, v any) (ent.UpdateHouseholdInput, error) {
+func (ec *executionContext) unmarshalNUpdateHouseholdInput2corgimoneyᚗcomᚋentᚐUpdateHouseholdInput(ctx context.Context, v any) (ent.UpdateHouseholdInput, error) {
 	res, err := ec.unmarshalInputUpdateHouseholdInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNUpdateInvestmentLotInput2beavermoneyᚗappᚋentᚐUpdateInvestmentLotInput(ctx context.Context, v any) (ent.UpdateInvestmentLotInput, error) {
+func (ec *executionContext) unmarshalNUpdateInvestmentLotInput2corgimoneyᚗcomᚋentᚐUpdateInvestmentLotInput(ctx context.Context, v any) (ent.UpdateInvestmentLotInput, error) {
 	res, err := ec.unmarshalInputUpdateInvestmentLotInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNUpdateRecurringSubscriptionInput2beavermoneyᚗappᚋentᚐUpdateRecurringSubscriptionInput(ctx context.Context, v any) (ent.UpdateRecurringSubscriptionInput, error) {
+func (ec *executionContext) unmarshalNUpdateRecurringSubscriptionInput2corgimoneyᚗcomᚋentᚐUpdateRecurringSubscriptionInput(ctx context.Context, v any) (ent.UpdateRecurringSubscriptionInput, error) {
 	res, err := ec.unmarshalInputUpdateRecurringSubscriptionInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNUpdateSnapshotInput2beavermoneyᚗappᚋentᚐUpdateSnapshotInput(ctx context.Context, v any) (ent.UpdateSnapshotInput, error) {
+func (ec *executionContext) unmarshalNUpdateSnapshotInput2corgimoneyᚗcomᚋentᚐUpdateSnapshotInput(ctx context.Context, v any) (ent.UpdateSnapshotInput, error) {
 	res, err := ec.unmarshalInputUpdateSnapshotInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNUpdateTransactionCategoryInput2beavermoneyᚗappᚋentᚐUpdateTransactionCategoryInput(ctx context.Context, v any) (ent.UpdateTransactionCategoryInput, error) {
+func (ec *executionContext) unmarshalNUpdateTransactionCategoryInput2corgimoneyᚗcomᚋentᚐUpdateTransactionCategoryInput(ctx context.Context, v any) (ent.UpdateTransactionCategoryInput, error) {
 	res, err := ec.unmarshalInputUpdateTransactionCategoryInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNUpdateTransactionEntryInput2beavermoneyᚗappᚋentᚐUpdateTransactionEntryInput(ctx context.Context, v any) (ent.UpdateTransactionEntryInput, error) {
+func (ec *executionContext) unmarshalNUpdateTransactionEntryInput2corgimoneyᚗcomᚋentᚐUpdateTransactionEntryInput(ctx context.Context, v any) (ent.UpdateTransactionEntryInput, error) {
 	res, err := ec.unmarshalInputUpdateTransactionEntryInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNUpdateTransactionInput2beavermoneyᚗappᚋentᚐUpdateTransactionInput(ctx context.Context, v any) (ent.UpdateTransactionInput, error) {
+func (ec *executionContext) unmarshalNUpdateTransactionInput2corgimoneyᚗcomᚋentᚐUpdateTransactionInput(ctx context.Context, v any) (ent.UpdateTransactionInput, error) {
 	res, err := ec.unmarshalInputUpdateTransactionInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalNUser2ᚖbeavermoneyᚗappᚋentᚐUser(ctx context.Context, sel ast.SelectionSet, v *ent.User) graphql.Marshaler {
+func (ec *executionContext) marshalNUser2ᚖcorgimoneyᚗcomᚋentᚐUser(ctx context.Context, sel ast.SelectionSet, v *ent.User) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -43399,11 +43399,11 @@ func (ec *executionContext) marshalNUser2ᚖbeavermoneyᚗappᚋentᚐUser(ctx c
 	return ec._User(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNUserHousehold2ᚕᚖbeavermoneyᚗappᚋentᚐUserHouseholdᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.UserHousehold) graphql.Marshaler {
+func (ec *executionContext) marshalNUserHousehold2ᚕᚖcorgimoneyᚗcomᚋentᚐUserHouseholdᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.UserHousehold) graphql.Marshaler {
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNUserHousehold2ᚖbeavermoneyᚗappᚋentᚐUserHousehold(ctx, sel, v[i])
+		return ec.marshalNUserHousehold2ᚖcorgimoneyᚗcomᚋentᚐUserHousehold(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -43415,7 +43415,7 @@ func (ec *executionContext) marshalNUserHousehold2ᚕᚖbeavermoneyᚗappᚋent�
 	return ret
 }
 
-func (ec *executionContext) marshalNUserHousehold2ᚖbeavermoneyᚗappᚋentᚐUserHousehold(ctx context.Context, sel ast.SelectionSet, v *ent.UserHousehold) graphql.Marshaler {
+func (ec *executionContext) marshalNUserHousehold2ᚖcorgimoneyᚗcomᚋentᚐUserHousehold(ctx context.Context, sel ast.SelectionSet, v *ent.UserHousehold) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -43425,22 +43425,22 @@ func (ec *executionContext) marshalNUserHousehold2ᚖbeavermoneyᚗappᚋentᚐU
 	return ec._UserHousehold(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalNUserHouseholdRole2beavermoneyᚗappᚋentᚋuserhouseholdᚐRole(ctx context.Context, v any) (userhousehold.Role, error) {
+func (ec *executionContext) unmarshalNUserHouseholdRole2corgimoneyᚗcomᚋentᚋuserhouseholdᚐRole(ctx context.Context, v any) (userhousehold.Role, error) {
 	var res userhousehold.Role
 	err := res.UnmarshalGQL(v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalNUserHouseholdRole2beavermoneyᚗappᚋentᚋuserhouseholdᚐRole(ctx context.Context, sel ast.SelectionSet, v userhousehold.Role) graphql.Marshaler {
+func (ec *executionContext) marshalNUserHouseholdRole2corgimoneyᚗcomᚋentᚋuserhouseholdᚐRole(ctx context.Context, sel ast.SelectionSet, v userhousehold.Role) graphql.Marshaler {
 	return v
 }
 
-func (ec *executionContext) unmarshalNUserHouseholdWhereInput2ᚖbeavermoneyᚗappᚋentᚐUserHouseholdWhereInput(ctx context.Context, v any) (*ent.UserHouseholdWhereInput, error) {
+func (ec *executionContext) unmarshalNUserHouseholdWhereInput2ᚖcorgimoneyᚗcomᚋentᚐUserHouseholdWhereInput(ctx context.Context, v any) (*ent.UserHouseholdWhereInput, error) {
 	res, err := ec.unmarshalInputUserHouseholdWhereInput(ctx, v)
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalNUserKey2ᚖbeavermoneyᚗappᚋentᚐUserKey(ctx context.Context, sel ast.SelectionSet, v *ent.UserKey) graphql.Marshaler {
+func (ec *executionContext) marshalNUserKey2ᚖcorgimoneyᚗcomᚋentᚐUserKey(ctx context.Context, sel ast.SelectionSet, v *ent.UserKey) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
 			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
@@ -43450,22 +43450,22 @@ func (ec *executionContext) marshalNUserKey2ᚖbeavermoneyᚗappᚋentᚐUserKey
 	return ec._UserKey(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalNUserKeyProvider2beavermoneyᚗappᚋentᚋuserkeyᚐProvider(ctx context.Context, v any) (userkey.Provider, error) {
+func (ec *executionContext) unmarshalNUserKeyProvider2corgimoneyᚗcomᚋentᚋuserkeyᚐProvider(ctx context.Context, v any) (userkey.Provider, error) {
 	var res userkey.Provider
 	err := res.UnmarshalGQL(v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalNUserKeyProvider2beavermoneyᚗappᚋentᚋuserkeyᚐProvider(ctx context.Context, sel ast.SelectionSet, v userkey.Provider) graphql.Marshaler {
+func (ec *executionContext) marshalNUserKeyProvider2corgimoneyᚗcomᚋentᚋuserkeyᚐProvider(ctx context.Context, sel ast.SelectionSet, v userkey.Provider) graphql.Marshaler {
 	return v
 }
 
-func (ec *executionContext) unmarshalNUserKeyWhereInput2ᚖbeavermoneyᚗappᚋentᚐUserKeyWhereInput(ctx context.Context, v any) (*ent.UserKeyWhereInput, error) {
+func (ec *executionContext) unmarshalNUserKeyWhereInput2ᚖcorgimoneyᚗcomᚋentᚐUserKeyWhereInput(ctx context.Context, v any) (*ent.UserKeyWhereInput, error) {
 	res, err := ec.unmarshalInputUserKeyWhereInput(ctx, v)
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalNUserWhereInput2ᚖbeavermoneyᚗappᚋentᚐUserWhereInput(ctx context.Context, v any) (*ent.UserWhereInput, error) {
+func (ec *executionContext) unmarshalNUserWhereInput2ᚖcorgimoneyᚗcomᚋentᚐUserWhereInput(ctx context.Context, v any) (*ent.UserWhereInput, error) {
 	res, err := ec.unmarshalInputUserWhereInput(ctx, v)
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
@@ -43610,14 +43610,14 @@ func (ec *executionContext) marshalN__TypeKind2string(ctx context.Context, sel a
 	return res
 }
 
-func (ec *executionContext) marshalOAccount2ᚕᚖbeavermoneyᚗappᚋentᚐAccountᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.Account) graphql.Marshaler {
+func (ec *executionContext) marshalOAccount2ᚕᚖcorgimoneyᚗcomᚋentᚐAccountᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.Account) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNAccount2ᚖbeavermoneyᚗappᚋentᚐAccount(ctx, sel, v[i])
+		return ec.marshalNAccount2ᚖcorgimoneyᚗcomᚋentᚐAccount(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -43629,14 +43629,14 @@ func (ec *executionContext) marshalOAccount2ᚕᚖbeavermoneyᚗappᚋentᚐAcco
 	return ret
 }
 
-func (ec *executionContext) marshalOAccount2ᚖbeavermoneyᚗappᚋentᚐAccount(ctx context.Context, sel ast.SelectionSet, v *ent.Account) graphql.Marshaler {
+func (ec *executionContext) marshalOAccount2ᚖcorgimoneyᚗcomᚋentᚐAccount(ctx context.Context, sel ast.SelectionSet, v *ent.Account) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._Account(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalOAccountCategory2ᚕbeavermoneyᚗappᚋentᚋaccountᚐCategoryᚄ(ctx context.Context, v any) ([]account.Category, error) {
+func (ec *executionContext) unmarshalOAccountCategory2ᚕcorgimoneyᚗcomᚋentᚋaccountᚐCategoryᚄ(ctx context.Context, v any) ([]account.Category, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -43645,7 +43645,7 @@ func (ec *executionContext) unmarshalOAccountCategory2ᚕbeavermoneyᚗappᚋent
 	res := make([]account.Category, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNAccountCategory2beavermoneyᚗappᚋentᚋaccountᚐCategory(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNAccountCategory2corgimoneyᚗcomᚋentᚋaccountᚐCategory(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -43653,14 +43653,14 @@ func (ec *executionContext) unmarshalOAccountCategory2ᚕbeavermoneyᚗappᚋent
 	return res, nil
 }
 
-func (ec *executionContext) marshalOAccountCategory2ᚕbeavermoneyᚗappᚋentᚋaccountᚐCategoryᚄ(ctx context.Context, sel ast.SelectionSet, v []account.Category) graphql.Marshaler {
+func (ec *executionContext) marshalOAccountCategory2ᚕcorgimoneyᚗcomᚋentᚋaccountᚐCategoryᚄ(ctx context.Context, sel ast.SelectionSet, v []account.Category) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNAccountCategory2beavermoneyᚗappᚋentᚋaccountᚐCategory(ctx, sel, v[i])
+		return ec.marshalNAccountCategory2corgimoneyᚗcomᚋentᚋaccountᚐCategory(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -43672,7 +43672,7 @@ func (ec *executionContext) marshalOAccountCategory2ᚕbeavermoneyᚗappᚋent�
 	return ret
 }
 
-func (ec *executionContext) unmarshalOAccountCategory2ᚖbeavermoneyᚗappᚋentᚋaccountᚐCategory(ctx context.Context, v any) (*account.Category, error) {
+func (ec *executionContext) unmarshalOAccountCategory2ᚖcorgimoneyᚗcomᚋentᚋaccountᚐCategory(ctx context.Context, v any) (*account.Category, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -43681,34 +43681,34 @@ func (ec *executionContext) unmarshalOAccountCategory2ᚖbeavermoneyᚗappᚋent
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalOAccountCategory2ᚖbeavermoneyᚗappᚋentᚋaccountᚐCategory(ctx context.Context, sel ast.SelectionSet, v *account.Category) graphql.Marshaler {
+func (ec *executionContext) marshalOAccountCategory2ᚖcorgimoneyᚗcomᚋentᚋaccountᚐCategory(ctx context.Context, sel ast.SelectionSet, v *account.Category) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return v
 }
 
-func (ec *executionContext) marshalOAccountEdge2ᚕᚖbeavermoneyᚗappᚋentᚐAccountEdge(ctx context.Context, sel ast.SelectionSet, v []*ent.AccountEdge) graphql.Marshaler {
+func (ec *executionContext) marshalOAccountEdge2ᚕᚖcorgimoneyᚗcomᚋentᚐAccountEdge(ctx context.Context, sel ast.SelectionSet, v []*ent.AccountEdge) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalOAccountEdge2ᚖbeavermoneyᚗappᚋentᚐAccountEdge(ctx, sel, v[i])
+		return ec.marshalOAccountEdge2ᚖcorgimoneyᚗcomᚋentᚐAccountEdge(ctx, sel, v[i])
 	})
 
 	return ret
 }
 
-func (ec *executionContext) marshalOAccountEdge2ᚖbeavermoneyᚗappᚋentᚐAccountEdge(ctx context.Context, sel ast.SelectionSet, v *ent.AccountEdge) graphql.Marshaler {
+func (ec *executionContext) marshalOAccountEdge2ᚖcorgimoneyᚗcomᚋentᚐAccountEdge(ctx context.Context, sel ast.SelectionSet, v *ent.AccountEdge) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._AccountEdge(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalOAccountType2ᚕbeavermoneyᚗappᚋentᚋaccountᚐTypeᚄ(ctx context.Context, v any) ([]account.Type, error) {
+func (ec *executionContext) unmarshalOAccountType2ᚕcorgimoneyᚗcomᚋentᚋaccountᚐTypeᚄ(ctx context.Context, v any) ([]account.Type, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -43717,7 +43717,7 @@ func (ec *executionContext) unmarshalOAccountType2ᚕbeavermoneyᚗappᚋentᚋa
 	res := make([]account.Type, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNAccountType2beavermoneyᚗappᚋentᚋaccountᚐType(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNAccountType2corgimoneyᚗcomᚋentᚋaccountᚐType(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -43725,14 +43725,14 @@ func (ec *executionContext) unmarshalOAccountType2ᚕbeavermoneyᚗappᚋentᚋa
 	return res, nil
 }
 
-func (ec *executionContext) marshalOAccountType2ᚕbeavermoneyᚗappᚋentᚋaccountᚐTypeᚄ(ctx context.Context, sel ast.SelectionSet, v []account.Type) graphql.Marshaler {
+func (ec *executionContext) marshalOAccountType2ᚕcorgimoneyᚗcomᚋentᚋaccountᚐTypeᚄ(ctx context.Context, sel ast.SelectionSet, v []account.Type) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNAccountType2beavermoneyᚗappᚋentᚋaccountᚐType(ctx, sel, v[i])
+		return ec.marshalNAccountType2corgimoneyᚗcomᚋentᚋaccountᚐType(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -43744,7 +43744,7 @@ func (ec *executionContext) marshalOAccountType2ᚕbeavermoneyᚗappᚋentᚋacc
 	return ret
 }
 
-func (ec *executionContext) unmarshalOAccountType2ᚖbeavermoneyᚗappᚋentᚋaccountᚐType(ctx context.Context, v any) (*account.Type, error) {
+func (ec *executionContext) unmarshalOAccountType2ᚖcorgimoneyᚗcomᚋentᚋaccountᚐType(ctx context.Context, v any) (*account.Type, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -43753,14 +43753,14 @@ func (ec *executionContext) unmarshalOAccountType2ᚖbeavermoneyᚗappᚋentᚋa
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalOAccountType2ᚖbeavermoneyᚗappᚋentᚋaccountᚐType(ctx context.Context, sel ast.SelectionSet, v *account.Type) graphql.Marshaler {
+func (ec *executionContext) marshalOAccountType2ᚖcorgimoneyᚗcomᚋentᚋaccountᚐType(ctx context.Context, sel ast.SelectionSet, v *account.Type) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return v
 }
 
-func (ec *executionContext) unmarshalOAccountWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐAccountWhereInputᚄ(ctx context.Context, v any) ([]*ent.AccountWhereInput, error) {
+func (ec *executionContext) unmarshalOAccountWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐAccountWhereInputᚄ(ctx context.Context, v any) ([]*ent.AccountWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -43769,7 +43769,7 @@ func (ec *executionContext) unmarshalOAccountWhereInput2ᚕᚖbeavermoneyᚗapp�
 	res := make([]*ent.AccountWhereInput, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNAccountWhereInput2ᚖbeavermoneyᚗappᚋentᚐAccountWhereInput(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNAccountWhereInput2ᚖcorgimoneyᚗcomᚋentᚐAccountWhereInput(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -43777,7 +43777,7 @@ func (ec *executionContext) unmarshalOAccountWhereInput2ᚕᚖbeavermoneyᚗapp�
 	return res, nil
 }
 
-func (ec *executionContext) unmarshalOAccountWhereInput2ᚖbeavermoneyᚗappᚋentᚐAccountWhereInput(ctx context.Context, v any) (*ent.AccountWhereInput, error) {
+func (ec *executionContext) unmarshalOAccountWhereInput2ᚖcorgimoneyᚗcomᚋentᚐAccountWhereInput(ctx context.Context, v any) (*ent.AccountWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -43815,7 +43815,7 @@ func (ec *executionContext) marshalOBoolean2ᚖbool(ctx context.Context, sel ast
 	return res
 }
 
-func (ec *executionContext) marshalOCryptoQuoteResult2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐCryptoQuoteResult(ctx context.Context, sel ast.SelectionSet, v *model.CryptoQuoteResult) graphql.Marshaler {
+func (ec *executionContext) marshalOCryptoQuoteResult2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐCryptoQuoteResult(ctx context.Context, sel ast.SelectionSet, v *model.CryptoQuoteResult) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
@@ -43838,14 +43838,14 @@ func (ec *executionContext) marshalOCursor2ᚖentgoᚗioᚋcontribᚋentgqlᚐCu
 	return v
 }
 
-func (ec *executionContext) marshalOHousehold2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.Household) graphql.Marshaler {
+func (ec *executionContext) marshalOHousehold2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.Household) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNHousehold2ᚖbeavermoneyᚗappᚋentᚐHousehold(ctx, sel, v[i])
+		return ec.marshalNHousehold2ᚖcorgimoneyᚗcomᚋentᚐHousehold(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -43857,14 +43857,14 @@ func (ec *executionContext) marshalOHousehold2ᚕᚖbeavermoneyᚗappᚋentᚐHo
 	return ret
 }
 
-func (ec *executionContext) marshalOHouseholdCurrency2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdCurrencyᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.HouseholdCurrency) graphql.Marshaler {
+func (ec *executionContext) marshalOHouseholdCurrency2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrencyᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.HouseholdCurrency) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNHouseholdCurrency2ᚖbeavermoneyᚗappᚋentᚐHouseholdCurrency(ctx, sel, v[i])
+		return ec.marshalNHouseholdCurrency2ᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrency(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -43876,34 +43876,34 @@ func (ec *executionContext) marshalOHouseholdCurrency2ᚕᚖbeavermoneyᚗappᚋ
 	return ret
 }
 
-func (ec *executionContext) marshalOHouseholdCurrency2ᚖbeavermoneyᚗappᚋentᚐHouseholdCurrency(ctx context.Context, sel ast.SelectionSet, v *ent.HouseholdCurrency) graphql.Marshaler {
+func (ec *executionContext) marshalOHouseholdCurrency2ᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrency(ctx context.Context, sel ast.SelectionSet, v *ent.HouseholdCurrency) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._HouseholdCurrency(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalOHouseholdCurrencyEdge2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdCurrencyEdge(ctx context.Context, sel ast.SelectionSet, v []*ent.HouseholdCurrencyEdge) graphql.Marshaler {
+func (ec *executionContext) marshalOHouseholdCurrencyEdge2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrencyEdge(ctx context.Context, sel ast.SelectionSet, v []*ent.HouseholdCurrencyEdge) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalOHouseholdCurrencyEdge2ᚖbeavermoneyᚗappᚋentᚐHouseholdCurrencyEdge(ctx, sel, v[i])
+		return ec.marshalOHouseholdCurrencyEdge2ᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrencyEdge(ctx, sel, v[i])
 	})
 
 	return ret
 }
 
-func (ec *executionContext) marshalOHouseholdCurrencyEdge2ᚖbeavermoneyᚗappᚋentᚐHouseholdCurrencyEdge(ctx context.Context, sel ast.SelectionSet, v *ent.HouseholdCurrencyEdge) graphql.Marshaler {
+func (ec *executionContext) marshalOHouseholdCurrencyEdge2ᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrencyEdge(ctx context.Context, sel ast.SelectionSet, v *ent.HouseholdCurrencyEdge) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._HouseholdCurrencyEdge(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalOHouseholdCurrencyWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdCurrencyWhereInputᚄ(ctx context.Context, v any) ([]*ent.HouseholdCurrencyWhereInput, error) {
+func (ec *executionContext) unmarshalOHouseholdCurrencyWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrencyWhereInputᚄ(ctx context.Context, v any) ([]*ent.HouseholdCurrencyWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -43912,7 +43912,7 @@ func (ec *executionContext) unmarshalOHouseholdCurrencyWhereInput2ᚕᚖbeavermo
 	res := make([]*ent.HouseholdCurrencyWhereInput, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNHouseholdCurrencyWhereInput2ᚖbeavermoneyᚗappᚋentᚐHouseholdCurrencyWhereInput(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNHouseholdCurrencyWhereInput2ᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrencyWhereInput(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -43920,7 +43920,7 @@ func (ec *executionContext) unmarshalOHouseholdCurrencyWhereInput2ᚕᚖbeavermo
 	return res, nil
 }
 
-func (ec *executionContext) unmarshalOHouseholdCurrencyWhereInput2ᚖbeavermoneyᚗappᚋentᚐHouseholdCurrencyWhereInput(ctx context.Context, v any) (*ent.HouseholdCurrencyWhereInput, error) {
+func (ec *executionContext) unmarshalOHouseholdCurrencyWhereInput2ᚖcorgimoneyᚗcomᚋentᚐHouseholdCurrencyWhereInput(ctx context.Context, v any) (*ent.HouseholdCurrencyWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -43928,14 +43928,14 @@ func (ec *executionContext) unmarshalOHouseholdCurrencyWhereInput2ᚖbeavermoney
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalOHouseholdRate2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdRateᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.HouseholdRate) graphql.Marshaler {
+func (ec *executionContext) marshalOHouseholdRate2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdRateᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.HouseholdRate) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNHouseholdRate2ᚖbeavermoneyᚗappᚋentᚐHouseholdRate(ctx, sel, v[i])
+		return ec.marshalNHouseholdRate2ᚖcorgimoneyᚗcomᚋentᚐHouseholdRate(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -43947,34 +43947,34 @@ func (ec *executionContext) marshalOHouseholdRate2ᚕᚖbeavermoneyᚗappᚋent�
 	return ret
 }
 
-func (ec *executionContext) marshalOHouseholdRate2ᚖbeavermoneyᚗappᚋentᚐHouseholdRate(ctx context.Context, sel ast.SelectionSet, v *ent.HouseholdRate) graphql.Marshaler {
+func (ec *executionContext) marshalOHouseholdRate2ᚖcorgimoneyᚗcomᚋentᚐHouseholdRate(ctx context.Context, sel ast.SelectionSet, v *ent.HouseholdRate) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._HouseholdRate(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalOHouseholdRateEdge2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdRateEdge(ctx context.Context, sel ast.SelectionSet, v []*ent.HouseholdRateEdge) graphql.Marshaler {
+func (ec *executionContext) marshalOHouseholdRateEdge2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdRateEdge(ctx context.Context, sel ast.SelectionSet, v []*ent.HouseholdRateEdge) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalOHouseholdRateEdge2ᚖbeavermoneyᚗappᚋentᚐHouseholdRateEdge(ctx, sel, v[i])
+		return ec.marshalOHouseholdRateEdge2ᚖcorgimoneyᚗcomᚋentᚐHouseholdRateEdge(ctx, sel, v[i])
 	})
 
 	return ret
 }
 
-func (ec *executionContext) marshalOHouseholdRateEdge2ᚖbeavermoneyᚗappᚋentᚐHouseholdRateEdge(ctx context.Context, sel ast.SelectionSet, v *ent.HouseholdRateEdge) graphql.Marshaler {
+func (ec *executionContext) marshalOHouseholdRateEdge2ᚖcorgimoneyᚗcomᚋentᚐHouseholdRateEdge(ctx context.Context, sel ast.SelectionSet, v *ent.HouseholdRateEdge) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._HouseholdRateEdge(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalOHouseholdRateWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdRateWhereInputᚄ(ctx context.Context, v any) ([]*ent.HouseholdRateWhereInput, error) {
+func (ec *executionContext) unmarshalOHouseholdRateWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdRateWhereInputᚄ(ctx context.Context, v any) ([]*ent.HouseholdRateWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -43983,7 +43983,7 @@ func (ec *executionContext) unmarshalOHouseholdRateWhereInput2ᚕᚖbeavermoney�
 	res := make([]*ent.HouseholdRateWhereInput, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNHouseholdRateWhereInput2ᚖbeavermoneyᚗappᚋentᚐHouseholdRateWhereInput(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNHouseholdRateWhereInput2ᚖcorgimoneyᚗcomᚋentᚐHouseholdRateWhereInput(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -43991,7 +43991,7 @@ func (ec *executionContext) unmarshalOHouseholdRateWhereInput2ᚕᚖbeavermoney�
 	return res, nil
 }
 
-func (ec *executionContext) unmarshalOHouseholdRateWhereInput2ᚖbeavermoneyᚗappᚋentᚐHouseholdRateWhereInput(ctx context.Context, v any) (*ent.HouseholdRateWhereInput, error) {
+func (ec *executionContext) unmarshalOHouseholdRateWhereInput2ᚖcorgimoneyᚗcomᚋentᚐHouseholdRateWhereInput(ctx context.Context, v any) (*ent.HouseholdRateWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -43999,7 +43999,7 @@ func (ec *executionContext) unmarshalOHouseholdRateWhereInput2ᚖbeavermoneyᚗa
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalOHouseholdWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐHouseholdWhereInputᚄ(ctx context.Context, v any) ([]*ent.HouseholdWhereInput, error) {
+func (ec *executionContext) unmarshalOHouseholdWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐHouseholdWhereInputᚄ(ctx context.Context, v any) ([]*ent.HouseholdWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -44008,7 +44008,7 @@ func (ec *executionContext) unmarshalOHouseholdWhereInput2ᚕᚖbeavermoneyᚗap
 	res := make([]*ent.HouseholdWhereInput, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNHouseholdWhereInput2ᚖbeavermoneyᚗappᚋentᚐHouseholdWhereInput(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNHouseholdWhereInput2ᚖcorgimoneyᚗcomᚋentᚐHouseholdWhereInput(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -44016,7 +44016,7 @@ func (ec *executionContext) unmarshalOHouseholdWhereInput2ᚕᚖbeavermoneyᚗap
 	return res, nil
 }
 
-func (ec *executionContext) unmarshalOHouseholdWhereInput2ᚖbeavermoneyᚗappᚋentᚐHouseholdWhereInput(ctx context.Context, v any) (*ent.HouseholdWhereInput, error) {
+func (ec *executionContext) unmarshalOHouseholdWhereInput2ᚖcorgimoneyᚗcomᚋentᚐHouseholdWhereInput(ctx context.Context, v any) (*ent.HouseholdWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -44130,14 +44130,14 @@ func (ec *executionContext) marshalOInt2ᚖint(ctx context.Context, sel ast.Sele
 	return res
 }
 
-func (ec *executionContext) marshalOInvestment2ᚕᚖbeavermoneyᚗappᚋentᚐInvestmentᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.Investment) graphql.Marshaler {
+func (ec *executionContext) marshalOInvestment2ᚕᚖcorgimoneyᚗcomᚋentᚐInvestmentᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.Investment) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNInvestment2ᚖbeavermoneyᚗappᚋentᚐInvestment(ctx, sel, v[i])
+		return ec.marshalNInvestment2ᚖcorgimoneyᚗcomᚋentᚐInvestment(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -44149,41 +44149,41 @@ func (ec *executionContext) marshalOInvestment2ᚕᚖbeavermoneyᚗappᚋentᚐI
 	return ret
 }
 
-func (ec *executionContext) marshalOInvestment2ᚖbeavermoneyᚗappᚋentᚐInvestment(ctx context.Context, sel ast.SelectionSet, v *ent.Investment) graphql.Marshaler {
+func (ec *executionContext) marshalOInvestment2ᚖcorgimoneyᚗcomᚋentᚐInvestment(ctx context.Context, sel ast.SelectionSet, v *ent.Investment) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._Investment(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalOInvestmentEdge2ᚕᚖbeavermoneyᚗappᚋentᚐInvestmentEdge(ctx context.Context, sel ast.SelectionSet, v []*ent.InvestmentEdge) graphql.Marshaler {
+func (ec *executionContext) marshalOInvestmentEdge2ᚕᚖcorgimoneyᚗcomᚋentᚐInvestmentEdge(ctx context.Context, sel ast.SelectionSet, v []*ent.InvestmentEdge) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalOInvestmentEdge2ᚖbeavermoneyᚗappᚋentᚐInvestmentEdge(ctx, sel, v[i])
+		return ec.marshalOInvestmentEdge2ᚖcorgimoneyᚗcomᚋentᚐInvestmentEdge(ctx, sel, v[i])
 	})
 
 	return ret
 }
 
-func (ec *executionContext) marshalOInvestmentEdge2ᚖbeavermoneyᚗappᚋentᚐInvestmentEdge(ctx context.Context, sel ast.SelectionSet, v *ent.InvestmentEdge) graphql.Marshaler {
+func (ec *executionContext) marshalOInvestmentEdge2ᚖcorgimoneyᚗcomᚋentᚐInvestmentEdge(ctx context.Context, sel ast.SelectionSet, v *ent.InvestmentEdge) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._InvestmentEdge(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalOInvestmentLot2ᚕᚖbeavermoneyᚗappᚋentᚐInvestmentLotᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.InvestmentLot) graphql.Marshaler {
+func (ec *executionContext) marshalOInvestmentLot2ᚕᚖcorgimoneyᚗcomᚋentᚐInvestmentLotᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.InvestmentLot) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNInvestmentLot2ᚖbeavermoneyᚗappᚋentᚐInvestmentLot(ctx, sel, v[i])
+		return ec.marshalNInvestmentLot2ᚖcorgimoneyᚗcomᚋentᚐInvestmentLot(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -44195,34 +44195,34 @@ func (ec *executionContext) marshalOInvestmentLot2ᚕᚖbeavermoneyᚗappᚋent�
 	return ret
 }
 
-func (ec *executionContext) marshalOInvestmentLot2ᚖbeavermoneyᚗappᚋentᚐInvestmentLot(ctx context.Context, sel ast.SelectionSet, v *ent.InvestmentLot) graphql.Marshaler {
+func (ec *executionContext) marshalOInvestmentLot2ᚖcorgimoneyᚗcomᚋentᚐInvestmentLot(ctx context.Context, sel ast.SelectionSet, v *ent.InvestmentLot) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._InvestmentLot(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalOInvestmentLotEdge2ᚕᚖbeavermoneyᚗappᚋentᚐInvestmentLotEdge(ctx context.Context, sel ast.SelectionSet, v []*ent.InvestmentLotEdge) graphql.Marshaler {
+func (ec *executionContext) marshalOInvestmentLotEdge2ᚕᚖcorgimoneyᚗcomᚋentᚐInvestmentLotEdge(ctx context.Context, sel ast.SelectionSet, v []*ent.InvestmentLotEdge) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalOInvestmentLotEdge2ᚖbeavermoneyᚗappᚋentᚐInvestmentLotEdge(ctx, sel, v[i])
+		return ec.marshalOInvestmentLotEdge2ᚖcorgimoneyᚗcomᚋentᚐInvestmentLotEdge(ctx, sel, v[i])
 	})
 
 	return ret
 }
 
-func (ec *executionContext) marshalOInvestmentLotEdge2ᚖbeavermoneyᚗappᚋentᚐInvestmentLotEdge(ctx context.Context, sel ast.SelectionSet, v *ent.InvestmentLotEdge) graphql.Marshaler {
+func (ec *executionContext) marshalOInvestmentLotEdge2ᚖcorgimoneyᚗcomᚋentᚐInvestmentLotEdge(ctx context.Context, sel ast.SelectionSet, v *ent.InvestmentLotEdge) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._InvestmentLotEdge(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalOInvestmentLotWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐInvestmentLotWhereInputᚄ(ctx context.Context, v any) ([]*ent.InvestmentLotWhereInput, error) {
+func (ec *executionContext) unmarshalOInvestmentLotWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐInvestmentLotWhereInputᚄ(ctx context.Context, v any) ([]*ent.InvestmentLotWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -44231,7 +44231,7 @@ func (ec *executionContext) unmarshalOInvestmentLotWhereInput2ᚕᚖbeavermoney�
 	res := make([]*ent.InvestmentLotWhereInput, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNInvestmentLotWhereInput2ᚖbeavermoneyᚗappᚋentᚐInvestmentLotWhereInput(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNInvestmentLotWhereInput2ᚖcorgimoneyᚗcomᚋentᚐInvestmentLotWhereInput(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -44239,7 +44239,7 @@ func (ec *executionContext) unmarshalOInvestmentLotWhereInput2ᚕᚖbeavermoney�
 	return res, nil
 }
 
-func (ec *executionContext) unmarshalOInvestmentLotWhereInput2ᚖbeavermoneyᚗappᚋentᚐInvestmentLotWhereInput(ctx context.Context, v any) (*ent.InvestmentLotWhereInput, error) {
+func (ec *executionContext) unmarshalOInvestmentLotWhereInput2ᚖcorgimoneyᚗcomᚋentᚐInvestmentLotWhereInput(ctx context.Context, v any) (*ent.InvestmentLotWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -44247,7 +44247,7 @@ func (ec *executionContext) unmarshalOInvestmentLotWhereInput2ᚖbeavermoneyᚗa
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalOInvestmentType2ᚕbeavermoneyᚗappᚋentᚋinvestmentᚐTypeᚄ(ctx context.Context, v any) ([]investment.Type, error) {
+func (ec *executionContext) unmarshalOInvestmentType2ᚕcorgimoneyᚗcomᚋentᚋinvestmentᚐTypeᚄ(ctx context.Context, v any) ([]investment.Type, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -44256,7 +44256,7 @@ func (ec *executionContext) unmarshalOInvestmentType2ᚕbeavermoneyᚗappᚋent�
 	res := make([]investment.Type, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNInvestmentType2beavermoneyᚗappᚋentᚋinvestmentᚐType(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNInvestmentType2corgimoneyᚗcomᚋentᚋinvestmentᚐType(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -44264,14 +44264,14 @@ func (ec *executionContext) unmarshalOInvestmentType2ᚕbeavermoneyᚗappᚋent�
 	return res, nil
 }
 
-func (ec *executionContext) marshalOInvestmentType2ᚕbeavermoneyᚗappᚋentᚋinvestmentᚐTypeᚄ(ctx context.Context, sel ast.SelectionSet, v []investment.Type) graphql.Marshaler {
+func (ec *executionContext) marshalOInvestmentType2ᚕcorgimoneyᚗcomᚋentᚋinvestmentᚐTypeᚄ(ctx context.Context, sel ast.SelectionSet, v []investment.Type) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNInvestmentType2beavermoneyᚗappᚋentᚋinvestmentᚐType(ctx, sel, v[i])
+		return ec.marshalNInvestmentType2corgimoneyᚗcomᚋentᚋinvestmentᚐType(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -44283,7 +44283,7 @@ func (ec *executionContext) marshalOInvestmentType2ᚕbeavermoneyᚗappᚋentᚋ
 	return ret
 }
 
-func (ec *executionContext) unmarshalOInvestmentType2ᚖbeavermoneyᚗappᚋentᚋinvestmentᚐType(ctx context.Context, v any) (*investment.Type, error) {
+func (ec *executionContext) unmarshalOInvestmentType2ᚖcorgimoneyᚗcomᚋentᚋinvestmentᚐType(ctx context.Context, v any) (*investment.Type, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -44292,14 +44292,14 @@ func (ec *executionContext) unmarshalOInvestmentType2ᚖbeavermoneyᚗappᚋent�
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalOInvestmentType2ᚖbeavermoneyᚗappᚋentᚋinvestmentᚐType(ctx context.Context, sel ast.SelectionSet, v *investment.Type) graphql.Marshaler {
+func (ec *executionContext) marshalOInvestmentType2ᚖcorgimoneyᚗcomᚋentᚋinvestmentᚐType(ctx context.Context, sel ast.SelectionSet, v *investment.Type) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return v
 }
 
-func (ec *executionContext) unmarshalOInvestmentWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐInvestmentWhereInputᚄ(ctx context.Context, v any) ([]*ent.InvestmentWhereInput, error) {
+func (ec *executionContext) unmarshalOInvestmentWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐInvestmentWhereInputᚄ(ctx context.Context, v any) ([]*ent.InvestmentWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -44308,7 +44308,7 @@ func (ec *executionContext) unmarshalOInvestmentWhereInput2ᚕᚖbeavermoneyᚗa
 	res := make([]*ent.InvestmentWhereInput, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNInvestmentWhereInput2ᚖbeavermoneyᚗappᚋentᚐInvestmentWhereInput(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNInvestmentWhereInput2ᚖcorgimoneyᚗcomᚋentᚐInvestmentWhereInput(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -44316,7 +44316,7 @@ func (ec *executionContext) unmarshalOInvestmentWhereInput2ᚕᚖbeavermoneyᚗa
 	return res, nil
 }
 
-func (ec *executionContext) unmarshalOInvestmentWhereInput2ᚖbeavermoneyᚗappᚋentᚐInvestmentWhereInput(ctx context.Context, v any) (*ent.InvestmentWhereInput, error) {
+func (ec *executionContext) unmarshalOInvestmentWhereInput2ᚖcorgimoneyᚗcomᚋentᚐInvestmentWhereInput(ctx context.Context, v any) (*ent.InvestmentWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -44324,34 +44324,34 @@ func (ec *executionContext) unmarshalOInvestmentWhereInput2ᚖbeavermoneyᚗapp�
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalOMerchant2ᚖbeavermoneyᚗappᚋentᚐMerchant(ctx context.Context, sel ast.SelectionSet, v *ent.Merchant) graphql.Marshaler {
+func (ec *executionContext) marshalOMerchant2ᚖcorgimoneyᚗcomᚋentᚐMerchant(ctx context.Context, sel ast.SelectionSet, v *ent.Merchant) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._Merchant(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalOMerchantEdge2ᚕᚖbeavermoneyᚗappᚋentᚐMerchantEdge(ctx context.Context, sel ast.SelectionSet, v []*ent.MerchantEdge) graphql.Marshaler {
+func (ec *executionContext) marshalOMerchantEdge2ᚕᚖcorgimoneyᚗcomᚋentᚐMerchantEdge(ctx context.Context, sel ast.SelectionSet, v []*ent.MerchantEdge) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalOMerchantEdge2ᚖbeavermoneyᚗappᚋentᚐMerchantEdge(ctx, sel, v[i])
+		return ec.marshalOMerchantEdge2ᚖcorgimoneyᚗcomᚋentᚐMerchantEdge(ctx, sel, v[i])
 	})
 
 	return ret
 }
 
-func (ec *executionContext) marshalOMerchantEdge2ᚖbeavermoneyᚗappᚋentᚐMerchantEdge(ctx context.Context, sel ast.SelectionSet, v *ent.MerchantEdge) graphql.Marshaler {
+func (ec *executionContext) marshalOMerchantEdge2ᚖcorgimoneyᚗcomᚋentᚐMerchantEdge(ctx context.Context, sel ast.SelectionSet, v *ent.MerchantEdge) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._MerchantEdge(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalOMerchantWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐMerchantWhereInputᚄ(ctx context.Context, v any) ([]*ent.MerchantWhereInput, error) {
+func (ec *executionContext) unmarshalOMerchantWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐMerchantWhereInputᚄ(ctx context.Context, v any) ([]*ent.MerchantWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -44360,7 +44360,7 @@ func (ec *executionContext) unmarshalOMerchantWhereInput2ᚕᚖbeavermoneyᚗapp
 	res := make([]*ent.MerchantWhereInput, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNMerchantWhereInput2ᚖbeavermoneyᚗappᚋentᚐMerchantWhereInput(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNMerchantWhereInput2ᚖcorgimoneyᚗcomᚋentᚐMerchantWhereInput(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -44368,7 +44368,7 @@ func (ec *executionContext) unmarshalOMerchantWhereInput2ᚕᚖbeavermoneyᚗapp
 	return res, nil
 }
 
-func (ec *executionContext) unmarshalOMerchantWhereInput2ᚖbeavermoneyᚗappᚋentᚐMerchantWhereInput(ctx context.Context, v any) (*ent.MerchantWhereInput, error) {
+func (ec *executionContext) unmarshalOMerchantWhereInput2ᚖcorgimoneyᚗcomᚋentᚐMerchantWhereInput(ctx context.Context, v any) (*ent.MerchantWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -44376,21 +44376,21 @@ func (ec *executionContext) unmarshalOMerchantWhereInput2ᚖbeavermoneyᚗappᚋ
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalONode2beavermoneyᚗappᚋentᚐNoder(ctx context.Context, sel ast.SelectionSet, v ent.Noder) graphql.Marshaler {
+func (ec *executionContext) marshalONode2corgimoneyᚗcomᚋentᚐNoder(ctx context.Context, sel ast.SelectionSet, v ent.Noder) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._Node(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalORecurringSubscription2ᚕᚖbeavermoneyᚗappᚋentᚐRecurringSubscriptionᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.RecurringSubscription) graphql.Marshaler {
+func (ec *executionContext) marshalORecurringSubscription2ᚕᚖcorgimoneyᚗcomᚋentᚐRecurringSubscriptionᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.RecurringSubscription) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNRecurringSubscription2ᚖbeavermoneyᚗappᚋentᚐRecurringSubscription(ctx, sel, v[i])
+		return ec.marshalNRecurringSubscription2ᚖcorgimoneyᚗcomᚋentᚐRecurringSubscription(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -44402,34 +44402,34 @@ func (ec *executionContext) marshalORecurringSubscription2ᚕᚖbeavermoneyᚗap
 	return ret
 }
 
-func (ec *executionContext) marshalORecurringSubscription2ᚖbeavermoneyᚗappᚋentᚐRecurringSubscription(ctx context.Context, sel ast.SelectionSet, v *ent.RecurringSubscription) graphql.Marshaler {
+func (ec *executionContext) marshalORecurringSubscription2ᚖcorgimoneyᚗcomᚋentᚐRecurringSubscription(ctx context.Context, sel ast.SelectionSet, v *ent.RecurringSubscription) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._RecurringSubscription(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalORecurringSubscriptionEdge2ᚕᚖbeavermoneyᚗappᚋentᚐRecurringSubscriptionEdge(ctx context.Context, sel ast.SelectionSet, v []*ent.RecurringSubscriptionEdge) graphql.Marshaler {
+func (ec *executionContext) marshalORecurringSubscriptionEdge2ᚕᚖcorgimoneyᚗcomᚋentᚐRecurringSubscriptionEdge(ctx context.Context, sel ast.SelectionSet, v []*ent.RecurringSubscriptionEdge) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalORecurringSubscriptionEdge2ᚖbeavermoneyᚗappᚋentᚐRecurringSubscriptionEdge(ctx, sel, v[i])
+		return ec.marshalORecurringSubscriptionEdge2ᚖcorgimoneyᚗcomᚋentᚐRecurringSubscriptionEdge(ctx, sel, v[i])
 	})
 
 	return ret
 }
 
-func (ec *executionContext) marshalORecurringSubscriptionEdge2ᚖbeavermoneyᚗappᚋentᚐRecurringSubscriptionEdge(ctx context.Context, sel ast.SelectionSet, v *ent.RecurringSubscriptionEdge) graphql.Marshaler {
+func (ec *executionContext) marshalORecurringSubscriptionEdge2ᚖcorgimoneyᚗcomᚋentᚐRecurringSubscriptionEdge(ctx context.Context, sel ast.SelectionSet, v *ent.RecurringSubscriptionEdge) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._RecurringSubscriptionEdge(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalORecurringSubscriptionInterval2ᚕbeavermoneyᚗappᚋentᚋrecurringsubscriptionᚐIntervalᚄ(ctx context.Context, v any) ([]recurringsubscription.Interval, error) {
+func (ec *executionContext) unmarshalORecurringSubscriptionInterval2ᚕcorgimoneyᚗcomᚋentᚋrecurringsubscriptionᚐIntervalᚄ(ctx context.Context, v any) ([]recurringsubscription.Interval, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -44438,7 +44438,7 @@ func (ec *executionContext) unmarshalORecurringSubscriptionInterval2ᚕbeavermon
 	res := make([]recurringsubscription.Interval, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNRecurringSubscriptionInterval2beavermoneyᚗappᚋentᚋrecurringsubscriptionᚐInterval(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNRecurringSubscriptionInterval2corgimoneyᚗcomᚋentᚋrecurringsubscriptionᚐInterval(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -44446,14 +44446,14 @@ func (ec *executionContext) unmarshalORecurringSubscriptionInterval2ᚕbeavermon
 	return res, nil
 }
 
-func (ec *executionContext) marshalORecurringSubscriptionInterval2ᚕbeavermoneyᚗappᚋentᚋrecurringsubscriptionᚐIntervalᚄ(ctx context.Context, sel ast.SelectionSet, v []recurringsubscription.Interval) graphql.Marshaler {
+func (ec *executionContext) marshalORecurringSubscriptionInterval2ᚕcorgimoneyᚗcomᚋentᚋrecurringsubscriptionᚐIntervalᚄ(ctx context.Context, sel ast.SelectionSet, v []recurringsubscription.Interval) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNRecurringSubscriptionInterval2beavermoneyᚗappᚋentᚋrecurringsubscriptionᚐInterval(ctx, sel, v[i])
+		return ec.marshalNRecurringSubscriptionInterval2corgimoneyᚗcomᚋentᚋrecurringsubscriptionᚐInterval(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -44465,7 +44465,7 @@ func (ec *executionContext) marshalORecurringSubscriptionInterval2ᚕbeavermoney
 	return ret
 }
 
-func (ec *executionContext) unmarshalORecurringSubscriptionInterval2ᚖbeavermoneyᚗappᚋentᚋrecurringsubscriptionᚐInterval(ctx context.Context, v any) (*recurringsubscription.Interval, error) {
+func (ec *executionContext) unmarshalORecurringSubscriptionInterval2ᚖcorgimoneyᚗcomᚋentᚋrecurringsubscriptionᚐInterval(ctx context.Context, v any) (*recurringsubscription.Interval, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -44474,14 +44474,14 @@ func (ec *executionContext) unmarshalORecurringSubscriptionInterval2ᚖbeavermon
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalORecurringSubscriptionInterval2ᚖbeavermoneyᚗappᚋentᚋrecurringsubscriptionᚐInterval(ctx context.Context, sel ast.SelectionSet, v *recurringsubscription.Interval) graphql.Marshaler {
+func (ec *executionContext) marshalORecurringSubscriptionInterval2ᚖcorgimoneyᚗcomᚋentᚋrecurringsubscriptionᚐInterval(ctx context.Context, sel ast.SelectionSet, v *recurringsubscription.Interval) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return v
 }
 
-func (ec *executionContext) unmarshalORecurringSubscriptionWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐRecurringSubscriptionWhereInputᚄ(ctx context.Context, v any) ([]*ent.RecurringSubscriptionWhereInput, error) {
+func (ec *executionContext) unmarshalORecurringSubscriptionWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐRecurringSubscriptionWhereInputᚄ(ctx context.Context, v any) ([]*ent.RecurringSubscriptionWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -44490,7 +44490,7 @@ func (ec *executionContext) unmarshalORecurringSubscriptionWhereInput2ᚕᚖbeav
 	res := make([]*ent.RecurringSubscriptionWhereInput, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNRecurringSubscriptionWhereInput2ᚖbeavermoneyᚗappᚋentᚐRecurringSubscriptionWhereInput(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNRecurringSubscriptionWhereInput2ᚖcorgimoneyᚗcomᚋentᚐRecurringSubscriptionWhereInput(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -44498,7 +44498,7 @@ func (ec *executionContext) unmarshalORecurringSubscriptionWhereInput2ᚕᚖbeav
 	return res, nil
 }
 
-func (ec *executionContext) unmarshalORecurringSubscriptionWhereInput2ᚖbeavermoneyᚗappᚋentᚐRecurringSubscriptionWhereInput(ctx context.Context, v any) (*ent.RecurringSubscriptionWhereInput, error) {
+func (ec *executionContext) unmarshalORecurringSubscriptionWhereInput2ᚖcorgimoneyᚗcomᚋentᚐRecurringSubscriptionWhereInput(ctx context.Context, v any) (*ent.RecurringSubscriptionWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -44506,7 +44506,7 @@ func (ec *executionContext) unmarshalORecurringSubscriptionWhereInput2ᚖbeaverm
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalOReviewAccountVersion2ᚕᚖbeavermoneyᚗappᚋgqlᚋmodelᚐReviewAccountVersionᚄ(ctx context.Context, v any) ([]*model.ReviewAccountVersion, error) {
+func (ec *executionContext) unmarshalOReviewAccountVersion2ᚕᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐReviewAccountVersionᚄ(ctx context.Context, v any) ([]*model.ReviewAccountVersion, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -44515,7 +44515,7 @@ func (ec *executionContext) unmarshalOReviewAccountVersion2ᚕᚖbeavermoneyᚗa
 	res := make([]*model.ReviewAccountVersion, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNReviewAccountVersion2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐReviewAccountVersion(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNReviewAccountVersion2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐReviewAccountVersion(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -44523,41 +44523,41 @@ func (ec *executionContext) unmarshalOReviewAccountVersion2ᚕᚖbeavermoneyᚗa
 	return res, nil
 }
 
-func (ec *executionContext) marshalOSnapshot2ᚖbeavermoneyᚗappᚋentᚐSnapshot(ctx context.Context, sel ast.SelectionSet, v *ent.Snapshot) graphql.Marshaler {
+func (ec *executionContext) marshalOSnapshot2ᚖcorgimoneyᚗcomᚋentᚐSnapshot(ctx context.Context, sel ast.SelectionSet, v *ent.Snapshot) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._Snapshot(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalOSnapshotEdge2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotEdge(ctx context.Context, sel ast.SelectionSet, v []*ent.SnapshotEdge) graphql.Marshaler {
+func (ec *executionContext) marshalOSnapshotEdge2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotEdge(ctx context.Context, sel ast.SelectionSet, v []*ent.SnapshotEdge) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalOSnapshotEdge2ᚖbeavermoneyᚗappᚋentᚐSnapshotEdge(ctx, sel, v[i])
+		return ec.marshalOSnapshotEdge2ᚖcorgimoneyᚗcomᚋentᚐSnapshotEdge(ctx, sel, v[i])
 	})
 
 	return ret
 }
 
-func (ec *executionContext) marshalOSnapshotEdge2ᚖbeavermoneyᚗappᚋentᚐSnapshotEdge(ctx context.Context, sel ast.SelectionSet, v *ent.SnapshotEdge) graphql.Marshaler {
+func (ec *executionContext) marshalOSnapshotEdge2ᚖcorgimoneyᚗcomᚋentᚐSnapshotEdge(ctx context.Context, sel ast.SelectionSet, v *ent.SnapshotEdge) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._SnapshotEdge(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalOSnapshotEntry2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotEntryᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.SnapshotEntry) graphql.Marshaler {
+func (ec *executionContext) marshalOSnapshotEntry2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotEntryᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.SnapshotEntry) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNSnapshotEntry2ᚖbeavermoneyᚗappᚋentᚐSnapshotEntry(ctx, sel, v[i])
+		return ec.marshalNSnapshotEntry2ᚖcorgimoneyᚗcomᚋentᚐSnapshotEntry(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -44569,34 +44569,34 @@ func (ec *executionContext) marshalOSnapshotEntry2ᚕᚖbeavermoneyᚗappᚋent�
 	return ret
 }
 
-func (ec *executionContext) marshalOSnapshotEntry2ᚖbeavermoneyᚗappᚋentᚐSnapshotEntry(ctx context.Context, sel ast.SelectionSet, v *ent.SnapshotEntry) graphql.Marshaler {
+func (ec *executionContext) marshalOSnapshotEntry2ᚖcorgimoneyᚗcomᚋentᚐSnapshotEntry(ctx context.Context, sel ast.SelectionSet, v *ent.SnapshotEntry) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._SnapshotEntry(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalOSnapshotEntryEdge2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotEntryEdge(ctx context.Context, sel ast.SelectionSet, v []*ent.SnapshotEntryEdge) graphql.Marshaler {
+func (ec *executionContext) marshalOSnapshotEntryEdge2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotEntryEdge(ctx context.Context, sel ast.SelectionSet, v []*ent.SnapshotEntryEdge) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalOSnapshotEntryEdge2ᚖbeavermoneyᚗappᚋentᚐSnapshotEntryEdge(ctx, sel, v[i])
+		return ec.marshalOSnapshotEntryEdge2ᚖcorgimoneyᚗcomᚋentᚐSnapshotEntryEdge(ctx, sel, v[i])
 	})
 
 	return ret
 }
 
-func (ec *executionContext) marshalOSnapshotEntryEdge2ᚖbeavermoneyᚗappᚋentᚐSnapshotEntryEdge(ctx context.Context, sel ast.SelectionSet, v *ent.SnapshotEntryEdge) graphql.Marshaler {
+func (ec *executionContext) marshalOSnapshotEntryEdge2ᚖcorgimoneyᚗcomᚋentᚐSnapshotEntryEdge(ctx context.Context, sel ast.SelectionSet, v *ent.SnapshotEntryEdge) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._SnapshotEntryEdge(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalOSnapshotEntryWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotEntryWhereInputᚄ(ctx context.Context, v any) ([]*ent.SnapshotEntryWhereInput, error) {
+func (ec *executionContext) unmarshalOSnapshotEntryWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotEntryWhereInputᚄ(ctx context.Context, v any) ([]*ent.SnapshotEntryWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -44605,7 +44605,7 @@ func (ec *executionContext) unmarshalOSnapshotEntryWhereInput2ᚕᚖbeavermoney�
 	res := make([]*ent.SnapshotEntryWhereInput, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNSnapshotEntryWhereInput2ᚖbeavermoneyᚗappᚋentᚐSnapshotEntryWhereInput(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNSnapshotEntryWhereInput2ᚖcorgimoneyᚗcomᚋentᚐSnapshotEntryWhereInput(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -44613,7 +44613,7 @@ func (ec *executionContext) unmarshalOSnapshotEntryWhereInput2ᚕᚖbeavermoney�
 	return res, nil
 }
 
-func (ec *executionContext) unmarshalOSnapshotEntryWhereInput2ᚖbeavermoneyᚗappᚋentᚐSnapshotEntryWhereInput(ctx context.Context, v any) (*ent.SnapshotEntryWhereInput, error) {
+func (ec *executionContext) unmarshalOSnapshotEntryWhereInput2ᚖcorgimoneyᚗcomᚋentᚐSnapshotEntryWhereInput(ctx context.Context, v any) (*ent.SnapshotEntryWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -44621,14 +44621,14 @@ func (ec *executionContext) unmarshalOSnapshotEntryWhereInput2ᚖbeavermoneyᚗa
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalOSnapshotRate2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotRateᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.SnapshotRate) graphql.Marshaler {
+func (ec *executionContext) marshalOSnapshotRate2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotRateᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.SnapshotRate) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNSnapshotRate2ᚖbeavermoneyᚗappᚋentᚐSnapshotRate(ctx, sel, v[i])
+		return ec.marshalNSnapshotRate2ᚖcorgimoneyᚗcomᚋentᚐSnapshotRate(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -44640,34 +44640,34 @@ func (ec *executionContext) marshalOSnapshotRate2ᚕᚖbeavermoneyᚗappᚋent�
 	return ret
 }
 
-func (ec *executionContext) marshalOSnapshotRate2ᚖbeavermoneyᚗappᚋentᚐSnapshotRate(ctx context.Context, sel ast.SelectionSet, v *ent.SnapshotRate) graphql.Marshaler {
+func (ec *executionContext) marshalOSnapshotRate2ᚖcorgimoneyᚗcomᚋentᚐSnapshotRate(ctx context.Context, sel ast.SelectionSet, v *ent.SnapshotRate) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._SnapshotRate(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalOSnapshotRateEdge2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotRateEdge(ctx context.Context, sel ast.SelectionSet, v []*ent.SnapshotRateEdge) graphql.Marshaler {
+func (ec *executionContext) marshalOSnapshotRateEdge2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotRateEdge(ctx context.Context, sel ast.SelectionSet, v []*ent.SnapshotRateEdge) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalOSnapshotRateEdge2ᚖbeavermoneyᚗappᚋentᚐSnapshotRateEdge(ctx, sel, v[i])
+		return ec.marshalOSnapshotRateEdge2ᚖcorgimoneyᚗcomᚋentᚐSnapshotRateEdge(ctx, sel, v[i])
 	})
 
 	return ret
 }
 
-func (ec *executionContext) marshalOSnapshotRateEdge2ᚖbeavermoneyᚗappᚋentᚐSnapshotRateEdge(ctx context.Context, sel ast.SelectionSet, v *ent.SnapshotRateEdge) graphql.Marshaler {
+func (ec *executionContext) marshalOSnapshotRateEdge2ᚖcorgimoneyᚗcomᚋentᚐSnapshotRateEdge(ctx context.Context, sel ast.SelectionSet, v *ent.SnapshotRateEdge) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._SnapshotRateEdge(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalOSnapshotRateWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotRateWhereInputᚄ(ctx context.Context, v any) ([]*ent.SnapshotRateWhereInput, error) {
+func (ec *executionContext) unmarshalOSnapshotRateWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotRateWhereInputᚄ(ctx context.Context, v any) ([]*ent.SnapshotRateWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -44676,7 +44676,7 @@ func (ec *executionContext) unmarshalOSnapshotRateWhereInput2ᚕᚖbeavermoney�
 	res := make([]*ent.SnapshotRateWhereInput, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNSnapshotRateWhereInput2ᚖbeavermoneyᚗappᚋentᚐSnapshotRateWhereInput(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNSnapshotRateWhereInput2ᚖcorgimoneyᚗcomᚋentᚐSnapshotRateWhereInput(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -44684,7 +44684,7 @@ func (ec *executionContext) unmarshalOSnapshotRateWhereInput2ᚕᚖbeavermoney�
 	return res, nil
 }
 
-func (ec *executionContext) unmarshalOSnapshotRateWhereInput2ᚖbeavermoneyᚗappᚋentᚐSnapshotRateWhereInput(ctx context.Context, v any) (*ent.SnapshotRateWhereInput, error) {
+func (ec *executionContext) unmarshalOSnapshotRateWhereInput2ᚖcorgimoneyᚗcomᚋentᚐSnapshotRateWhereInput(ctx context.Context, v any) (*ent.SnapshotRateWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -44692,14 +44692,14 @@ func (ec *executionContext) unmarshalOSnapshotRateWhereInput2ᚖbeavermoneyᚗap
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalOSnapshotReview2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐSnapshotReview(ctx context.Context, sel ast.SelectionSet, v *model.SnapshotReview) graphql.Marshaler {
+func (ec *executionContext) marshalOSnapshotReview2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐSnapshotReview(ctx context.Context, sel ast.SelectionSet, v *model.SnapshotReview) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._SnapshotReview(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalOSnapshotWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐSnapshotWhereInputᚄ(ctx context.Context, v any) ([]*ent.SnapshotWhereInput, error) {
+func (ec *executionContext) unmarshalOSnapshotWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐSnapshotWhereInputᚄ(ctx context.Context, v any) ([]*ent.SnapshotWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -44708,7 +44708,7 @@ func (ec *executionContext) unmarshalOSnapshotWhereInput2ᚕᚖbeavermoneyᚗapp
 	res := make([]*ent.SnapshotWhereInput, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNSnapshotWhereInput2ᚖbeavermoneyᚗappᚋentᚐSnapshotWhereInput(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNSnapshotWhereInput2ᚖcorgimoneyᚗcomᚋentᚐSnapshotWhereInput(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -44716,7 +44716,7 @@ func (ec *executionContext) unmarshalOSnapshotWhereInput2ᚕᚖbeavermoneyᚗapp
 	return res, nil
 }
 
-func (ec *executionContext) unmarshalOSnapshotWhereInput2ᚖbeavermoneyᚗappᚋentᚐSnapshotWhereInput(ctx context.Context, v any) (*ent.SnapshotWhereInput, error) {
+func (ec *executionContext) unmarshalOSnapshotWhereInput2ᚖcorgimoneyᚗcomᚋentᚐSnapshotWhereInput(ctx context.Context, v any) (*ent.SnapshotWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -44724,7 +44724,7 @@ func (ec *executionContext) unmarshalOSnapshotWhereInput2ᚖbeavermoneyᚗappᚋ
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalOStockQuoteResult2ᚖbeavermoneyᚗappᚋgqlᚋmodelᚐStockQuoteResult(ctx context.Context, sel ast.SelectionSet, v *model.StockQuoteResult) graphql.Marshaler {
+func (ec *executionContext) marshalOStockQuoteResult2ᚖcorgimoneyᚗcomᚋgqlᚋmodelᚐStockQuoteResult(ctx context.Context, sel ast.SelectionSet, v *model.StockQuoteResult) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
@@ -44849,14 +44849,14 @@ func (ec *executionContext) marshalOTime2ᚖtimeᚐTime(ctx context.Context, sel
 	return res
 }
 
-func (ec *executionContext) marshalOTransaction2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.Transaction) graphql.Marshaler {
+func (ec *executionContext) marshalOTransaction2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.Transaction) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNTransaction2ᚖbeavermoneyᚗappᚋentᚐTransaction(ctx, sel, v[i])
+		return ec.marshalNTransaction2ᚖcorgimoneyᚗcomᚋentᚐTransaction(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -44868,41 +44868,41 @@ func (ec *executionContext) marshalOTransaction2ᚕᚖbeavermoneyᚗappᚋentᚐ
 	return ret
 }
 
-func (ec *executionContext) marshalOTransaction2ᚖbeavermoneyᚗappᚋentᚐTransaction(ctx context.Context, sel ast.SelectionSet, v *ent.Transaction) graphql.Marshaler {
+func (ec *executionContext) marshalOTransaction2ᚖcorgimoneyᚗcomᚋentᚐTransaction(ctx context.Context, sel ast.SelectionSet, v *ent.Transaction) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._Transaction(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalOTransactionCategory2ᚖbeavermoneyᚗappᚋentᚐTransactionCategory(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionCategory) graphql.Marshaler {
+func (ec *executionContext) marshalOTransactionCategory2ᚖcorgimoneyᚗcomᚋentᚐTransactionCategory(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionCategory) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._TransactionCategory(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalOTransactionCategoryEdge2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionCategoryEdge(ctx context.Context, sel ast.SelectionSet, v []*ent.TransactionCategoryEdge) graphql.Marshaler {
+func (ec *executionContext) marshalOTransactionCategoryEdge2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionCategoryEdge(ctx context.Context, sel ast.SelectionSet, v []*ent.TransactionCategoryEdge) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalOTransactionCategoryEdge2ᚖbeavermoneyᚗappᚋentᚐTransactionCategoryEdge(ctx, sel, v[i])
+		return ec.marshalOTransactionCategoryEdge2ᚖcorgimoneyᚗcomᚋentᚐTransactionCategoryEdge(ctx, sel, v[i])
 	})
 
 	return ret
 }
 
-func (ec *executionContext) marshalOTransactionCategoryEdge2ᚖbeavermoneyᚗappᚋentᚐTransactionCategoryEdge(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionCategoryEdge) graphql.Marshaler {
+func (ec *executionContext) marshalOTransactionCategoryEdge2ᚖcorgimoneyᚗcomᚋentᚐTransactionCategoryEdge(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionCategoryEdge) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._TransactionCategoryEdge(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalOTransactionCategoryType2ᚕbeavermoneyᚗappᚋentᚋtransactioncategoryᚐTypeᚄ(ctx context.Context, v any) ([]transactioncategory.Type, error) {
+func (ec *executionContext) unmarshalOTransactionCategoryType2ᚕcorgimoneyᚗcomᚋentᚋtransactioncategoryᚐTypeᚄ(ctx context.Context, v any) ([]transactioncategory.Type, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -44911,7 +44911,7 @@ func (ec *executionContext) unmarshalOTransactionCategoryType2ᚕbeavermoneyᚗa
 	res := make([]transactioncategory.Type, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNTransactionCategoryType2beavermoneyᚗappᚋentᚋtransactioncategoryᚐType(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNTransactionCategoryType2corgimoneyᚗcomᚋentᚋtransactioncategoryᚐType(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -44919,14 +44919,14 @@ func (ec *executionContext) unmarshalOTransactionCategoryType2ᚕbeavermoneyᚗa
 	return res, nil
 }
 
-func (ec *executionContext) marshalOTransactionCategoryType2ᚕbeavermoneyᚗappᚋentᚋtransactioncategoryᚐTypeᚄ(ctx context.Context, sel ast.SelectionSet, v []transactioncategory.Type) graphql.Marshaler {
+func (ec *executionContext) marshalOTransactionCategoryType2ᚕcorgimoneyᚗcomᚋentᚋtransactioncategoryᚐTypeᚄ(ctx context.Context, sel ast.SelectionSet, v []transactioncategory.Type) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNTransactionCategoryType2beavermoneyᚗappᚋentᚋtransactioncategoryᚐType(ctx, sel, v[i])
+		return ec.marshalNTransactionCategoryType2corgimoneyᚗcomᚋentᚋtransactioncategoryᚐType(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -44938,7 +44938,7 @@ func (ec *executionContext) marshalOTransactionCategoryType2ᚕbeavermoneyᚗapp
 	return ret
 }
 
-func (ec *executionContext) unmarshalOTransactionCategoryType2ᚖbeavermoneyᚗappᚋentᚋtransactioncategoryᚐType(ctx context.Context, v any) (*transactioncategory.Type, error) {
+func (ec *executionContext) unmarshalOTransactionCategoryType2ᚖcorgimoneyᚗcomᚋentᚋtransactioncategoryᚐType(ctx context.Context, v any) (*transactioncategory.Type, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -44947,14 +44947,14 @@ func (ec *executionContext) unmarshalOTransactionCategoryType2ᚖbeavermoneyᚗa
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalOTransactionCategoryType2ᚖbeavermoneyᚗappᚋentᚋtransactioncategoryᚐType(ctx context.Context, sel ast.SelectionSet, v *transactioncategory.Type) graphql.Marshaler {
+func (ec *executionContext) marshalOTransactionCategoryType2ᚖcorgimoneyᚗcomᚋentᚋtransactioncategoryᚐType(ctx context.Context, sel ast.SelectionSet, v *transactioncategory.Type) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return v
 }
 
-func (ec *executionContext) unmarshalOTransactionCategoryWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionCategoryWhereInputᚄ(ctx context.Context, v any) ([]*ent.TransactionCategoryWhereInput, error) {
+func (ec *executionContext) unmarshalOTransactionCategoryWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionCategoryWhereInputᚄ(ctx context.Context, v any) ([]*ent.TransactionCategoryWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -44963,7 +44963,7 @@ func (ec *executionContext) unmarshalOTransactionCategoryWhereInput2ᚕᚖbeaver
 	res := make([]*ent.TransactionCategoryWhereInput, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNTransactionCategoryWhereInput2ᚖbeavermoneyᚗappᚋentᚐTransactionCategoryWhereInput(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNTransactionCategoryWhereInput2ᚖcorgimoneyᚗcomᚋentᚐTransactionCategoryWhereInput(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -44971,7 +44971,7 @@ func (ec *executionContext) unmarshalOTransactionCategoryWhereInput2ᚕᚖbeaver
 	return res, nil
 }
 
-func (ec *executionContext) unmarshalOTransactionCategoryWhereInput2ᚖbeavermoneyᚗappᚋentᚐTransactionCategoryWhereInput(ctx context.Context, v any) (*ent.TransactionCategoryWhereInput, error) {
+func (ec *executionContext) unmarshalOTransactionCategoryWhereInput2ᚖcorgimoneyᚗcomᚋentᚐTransactionCategoryWhereInput(ctx context.Context, v any) (*ent.TransactionCategoryWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -44979,34 +44979,34 @@ func (ec *executionContext) unmarshalOTransactionCategoryWhereInput2ᚖbeavermon
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalOTransactionEdge2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionEdge(ctx context.Context, sel ast.SelectionSet, v []*ent.TransactionEdge) graphql.Marshaler {
+func (ec *executionContext) marshalOTransactionEdge2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionEdge(ctx context.Context, sel ast.SelectionSet, v []*ent.TransactionEdge) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalOTransactionEdge2ᚖbeavermoneyᚗappᚋentᚐTransactionEdge(ctx, sel, v[i])
+		return ec.marshalOTransactionEdge2ᚖcorgimoneyᚗcomᚋentᚐTransactionEdge(ctx, sel, v[i])
 	})
 
 	return ret
 }
 
-func (ec *executionContext) marshalOTransactionEdge2ᚖbeavermoneyᚗappᚋentᚐTransactionEdge(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionEdge) graphql.Marshaler {
+func (ec *executionContext) marshalOTransactionEdge2ᚖcorgimoneyᚗcomᚋentᚐTransactionEdge(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionEdge) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._TransactionEdge(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalOTransactionEntry2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionEntryᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.TransactionEntry) graphql.Marshaler {
+func (ec *executionContext) marshalOTransactionEntry2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionEntryᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.TransactionEntry) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNTransactionEntry2ᚖbeavermoneyᚗappᚋentᚐTransactionEntry(ctx, sel, v[i])
+		return ec.marshalNTransactionEntry2ᚖcorgimoneyᚗcomᚋentᚐTransactionEntry(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -45018,34 +45018,34 @@ func (ec *executionContext) marshalOTransactionEntry2ᚕᚖbeavermoneyᚗappᚋe
 	return ret
 }
 
-func (ec *executionContext) marshalOTransactionEntry2ᚖbeavermoneyᚗappᚋentᚐTransactionEntry(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionEntry) graphql.Marshaler {
+func (ec *executionContext) marshalOTransactionEntry2ᚖcorgimoneyᚗcomᚋentᚐTransactionEntry(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionEntry) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._TransactionEntry(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalOTransactionEntryEdge2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionEntryEdge(ctx context.Context, sel ast.SelectionSet, v []*ent.TransactionEntryEdge) graphql.Marshaler {
+func (ec *executionContext) marshalOTransactionEntryEdge2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionEntryEdge(ctx context.Context, sel ast.SelectionSet, v []*ent.TransactionEntryEdge) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalOTransactionEntryEdge2ᚖbeavermoneyᚗappᚋentᚐTransactionEntryEdge(ctx, sel, v[i])
+		return ec.marshalOTransactionEntryEdge2ᚖcorgimoneyᚗcomᚋentᚐTransactionEntryEdge(ctx, sel, v[i])
 	})
 
 	return ret
 }
 
-func (ec *executionContext) marshalOTransactionEntryEdge2ᚖbeavermoneyᚗappᚋentᚐTransactionEntryEdge(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionEntryEdge) graphql.Marshaler {
+func (ec *executionContext) marshalOTransactionEntryEdge2ᚖcorgimoneyᚗcomᚋentᚐTransactionEntryEdge(ctx context.Context, sel ast.SelectionSet, v *ent.TransactionEntryEdge) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return ec._TransactionEntryEdge(ctx, sel, v)
 }
 
-func (ec *executionContext) unmarshalOTransactionEntryWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionEntryWhereInputᚄ(ctx context.Context, v any) ([]*ent.TransactionEntryWhereInput, error) {
+func (ec *executionContext) unmarshalOTransactionEntryWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionEntryWhereInputᚄ(ctx context.Context, v any) ([]*ent.TransactionEntryWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -45054,7 +45054,7 @@ func (ec *executionContext) unmarshalOTransactionEntryWhereInput2ᚕᚖbeavermon
 	res := make([]*ent.TransactionEntryWhereInput, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNTransactionEntryWhereInput2ᚖbeavermoneyᚗappᚋentᚐTransactionEntryWhereInput(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNTransactionEntryWhereInput2ᚖcorgimoneyᚗcomᚋentᚐTransactionEntryWhereInput(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -45062,7 +45062,7 @@ func (ec *executionContext) unmarshalOTransactionEntryWhereInput2ᚕᚖbeavermon
 	return res, nil
 }
 
-func (ec *executionContext) unmarshalOTransactionEntryWhereInput2ᚖbeavermoneyᚗappᚋentᚐTransactionEntryWhereInput(ctx context.Context, v any) (*ent.TransactionEntryWhereInput, error) {
+func (ec *executionContext) unmarshalOTransactionEntryWhereInput2ᚖcorgimoneyᚗcomᚋentᚐTransactionEntryWhereInput(ctx context.Context, v any) (*ent.TransactionEntryWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -45070,7 +45070,7 @@ func (ec *executionContext) unmarshalOTransactionEntryWhereInput2ᚖbeavermoney�
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalOTransactionOrder2ᚖbeavermoneyᚗappᚋentᚐTransactionOrder(ctx context.Context, v any) (*ent.TransactionOrder, error) {
+func (ec *executionContext) unmarshalOTransactionOrder2ᚖcorgimoneyᚗcomᚋentᚐTransactionOrder(ctx context.Context, v any) (*ent.TransactionOrder, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -45078,7 +45078,7 @@ func (ec *executionContext) unmarshalOTransactionOrder2ᚖbeavermoneyᚗappᚋen
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalOTransactionWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐTransactionWhereInputᚄ(ctx context.Context, v any) ([]*ent.TransactionWhereInput, error) {
+func (ec *executionContext) unmarshalOTransactionWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐTransactionWhereInputᚄ(ctx context.Context, v any) ([]*ent.TransactionWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -45087,7 +45087,7 @@ func (ec *executionContext) unmarshalOTransactionWhereInput2ᚕᚖbeavermoneyᚗ
 	res := make([]*ent.TransactionWhereInput, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNTransactionWhereInput2ᚖbeavermoneyᚗappᚋentᚐTransactionWhereInput(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNTransactionWhereInput2ᚖcorgimoneyᚗcomᚋentᚐTransactionWhereInput(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -45095,7 +45095,7 @@ func (ec *executionContext) unmarshalOTransactionWhereInput2ᚕᚖbeavermoneyᚗ
 	return res, nil
 }
 
-func (ec *executionContext) unmarshalOTransactionWhereInput2ᚖbeavermoneyᚗappᚋentᚐTransactionWhereInput(ctx context.Context, v any) (*ent.TransactionWhereInput, error) {
+func (ec *executionContext) unmarshalOTransactionWhereInput2ᚖcorgimoneyᚗcomᚋentᚐTransactionWhereInput(ctx context.Context, v any) (*ent.TransactionWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -45103,14 +45103,14 @@ func (ec *executionContext) unmarshalOTransactionWhereInput2ᚖbeavermoneyᚗapp
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalOUser2ᚕᚖbeavermoneyᚗappᚋentᚐUserᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.User) graphql.Marshaler {
+func (ec *executionContext) marshalOUser2ᚕᚖcorgimoneyᚗcomᚋentᚐUserᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.User) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNUser2ᚖbeavermoneyᚗappᚋentᚐUser(ctx, sel, v[i])
+		return ec.marshalNUser2ᚖcorgimoneyᚗcomᚋentᚐUser(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -45122,14 +45122,14 @@ func (ec *executionContext) marshalOUser2ᚕᚖbeavermoneyᚗappᚋentᚐUserᚄ
 	return ret
 }
 
-func (ec *executionContext) marshalOUserHousehold2ᚕᚖbeavermoneyᚗappᚋentᚐUserHouseholdᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.UserHousehold) graphql.Marshaler {
+func (ec *executionContext) marshalOUserHousehold2ᚕᚖcorgimoneyᚗcomᚋentᚐUserHouseholdᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.UserHousehold) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNUserHousehold2ᚖbeavermoneyᚗappᚋentᚐUserHousehold(ctx, sel, v[i])
+		return ec.marshalNUserHousehold2ᚖcorgimoneyᚗcomᚋentᚐUserHousehold(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -45141,7 +45141,7 @@ func (ec *executionContext) marshalOUserHousehold2ᚕᚖbeavermoneyᚗappᚋent�
 	return ret
 }
 
-func (ec *executionContext) unmarshalOUserHouseholdRole2ᚕbeavermoneyᚗappᚋentᚋuserhouseholdᚐRoleᚄ(ctx context.Context, v any) ([]userhousehold.Role, error) {
+func (ec *executionContext) unmarshalOUserHouseholdRole2ᚕcorgimoneyᚗcomᚋentᚋuserhouseholdᚐRoleᚄ(ctx context.Context, v any) ([]userhousehold.Role, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -45150,7 +45150,7 @@ func (ec *executionContext) unmarshalOUserHouseholdRole2ᚕbeavermoneyᚗappᚋe
 	res := make([]userhousehold.Role, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNUserHouseholdRole2beavermoneyᚗappᚋentᚋuserhouseholdᚐRole(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNUserHouseholdRole2corgimoneyᚗcomᚋentᚋuserhouseholdᚐRole(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -45158,14 +45158,14 @@ func (ec *executionContext) unmarshalOUserHouseholdRole2ᚕbeavermoneyᚗappᚋe
 	return res, nil
 }
 
-func (ec *executionContext) marshalOUserHouseholdRole2ᚕbeavermoneyᚗappᚋentᚋuserhouseholdᚐRoleᚄ(ctx context.Context, sel ast.SelectionSet, v []userhousehold.Role) graphql.Marshaler {
+func (ec *executionContext) marshalOUserHouseholdRole2ᚕcorgimoneyᚗcomᚋentᚋuserhouseholdᚐRoleᚄ(ctx context.Context, sel ast.SelectionSet, v []userhousehold.Role) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNUserHouseholdRole2beavermoneyᚗappᚋentᚋuserhouseholdᚐRole(ctx, sel, v[i])
+		return ec.marshalNUserHouseholdRole2corgimoneyᚗcomᚋentᚋuserhouseholdᚐRole(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -45177,7 +45177,7 @@ func (ec *executionContext) marshalOUserHouseholdRole2ᚕbeavermoneyᚗappᚋent
 	return ret
 }
 
-func (ec *executionContext) unmarshalOUserHouseholdRole2ᚖbeavermoneyᚗappᚋentᚋuserhouseholdᚐRole(ctx context.Context, v any) (*userhousehold.Role, error) {
+func (ec *executionContext) unmarshalOUserHouseholdRole2ᚖcorgimoneyᚗcomᚋentᚋuserhouseholdᚐRole(ctx context.Context, v any) (*userhousehold.Role, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -45186,14 +45186,14 @@ func (ec *executionContext) unmarshalOUserHouseholdRole2ᚖbeavermoneyᚗappᚋe
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalOUserHouseholdRole2ᚖbeavermoneyᚗappᚋentᚋuserhouseholdᚐRole(ctx context.Context, sel ast.SelectionSet, v *userhousehold.Role) graphql.Marshaler {
+func (ec *executionContext) marshalOUserHouseholdRole2ᚖcorgimoneyᚗcomᚋentᚋuserhouseholdᚐRole(ctx context.Context, sel ast.SelectionSet, v *userhousehold.Role) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return v
 }
 
-func (ec *executionContext) unmarshalOUserHouseholdWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐUserHouseholdWhereInputᚄ(ctx context.Context, v any) ([]*ent.UserHouseholdWhereInput, error) {
+func (ec *executionContext) unmarshalOUserHouseholdWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐUserHouseholdWhereInputᚄ(ctx context.Context, v any) ([]*ent.UserHouseholdWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -45202,7 +45202,7 @@ func (ec *executionContext) unmarshalOUserHouseholdWhereInput2ᚕᚖbeavermoney�
 	res := make([]*ent.UserHouseholdWhereInput, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNUserHouseholdWhereInput2ᚖbeavermoneyᚗappᚋentᚐUserHouseholdWhereInput(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNUserHouseholdWhereInput2ᚖcorgimoneyᚗcomᚋentᚐUserHouseholdWhereInput(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -45210,7 +45210,7 @@ func (ec *executionContext) unmarshalOUserHouseholdWhereInput2ᚕᚖbeavermoney�
 	return res, nil
 }
 
-func (ec *executionContext) unmarshalOUserHouseholdWhereInput2ᚖbeavermoneyᚗappᚋentᚐUserHouseholdWhereInput(ctx context.Context, v any) (*ent.UserHouseholdWhereInput, error) {
+func (ec *executionContext) unmarshalOUserHouseholdWhereInput2ᚖcorgimoneyᚗcomᚋentᚐUserHouseholdWhereInput(ctx context.Context, v any) (*ent.UserHouseholdWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -45218,14 +45218,14 @@ func (ec *executionContext) unmarshalOUserHouseholdWhereInput2ᚖbeavermoneyᚗa
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalOUserKey2ᚕᚖbeavermoneyᚗappᚋentᚐUserKeyᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.UserKey) graphql.Marshaler {
+func (ec *executionContext) marshalOUserKey2ᚕᚖcorgimoneyᚗcomᚋentᚐUserKeyᚄ(ctx context.Context, sel ast.SelectionSet, v []*ent.UserKey) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNUserKey2ᚖbeavermoneyᚗappᚋentᚐUserKey(ctx, sel, v[i])
+		return ec.marshalNUserKey2ᚖcorgimoneyᚗcomᚋentᚐUserKey(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -45237,7 +45237,7 @@ func (ec *executionContext) marshalOUserKey2ᚕᚖbeavermoneyᚗappᚋentᚐUser
 	return ret
 }
 
-func (ec *executionContext) unmarshalOUserKeyProvider2ᚕbeavermoneyᚗappᚋentᚋuserkeyᚐProviderᚄ(ctx context.Context, v any) ([]userkey.Provider, error) {
+func (ec *executionContext) unmarshalOUserKeyProvider2ᚕcorgimoneyᚗcomᚋentᚋuserkeyᚐProviderᚄ(ctx context.Context, v any) ([]userkey.Provider, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -45246,7 +45246,7 @@ func (ec *executionContext) unmarshalOUserKeyProvider2ᚕbeavermoneyᚗappᚋent
 	res := make([]userkey.Provider, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNUserKeyProvider2beavermoneyᚗappᚋentᚋuserkeyᚐProvider(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNUserKeyProvider2corgimoneyᚗcomᚋentᚋuserkeyᚐProvider(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -45254,14 +45254,14 @@ func (ec *executionContext) unmarshalOUserKeyProvider2ᚕbeavermoneyᚗappᚋent
 	return res, nil
 }
 
-func (ec *executionContext) marshalOUserKeyProvider2ᚕbeavermoneyᚗappᚋentᚋuserkeyᚐProviderᚄ(ctx context.Context, sel ast.SelectionSet, v []userkey.Provider) graphql.Marshaler {
+func (ec *executionContext) marshalOUserKeyProvider2ᚕcorgimoneyᚗcomᚋentᚋuserkeyᚐProviderᚄ(ctx context.Context, sel ast.SelectionSet, v []userkey.Provider) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
 		fc := graphql.GetFieldContext(ctx)
 		fc.Result = &v[i]
-		return ec.marshalNUserKeyProvider2beavermoneyᚗappᚋentᚋuserkeyᚐProvider(ctx, sel, v[i])
+		return ec.marshalNUserKeyProvider2corgimoneyᚗcomᚋentᚋuserkeyᚐProvider(ctx, sel, v[i])
 	})
 
 	for _, e := range ret {
@@ -45273,7 +45273,7 @@ func (ec *executionContext) marshalOUserKeyProvider2ᚕbeavermoneyᚗappᚋent�
 	return ret
 }
 
-func (ec *executionContext) unmarshalOUserKeyProvider2ᚖbeavermoneyᚗappᚋentᚋuserkeyᚐProvider(ctx context.Context, v any) (*userkey.Provider, error) {
+func (ec *executionContext) unmarshalOUserKeyProvider2ᚖcorgimoneyᚗcomᚋentᚋuserkeyᚐProvider(ctx context.Context, v any) (*userkey.Provider, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -45282,14 +45282,14 @@ func (ec *executionContext) unmarshalOUserKeyProvider2ᚖbeavermoneyᚗappᚋent
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) marshalOUserKeyProvider2ᚖbeavermoneyᚗappᚋentᚋuserkeyᚐProvider(ctx context.Context, sel ast.SelectionSet, v *userkey.Provider) graphql.Marshaler {
+func (ec *executionContext) marshalOUserKeyProvider2ᚖcorgimoneyᚗcomᚋentᚋuserkeyᚐProvider(ctx context.Context, sel ast.SelectionSet, v *userkey.Provider) graphql.Marshaler {
 	if v == nil {
 		return graphql.Null
 	}
 	return v
 }
 
-func (ec *executionContext) unmarshalOUserKeyWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐUserKeyWhereInputᚄ(ctx context.Context, v any) ([]*ent.UserKeyWhereInput, error) {
+func (ec *executionContext) unmarshalOUserKeyWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐUserKeyWhereInputᚄ(ctx context.Context, v any) ([]*ent.UserKeyWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -45298,7 +45298,7 @@ func (ec *executionContext) unmarshalOUserKeyWhereInput2ᚕᚖbeavermoneyᚗapp�
 	res := make([]*ent.UserKeyWhereInput, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNUserKeyWhereInput2ᚖbeavermoneyᚗappᚋentᚐUserKeyWhereInput(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNUserKeyWhereInput2ᚖcorgimoneyᚗcomᚋentᚐUserKeyWhereInput(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -45306,7 +45306,7 @@ func (ec *executionContext) unmarshalOUserKeyWhereInput2ᚕᚖbeavermoneyᚗapp�
 	return res, nil
 }
 
-func (ec *executionContext) unmarshalOUserKeyWhereInput2ᚖbeavermoneyᚗappᚋentᚐUserKeyWhereInput(ctx context.Context, v any) (*ent.UserKeyWhereInput, error) {
+func (ec *executionContext) unmarshalOUserKeyWhereInput2ᚖcorgimoneyᚗcomᚋentᚐUserKeyWhereInput(ctx context.Context, v any) (*ent.UserKeyWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -45314,7 +45314,7 @@ func (ec *executionContext) unmarshalOUserKeyWhereInput2ᚖbeavermoneyᚗappᚋe
 	return &res, graphql.ErrorOnPath(ctx, err)
 }
 
-func (ec *executionContext) unmarshalOUserWhereInput2ᚕᚖbeavermoneyᚗappᚋentᚐUserWhereInputᚄ(ctx context.Context, v any) ([]*ent.UserWhereInput, error) {
+func (ec *executionContext) unmarshalOUserWhereInput2ᚕᚖcorgimoneyᚗcomᚋentᚐUserWhereInputᚄ(ctx context.Context, v any) ([]*ent.UserWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}
@@ -45323,7 +45323,7 @@ func (ec *executionContext) unmarshalOUserWhereInput2ᚕᚖbeavermoneyᚗappᚋe
 	res := make([]*ent.UserWhereInput, len(vSlice))
 	for i := range vSlice {
 		ctx := graphql.WithPathContext(ctx, graphql.NewPathWithIndex(i))
-		res[i], err = ec.unmarshalNUserWhereInput2ᚖbeavermoneyᚗappᚋentᚐUserWhereInput(ctx, vSlice[i])
+		res[i], err = ec.unmarshalNUserWhereInput2ᚖcorgimoneyᚗcomᚋentᚐUserWhereInput(ctx, vSlice[i])
 		if err != nil {
 			return nil, err
 		}
@@ -45331,7 +45331,7 @@ func (ec *executionContext) unmarshalOUserWhereInput2ᚕᚖbeavermoneyᚗappᚋe
 	return res, nil
 }
 
-func (ec *executionContext) unmarshalOUserWhereInput2ᚖbeavermoneyᚗappᚋentᚐUserWhereInput(ctx context.Context, v any) (*ent.UserWhereInput, error) {
+func (ec *executionContext) unmarshalOUserWhereInput2ᚖcorgimoneyᚗcomᚋentᚐUserWhereInput(ctx context.Context, v any) (*ent.UserWhereInput, error) {
 	if v == nil {
 		return nil, nil
 	}

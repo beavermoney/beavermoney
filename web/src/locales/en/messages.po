@@ -467,14 +467,6 @@ msgid "Bring your accounts together."
 msgstr "Bring your accounts together."
 
 #: src/routes/index.tsx
-msgid "Build your dam"
-msgstr "Build your dam"
-
-#: src/routes/login.index.tsx
-msgid "Build your dam, day by day."
-msgstr "Build your dam, day by day."
-
-#: src/routes/index.tsx
 #: src/routes/login.index.tsx
 msgid "Built with care. Built for clarity."
 msgstr "Built with care. Built for clarity."
@@ -1452,9 +1444,13 @@ msgstr "Keep review"
 msgid "Keep track of the everyday. See how it all adds up. A thoughtful place for your personal and household finances."
 msgstr "Keep track of the everyday. See how it all adds up. A thoughtful place for your personal and household finances."
 
+#: src/routes/login.index.tsx
+msgid "Know where your money goes, day by day."
+msgstr "Know where your money goes, day by day."
+
 #: src/routes/index.tsx
-msgid "Know your money.<0/>Build your dam."
-msgstr "Know your money.<0/>Build your dam."
+msgid "Know your money.<0/>Know where your money goes."
+msgstr "Know your money.<0/>Know where your money goes."
 
 #: src/components/language-selector.tsx
 msgid "Language"
@@ -1822,8 +1818,8 @@ msgid "New Subscription"
 msgstr "New Subscription"
 
 #: src/routes/_user/household/new.tsx
-msgid "New to Beaver Money?"
-msgstr "New to Beaver Money?"
+msgid "New to Corgi Money?"
+msgstr "New to Corgi Money?"
 
 #: src/components/transaction-composer/transaction-entry-surface.tsx
 #: src/routes/_user/household/$householdId/transactions/new.tsx
@@ -2970,8 +2966,8 @@ msgid "Updating date range"
 msgstr "Updating date range"
 
 #: src/routes/index.tsx
-msgid "Use Beaver Money for your everyday finances, or host it yourself. The code is open, and the choice is yours."
-msgstr "Use Beaver Money for your everyday finances, or host it yourself. The code is open, and the choice is yours."
+msgid "Use Corgi Money for your everyday finances, or host it yourself. The code is open, and the choice is yours."
+msgstr "Use Corgi Money for your everyday finances, or host it yourself. The code is open, and the choice is yours."
 
 #: src/components/review-journal.tsx
 msgid "Value unavailable"

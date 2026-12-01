@@ -7,10 +7,10 @@ import (
 	"strings"
 	"time"
 
-	"beavermoney.app/ent/household"
-	"beavermoney.app/ent/householdcurrency"
-	"beavermoney.app/ent/user"
-	"beavermoney.app/ent/userhousehold"
+	"corgimoney.com/ent/household"
+	"corgimoney.com/ent/householdcurrency"
+	"corgimoney.com/ent/user"
+	"corgimoney.com/ent/userhousehold"
 	"entgo.io/ent"
 	"entgo.io/ent/dialect/sql"
 )
