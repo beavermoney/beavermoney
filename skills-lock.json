@@ -1,30 +1,40 @@
 {
-  "version": 1,
+  "version": 2,
   "skills": {
     "relay-fragments-patterns": {
       "source": "thebushidocollective/han",
+      "commit": "162b86b81857c0acca9fdccfcf499120e9c6d85c",
       "sourceType": "github",
-      "computedHash": "6fd822390205e6d394b2ae58bf8c208447978205bfb14b3f4c14e2fdf040c3c2"
+      "skillPath": "plugins/frameworks/relay/skills/relay-fragments-patterns/SKILL.md",
+      "computedHash": "e4946f2a395e2524abfeb180541308b06ef3856aaafef14f52334a8ca5b779f4"
     },
     "relay-mutations-patterns": {
       "source": "thebushidocollective/han",
+      "commit": "162b86b81857c0acca9fdccfcf499120e9c6d85c",
       "sourceType": "github",
-      "computedHash": "f3b35f90e2bc790e405ed6f0819a064535fee045963b9a6c00defe7c21ccdf83"
+      "skillPath": "plugins/frameworks/relay/skills/relay-mutations-patterns/SKILL.md",
+      "computedHash": "27d9fb0d9990330fe22316e25d4247d3856e0dc461d18757094a882d1a55eb58"
     },
     "relay-pagination": {
       "source": "thebushidocollective/han",
+      "commit": "162b86b81857c0acca9fdccfcf499120e9c6d85c",
       "sourceType": "github",
-      "computedHash": "31b4e53904484ce0a36f5b289ec970b8ca3dd60784c5e43a937262af07eea093"
+      "skillPath": "plugins/frameworks/relay/skills/relay-pagination/SKILL.md",
+      "computedHash": "4ba09c8009aebe3468c646651a2962282d653d030843fd1b87f2e62025ea7af8"
     },
     "vercel-react-best-practices": {
       "source": "vercel-labs/agent-skills",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
       "sourceType": "github",
-      "computedHash": "3462ec83f862abb2d532953df33a4dbf87f4616849da5d4b5cc7c13601aaf997"
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299"
     },
     "web-design-guidelines": {
       "source": "vercel-labs/agent-skills",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
       "sourceType": "github",
-      "computedHash": "a6a44d5498f7e8f68289902f3dedfc6f38ae0cee1e96527c80724cf27f727c2a"
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71"
     }
   }
 }
