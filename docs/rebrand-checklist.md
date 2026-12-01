@@ -47,8 +47,8 @@ on `chore/corgimoney-rebrand-old-base`; do not merge that branch.
 - [ ] Set up old-domain redirects after testing the new deployment. Plan for
       reauthentication: browser local/session storage does not move across domains.
 - [x] Transfer all six source repositories to `corgimoney` and update the app remote/link.
-      The app is `corgimoney/beavermoney`; the existing private `corgimoney/corgimoney`
-      is intentionally untouched.
+      The app now resolves to `corgimoney/corgimoney` after an external rename.
+      This migration did not rename, delete, or modify the pre-existing private repo.
 - [x] Publish `github.com/corgimoney/finance-go` v0.1.4 and update app imports/checksums.
 - [ ] Audit remaining repo description/homepage,
       badges, release labels, and any CI/container registry paths that still use the old name.
