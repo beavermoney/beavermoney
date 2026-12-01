@@ -110,7 +110,8 @@ The existing private `corgimoney/corgimoney` repository was not modified.
 - `finance-go` v0.1.4 uses the new module path. Serial mock-backed tests and build passed.
 - Planning docs and the Frankfurter CI badge now use Corgi naming/links.
 - Upstream Ent/Frankfurter names and legal copyright notices remain intact.
-- Railway Web/Server/Frankfurter source changes are prepared for the new owner;
-  verify their successful deployment when completing this migration.
+- Railway Web, Server, and Frankfurter now follow the new repository owner.
+  All three source-switch deployments succeeded on 2026-12-01.
+- Frankfurter CI passed for its updated repository badge.
 - Old release tags retain their historical module declarations; consumers should
   explicitly upgrade to the new finance-go path and v0.1.4.
