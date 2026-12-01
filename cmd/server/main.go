@@ -25,7 +25,7 @@ import (
 
 	"corgimoney.com/cmd/server/auth"
 	"corgimoney.com/cmd/server/config"
-	"corgimoney.com/cmd/server/database"
+
 	"corgimoney.com/ent"
 	"corgimoney.com/ent/user"
 	"corgimoney.com/ent/userkey"
@@ -33,10 +33,10 @@ import (
 	"corgimoney.com/internal/frankfurter"
 	"corgimoney.com/internal/market/crypto"
 	"corgimoney.com/internal/market/stock"
-	"corgimoney.com/internal/seed"
+
 	"entgo.io/contrib/entgql"
 	entsql "entgo.io/ent/dialect/sql"
-	"github.com/99designs/gqlgen/graphql/playground"
+
 	"github.com/getsentry/sentry-go"
 	sentryhttp "github.com/getsentry/sentry-go/http"
 	"github.com/go-chi/chi/v5"
@@ -137,21 +137,16 @@ func provisionUser(ctx context.Context, client *ent.Client, email, name, provide
 	return userID, nil
 }
 
-func main() {
+func run(cfg *config.Config) error {
 	ctx := context.Background()
-
-	// Load config
-	cfg, err := config.Load()
-	if err != nil {
-		panic(err)
-	}
 
 	// Setup logging
 	logger := setupLogging(cfg.IsProd)
 
 	// To initialize Sentry's handler, you need to initialize Sentry itself beforehand
 	if err := sentry.Init(sentry.ClientOptions{
-		Dsn: cfg.SentryDSN,
+		Dsn:        cfg.SentryDSN,
+		HTTPClient: sentryHTTPClient(),
 		// Set TracesSampleRate to 1.0 to capture 100%
 		// of transactions for tracing.
 		// We recommend adjusting this value in production,
@@ -199,41 +194,23 @@ func main() {
 	auth.SetupGoth(cfg)
 
 	// Connect database
-	entClient, db, err := database.Connect(cfg.PostgresURL)
+	entClient, err := openDatabase(cfg)
 	if err != nil {
-		panic(err)
+		return err
 	}
 	defer entClient.Close() //nolint:errcheck
-	defer db.Close()        //nolint:errcheck
-
-	// Run migrations
-	if err := database.Migrate(db, logger); err != nil {
-		panic(err)
-	}
 
 	// Setup internal clients
 	frankfurterClient, err := frankfurter.NewClientWithResponses(cfg.FrankfurterBaseURL + "/v2")
 	if err != nil {
-		panic(fmt.Errorf("failed to create frankfurter client: %w", err))
-	}
-
-	if err := seed.Setup(ctx, entClient, frankfurterClient, logger); err != nil {
-		logger.Error(
-			"database setup failed",
-			slog.String("error", err.Error()),
-		)
-		panic(err)
+		return fmt.Errorf("failed to create frankfurter client: %w", err)
 	}
 
 	stockClient := stock.NewClient(stock.NewYahooProvider())
 	cryptoClient := crypto.NewClient(crypto.NewCoinbaseProvider())
-
-	if !cfg.IsProd {
-		if err := seed.Seed(ctx, entClient, frankfurterClient, stockClient); err != nil {
-			panic(err)
-		}
+	if err := prepareData(ctx, cfg, entClient, frankfurterClient, stockClient, logger); err != nil {
+		return err
 	}
-
 	// Setup router
 	r := chi.NewRouter()
 	r.Use(cors.Handler(cors.Options{
@@ -287,12 +264,13 @@ func main() {
 		r.Handle("/query", gqlHandler)
 	})
 
-	r.Handle("/", playground.Handler("GraphQL playground", "/query"))
+	r.Handle("/", playgroundHandler())
 
 	// Setup Auth routes
 	r.Get(
 		"/auth/{provider}/callback",
 		func(res http.ResponseWriter, req *http.Request) {
+			ctx := req.Context()
 			p := req.PathValue("provider")
 
 			// Scenario C: Receiving an identity token from a proxy
@@ -327,7 +305,6 @@ func main() {
 			}
 
 			if !cfg.IsProd && p == "local" {
-				// Keep the existing seed identity until its stored email is migrated.
 				// Bypass required: dev-only login shortcut runs before any JWT
 				// is issued, so there is no UserIDKey/HouseholdIDKey for
 				// FilterMeOrCoMember to use.
@@ -477,7 +454,7 @@ func main() {
 	)
 
 	// Start server
-	http.ListenAndServe(":"+cfg.Port, r) //nolint:errcheck
+	return serve(cfg, r, tp)
 }
 
 func setupLogging(isProd bool) *slog.Logger {

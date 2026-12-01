@@ -1,0 +1,4 @@
+build/
+.wrangler/
+.dev.vars*
+wrangler.generated.json

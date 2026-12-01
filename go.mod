@@ -27,6 +27,7 @@ require (
 	github.com/oapi-codegen/runtime v1.7.0
 	github.com/samber/lo v1.53.0
 	github.com/shopspring/decimal v1.4.0
+	github.com/syumai/workers-go v0.36.1-0.20261101075724-e63084a9f753
 	github.com/vektah/gqlparser/v2 v2.5.37
 	github.com/zhevron/gqlgen-opentelemetry v1.0.4
 	go.opentelemetry.io/otel v1.46.0
