@@ -40,7 +40,7 @@ corgimoney/
 | Add utility                | `apps/web/src/lib/`                                       | Direct imports, no barrel files (except relay/) |
 | Modify auth flow           | `apps/api/cmd/server/auth/` + `apps/api/cmd/server/main.go`            | JWT + Goth OAuth                                |
 | Database migration         | `just migrate <name>` then `just migrate-hash`       | Atlas-managed                                   |
-| Environment vars           | `.env` (backend), `apps/web/.env` (frontend)              | See `.env.example` files                        |
+| Environment vars           | `apps/api/.env` (backend), `apps/web/.env` (frontend)              | See `.env.example` files                        |
 
 ## ENTITIES (ent/schema/)
 

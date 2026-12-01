@@ -68,7 +68,7 @@ After installing mise and activating it in your shell, follow these steps:
    cp apps/web/.env.example apps/web/.env
    ```
 
-3. **Generate secrets** (SESSION_SECRET and JWT_SECRET in .env):
+3. **Generate secrets** (SESSION_SECRET and JWT_SECRET in apps/api/.env):
 
    ```bash
    # Generate SESSION_SECRET
@@ -77,7 +77,7 @@ After installing mise and activating it in your shell, follow these steps:
    openssl rand -base64 32
    ```
 
-   Copy these values into your `.env` file.
+   Copy these values into your `apps/api/.env` file.
 
 4. **Start the database:**
 

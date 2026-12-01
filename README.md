@@ -94,7 +94,7 @@ just install-web
 cp apps/api/.env.example apps/api/.env
 cp apps/web/.env.example apps/web/.env
 
-# Generate session and JWT secrets, paste them into .env
+# Generate session and JWT secrets, paste them into apps/api/.env
 openssl rand -base64 32  # SESSION_SECRET
 openssl rand -base64 32  # JWT_SECRET
 
@@ -134,7 +134,7 @@ The codebase is intentionally documented for AI-assisted development:
 
 - [`AGENTS.md`](AGENTS.md): top-level project knowledge base. Where to look for what.
 - [`apps/web/AGENTS.md`](apps/web/AGENTS.md): frontend conventions, routing patterns, Relay flows, hook contracts.
-- [`apps/api/gql/AGENTS.md`](gql/AGENTS.md): resolver patterns and GraphQL conventions.
+- [`apps/api/gql/AGENTS.md`](apps/api/gql/AGENTS.md): resolver patterns and GraphQL conventions.
 - [`PRODUCT.md`](PRODUCT.md): product strategy, users, anti-references, design principles.
 - [`DESIGN.md`](DESIGN.md): visual system. Brand color, typography, components, named rules.
 
