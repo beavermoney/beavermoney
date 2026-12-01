@@ -8,6 +8,11 @@ import {
 } from 'lucide-react'
 
 import { ACCOUNT_TYPE_DESCRIPTION, ACCOUNT_TYPE_LIST } from '@/constant'
+import { Icon as AstryxIcon } from '@astryxdesign/core/Icon'
+import { Stack } from '@astryxdesign/core/Stack'
+import { Text } from '@astryxdesign/core/Text'
+import { Card } from '@astryxdesign/core/Card'
+import { Grid } from '@astryxdesign/core/Grid'
 import { RadioList, RadioListItem } from '@astryxdesign/core/RadioList'
 
 export type AccountType = (typeof ACCOUNT_TYPE_LIST)[number]
@@ -75,18 +80,35 @@ export function AccountTypePicker({
       aria-describedby={describedBy}
       status={invalid ? { type: 'error' } : undefined}
     >
-      {ACCOUNT_TYPE_LIST.map((type) => {
-        const { label, icon: Icon } = ACCOUNT_TYPE_PRESENTATION[type]
-        return (
-          <RadioListItem
-            key={type}
-            value={type}
-            label={label}
-            description={i18n._(ACCOUNT_TYPE_DESCRIPTION[type])}
-            startContent={<Icon />}
-          />
-        )
-      })}
+      <Grid columns={{ minWidth: 240, max: 2 }} gap={3}>
+        {ACCOUNT_TYPE_LIST.map((type) => {
+          const { label, icon: Icon } = ACCOUNT_TYPE_PRESENTATION[type]
+          return (
+            <Card
+              key={type}
+              padding={4}
+              onClick={() => onValueChange(type)}
+              className={value === type ? 'border-(--color-accent)' : undefined}
+            >
+              <Stack gap={2}>
+                <RadioListItem
+                  value={type}
+                  label={label}
+                  align="first-line"
+                  startContent={
+                    <Stack className="pl-2">
+                      <AstryxIcon icon={Icon} size="md" />
+                    </Stack>
+                  }
+                />
+                <Text type="supporting">
+                  {i18n._(ACCOUNT_TYPE_DESCRIPTION[type])}
+                </Text>
+              </Stack>
+            </Card>
+          )
+        })}
+      </Grid>
     </RadioList>
   )
 }

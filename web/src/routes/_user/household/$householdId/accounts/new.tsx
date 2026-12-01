@@ -13,7 +13,7 @@ export const Route = createFileRoute(
 function RouteComponent() {
   return (
     <HouseholdContentLayout>
-      <Stack direction="vertical" width="100%" className="max-w-2xl">
+      <Stack direction="vertical" width="100%" className="max-w-3xl">
         <NewAccount />
       </Stack>
     </HouseholdContentLayout>

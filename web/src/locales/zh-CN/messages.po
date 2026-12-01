@@ -152,6 +152,10 @@ msgstr "让收支更清楚，<0/>就从今天开始。"
 msgid "A moment to check in. No note added."
 msgstr "一次财务回顾，尚未添加记录。"
 
+#: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
+msgid "A recognizable name and logo make your account easy to find."
+msgstr "清晰的名称和标志，让账户更容易辨认。"
+
 #: src/components/review-journal.tsx
 msgid "A record of what you reviewed, and what was happening in your life."
 msgstr "记录每次财务回顾，也记录当时的生活。"
@@ -199,6 +203,10 @@ msgstr "账户数据已刷新。"
 msgid "Account Detail"
 msgstr "账户详情"
 
+#: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
+msgid "Account details"
+msgstr "账户详情"
+
 #: src/routes/_user/household/$householdId/accounts/-components/net-worth-chart-layout.tsx
 msgid "Account history"
 msgstr "账户历史"
@@ -206,6 +214,10 @@ msgstr "账户历史"
 #: src/routes/_user/household/$householdId/accounts/-components/net-worth-chart-layout.tsx
 msgid "Account history series"
 msgstr "账户历史数据系列"
+
+#: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
+msgid "Account name"
+msgstr "账户名称"
 
 #: src/routes/_user/household/$householdId/accounts/-components/edit-account.tsx
 #: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
@@ -231,6 +243,7 @@ msgid "Account settings"
 msgstr "账户设置"
 
 #: src/routes/_user/household/$householdId/accounts/-components/account-type-picker.tsx
+#: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
 msgid "Account type"
 msgstr "账户类型"
 
@@ -454,13 +467,13 @@ msgstr "每股平均成本"
 msgid "Back"
 msgstr "返回"
 
-#: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
-msgid "Balance"
-msgstr "余额"
-
 #: src/routes/index.tsx
 msgid "Bring accounts, investments, and currencies into the same view. Follow your balances and understand how your money moves."
 msgstr "将账户、投资和不同币种汇于一处。掌握余额变化，看清资金流向。"
+
+#: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
+msgid "Bring an account into your household. Start with its details and current balance."
+msgstr "将账户添加到家庭，先填写账户详情和当前余额。"
 
 #: src/routes/login.index.tsx
 msgid "Bring your accounts together."
@@ -633,6 +646,10 @@ msgstr "选择分类"
 msgid "Choose a category."
 msgstr "请选择分类。"
 
+#: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
+msgid "Choose a type"
+msgstr "选择类型"
+
 #: src/routes/_user/household/$householdId/transactions/-components/investment-start.tsx
 msgid "Choose an account"
 msgstr "选择账户"
@@ -644,6 +661,10 @@ msgstr "选择投资"
 #: src/components/date-period-filter.tsx
 msgid "Choose date view"
 msgstr "选择日期视图"
+
+#: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
+msgid "Choose how this account contributes to your finances."
+msgstr "选择此账户在财务中的类别。"
 
 #: src/components/merchant-picker.tsx
 msgid "Choose merchant"
@@ -755,12 +776,15 @@ msgstr "无法更新日期，请重试。"
 msgid "Count"
 msgstr "笔数"
 
-#: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
 #: src/routes/_user/household/$householdId/categories/-components/new-category.tsx
 #: src/routes/_user/household/$householdId/investments/-components/new-investment.tsx
 #: src/routes/_user/household/$householdId/subscriptions/-components/new-subscription.tsx
 msgid "Create"
 msgstr "创建"
+
+#: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
+msgid "Create account"
+msgstr "创建账户"
 
 #: src/routes/_user/household/new.tsx
 msgid "Create demo"
@@ -1065,6 +1089,10 @@ msgstr "输入{0}"
 msgid "Enter a currency pair, such as BTC-CAD or ETH-USD, to look up its price."
 msgstr "输入货币对（如 BTC-CAD 或 ETH-USD）以查询价格。"
 
+#: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
+msgid "Enter a domain or website URL to preview its logo."
+msgstr "输入域名或网站链接，即可预览标志。"
+
 #: src/routes/_user/household/$householdId/merchants/-components/merchant-editor.tsx
 msgid "Enter a merchant name between 1 and 120 characters."
 msgstr "请输入 1 至 120 个字符的商户名称。"
@@ -1076,6 +1104,14 @@ msgstr "输入雅虎财经代码以查询价格。"
 #: src/routes/_user/household/$householdId/settings/-components/general-settings.tsx
 msgid "Enter household name to confirm"
 msgstr "输入家庭名称以确认"
+
+#: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
+msgid "Enter the amount you owe. It will be recorded as a liability."
+msgstr "输入您所欠的金额，系统会将其记为负债。"
+
+#: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
+msgid "Enter the balance today. Your transactions will build from here."
+msgstr "输入今天的余额，后续交易将以此为起点。"
 
 #: src/routes/_user/household/$householdId/transactions/-components/edit-transaction-entry-dialog.tsx
 msgid "Entry updated successfully!"
@@ -1321,6 +1357,14 @@ msgstr "收入已创建！"
 msgid "Insights"
 msgstr "洞察"
 
+#: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
+msgid "Institution logo preview"
+msgstr "金融机构标志预览"
+
+#: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
+msgid "Institution website"
+msgstr "金融机构网站"
+
 #: src/routes/_user/household/$householdId/subscriptions/-components/edit-subscription.tsx
 #: src/routes/_user/household/$householdId/subscriptions/-components/new-subscription.tsx
 msgid "Interval"
@@ -1555,7 +1599,6 @@ msgstr "退出登录"
 msgid "Log with intention."
 msgstr "用心记下每一笔。"
 
-#: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
 #: src/routes/_user/household/$householdId/subscriptions/-components/edit-subscription.tsx
 #: src/routes/_user/household/$householdId/subscriptions/-components/new-subscription.tsx
 msgid "Logo domain (optional)"
@@ -1747,7 +1790,6 @@ msgid "My Household"
 msgstr "我的家庭"
 
 #: src/routes/_user/household/$householdId/accounts/-components/edit-account.tsx
-#: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
 #: src/routes/_user/household/$householdId/categories/-components/edit-category.tsx
 #: src/routes/_user/household/$householdId/categories/-components/new-category.tsx
 #: src/routes/_user/household/$householdId/investments/-components/new-investment.tsx
@@ -1793,8 +1835,11 @@ msgstr "新建"
 msgid "New {0}"
 msgstr "新建{0}"
 
-#: src/components/command-menu-dialog.tsx
 #: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
+msgid "New account"
+msgstr "新建账户"
+
+#: src/components/command-menu-dialog.tsx
 msgid "New Account"
 msgstr "新建账户"
 
@@ -1987,6 +2032,10 @@ msgstr "在 GitHub 查看开源代码"
 msgid "OPEN SOURCE. OPEN POSSIBILITIES."
 msgstr "开放源代码，更多可能。"
 
+#: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
+msgid "Opening balance"
+msgstr "期初余额"
+
 #: src/components/transaction-composer/composer.tsx
 #: src/components/transaction-options.tsx
 msgid "Options"
@@ -2053,7 +2102,6 @@ msgstr "电话式"
 msgid "Please check the transaction details."
 msgstr "请检查交易详情。"
 
-#: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
 #: src/routes/_user/household/$householdId/investments/-components/new-investment.tsx
 #: src/routes/_user/household/$householdId/subscriptions/-components/edit-subscription.tsx
 #: src/routes/_user/household/$householdId/subscriptions/-components/new-subscription.tsx
@@ -2429,6 +2477,10 @@ msgstr "请先选择转出账户"
 #: src/routes/_user/household/$householdId/investments/-components/new-investment.tsx
 msgid "Select a type"
 msgstr "选择类型"
+
+#: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
+msgid "Select a valid currency"
+msgstr "请选择有效的货币"
 
 #: src/routes/_user/household/$householdId/investments/-components/new-investment.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/edit-investment-lot-dialog.tsx
@@ -2877,7 +2929,6 @@ msgstr "先用示例数据体验一下。"
 msgid "Tuesday"
 msgstr "星期二"
 
-#: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
 #: src/routes/_user/household/$householdId/categories/-components/new-category.tsx
 #: src/routes/_user/household/$householdId/investments/-components/new-investment.tsx
 msgid "Type"

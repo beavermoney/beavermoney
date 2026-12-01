@@ -2,9 +2,13 @@ import { useLingui } from '@lingui/react/macro'
 import { Trans } from '@lingui/react/macro'
 import { FormError } from '@/components/form-error'
 import { SearchSelect } from '@/components/search-select'
-import { AccountAvatar } from '@/components/account-avatar'
+import { useState } from 'react'
+import { Icon } from '@astryxdesign/core/Icon'
+import { LandmarkIcon } from 'lucide-react'
 import { Button } from '@astryxdesign/core/Button'
-import { Card } from '@astryxdesign/core/Card'
+import { Section } from '@astryxdesign/core/Section'
+import { Text } from '@astryxdesign/core/Text'
+import { Grid } from '@astryxdesign/core/Grid'
 import { FormLayout } from '@astryxdesign/core/FormLayout'
 import { Heading } from '@astryxdesign/core/Heading'
 import { Stack } from '@astryxdesign/core/Stack'
@@ -37,6 +41,7 @@ import { OwnerSelect } from '../../-components/owner-select'
 
 import { useDisplayCurrency } from '@/hooks/use-display-currency'
 import { SUPPORTED_CURRENCIES } from '@/lib/currencies'
+import { getLogoDomainURL, normalizeLogoDomain } from '@/lib/logo'
 import { AccountTypePicker } from './account-type-picker'
 
 const newAccountMutation = graphql`
@@ -60,7 +65,12 @@ export function NewAccount() {
       .min(1, t`Account name must be at least 1 character.`)
       .max(32, t`Account name must be at most 32 characters.`),
     icon: z.string(),
-    currencyCode: z.string(),
+    currencyCode: z
+      .string()
+      .refine(
+        (code) => SUPPORTED_CURRENCIES.some((c) => c.code === code),
+        t`Select a valid currency`,
+      ),
     type: z.literal([
       'liquidity',
       'investment',
@@ -124,7 +134,7 @@ export function NewAccount() {
               category: (formData.category || null) as AccountCategory | null,
               householdCurrencyID: currencyID,
               balance: balance.toString(),
-              icon: formData.icon || null,
+              icon: normalizeLogoDomain(formData.icon) || null,
               userID: formData.ownerUserID,
             },
           },
@@ -164,36 +174,47 @@ export function NewAccount() {
   })
 
   const currencyCode = useStore(form.store, (state) => {
-    return state.values.currencyCode ?? displayCurrencyCode
+    return state.values.currencyCode || displayCurrencyCode
   })
-
-  const ownerUserID = useStore(form.store, (state) => state.values.ownerUserID)
-  const accountName = useStore(form.store, (state) => state.values.name)
-  const accountOwner =
-    ownerOptions.find((owner) => owner.id === ownerUserID) ?? user
 
   const accountType = useStore(form.store, (state) => state.values.type)
   const showCategory = ACCOUNT_CATEGORY_APPLICABLE_TYPES.has(accountType)
 
   return (
-    <Card>
-      <Stack direction="vertical" gap={6}>
-        <Stack direction="vertical" gap={2} as="header">
-          <Heading level={2}>
-            <Trans>New Account</Trans>
-          </Heading>
-        </Stack>
-        <Stack direction="vertical" gap={4}>
-          <Stack
-            as="form"
-            direction="vertical"
-            gap={6}
-            id="new-account-form"
-            onSubmit={(e) => {
-              e.preventDefault()
-              form.handleSubmit()
-            }}
-          >
+    <Stack direction="vertical" gap={6}>
+      <Stack direction="vertical" gap={2} as="header">
+        <Heading level={1}>
+          <Trans>New account</Trans>
+        </Heading>
+        <Text color="secondary">
+          <Trans>
+            Bring an account into your household. Start with its details and
+            current balance.
+          </Trans>
+        </Text>
+      </Stack>
+      <Stack
+        as="form"
+        direction="vertical"
+        gap={0}
+        id="new-account-form"
+        onSubmit={(event) => {
+          event.preventDefault()
+          form.handleSubmit()
+        }}
+      >
+        <Section padding={6} paddingInline={4}>
+          <Stack gap={5}>
+            <Stack gap={1}>
+              <Heading level={2}>
+                <Trans>Account details</Trans>
+              </Heading>
+              <Text type="supporting">
+                <Trans>
+                  A recognizable name and logo make your account easy to find.
+                </Trans>
+              </Text>
+            </Stack>
             <FormLayout>
               <form.Field
                 name="name"
@@ -213,7 +234,8 @@ export function NewAccount() {
                         aria-invalid={isInvalid}
                         placeholder="Wealthsimple Chequing"
                         autoComplete="off"
-                        label={t`Name`}
+                        label={t`Account name`}
+                        width="100%"
 
                         value={String(field.state.value ?? '')}
                         onChange={(_value, event) =>
@@ -221,6 +243,50 @@ export function NewAccount() {
                         }
                         htmlName={field.name}
                       />
+                      {isInvalid && (
+                        <FormError errors={field.state.meta.errors} />
+                      )}
+                    </Stack>
+                  )
+                }}
+              />
+              <form.Field
+                name="icon"
+                children={(field) => {
+                  const isInvalid =
+                    field.state.meta.isTouched && !field.state.meta.isValid
+                  return (
+                    <Stack
+                      direction="vertical"
+                      gap={2}
+                      data-invalid={isInvalid}
+                    >
+                      <Stack direction="horizontal" gap={3} vAlign="end">
+                        <TextInput
+                          data-1p-ignore
+                          id={field.name}
+                          onBlur={field.handleBlur}
+                          aria-invalid={isInvalid}
+                          placeholder={t`e.g., chase.com`}
+                          autoComplete="off"
+                          label={t`Institution website`}
+                          isOptional
+                          width="100%"
+                          description={t`Enter a domain or website URL to preview its logo.`}
+
+                          value={String(field.state.value ?? '')}
+                          onChange={(_value, event) =>
+                            ((e) => {
+                              field.handleChange(e.target.value)
+                            })(event)
+                          }
+                          htmlName={field.name}
+                        />
+                        <AccountLogoPreview
+                          key={normalizeLogoDomain(field.state.value)}
+                          domain={normalizeLogoDomain(field.state.value)}
+                        />
+                      </Stack>
                       {isInvalid && (
                         <FormError errors={field.state.meta.errors} />
                       )}
@@ -257,47 +323,87 @@ export function NewAccount() {
                   }}
                 />
               )}
+            </FormLayout>
+          </Stack>
+        </Section>
+        <Section padding={6} paddingInline={4} dividers={['top']}>
+          <Stack gap={5}>
+            <Stack gap={1}>
+              <Heading level={2}>
+                <Trans>Account type</Trans>
+              </Heading>
+              <Text type="supporting">
+                <Trans>
+                  Choose how this account contributes to your finances.
+                </Trans>
+              </Text>
+            </Stack>
+            <form.Field
+              name="type"
+              children={(field) => {
+                const isInvalid =
+                  field.state.meta.isTouched && !field.state.meta.isValid
+                const labelId = `${field.name}-label`
+                const errorId = `${field.name}-error`
+                return (
+                  <fieldset data-invalid={isInvalid}>
+                    <legend id={labelId} className="sr-only">
+                      <Trans>Choose a type</Trans>
+                    </legend>
+                    <AccountTypePicker
+                      value={field.state.value}
+                      onValueChange={field.handleChange}
+                      onBlur={field.handleBlur}
+                      labelledBy={labelId}
+                      describedBy={isInvalid ? errorId : undefined}
+                      invalid={isInvalid}
+                    />
+                    {isInvalid && (
+                      <FormError
+                        id={errorId}
+                        errors={field.state.meta.errors}
+                      />
+                    )}
+                  </fieldset>
+                )
+              }}
+            />
+            {showCategory && (
               <form.Field
-                name="icon"
+                name="category"
                 children={(field) => {
                   const isInvalid =
                     field.state.meta.isTouched && !field.state.meta.isValid
+                  const selectedItem =
+                    ACCOUNT_CATEGORY_OPTIONS.find(
+                      (o) => o.value === field.state.value,
+                    ) ?? null
                   return (
                     <Stack
                       direction="vertical"
                       gap={2}
                       data-invalid={isInvalid}
                     >
-                      <Stack direction="horizontal" gap={3} align="center">
-                        <TextInput
-                          data-1p-ignore
-                          id={field.name}
-                          onBlur={field.handleBlur}
-                          aria-invalid={isInvalid}
-                          placeholder={t`e.g., chase.com`}
-                          autoComplete="off"
-                          label={t`Logo domain (optional)`}
-
-                          value={String(field.state.value ?? '')}
-                          onChange={(_value, event) =>
-                            ((e) => {
-                              field.handleChange(e.target.value)
-                            })(event)
-                          }
-                          htmlName={field.name}
-                        />
-                        {field.state.value && (
-                          <Stack direction="horizontal" gap={2} align="center">
-                            <AccountAvatar
-                              account={{
-                                name: accountName,
-                                icon: field.state.value,
-                                user: accountOwner,
-                              }}
-                            />
-                          </Stack>
-                        )}
-                      </Stack>
+                      <SearchSelect
+                        items={ACCOUNT_CATEGORY_OPTIONS}
+                        value={selectedItem}
+                        onChange={(item) =>
+                          field.handleChange(item?.value ?? '')
+                        }
+                        id={field.name}
+                        placeholder={t`None (Taxable)`}
+                        onBlur={field.handleBlur}
+                        label={t`Category (optional)`}
+                        renderOption={(item: {
+                          value: string
+                          label: string
+                        }) => <Text>{item.label}</Text>}
+                        emptyText={
+                          <>
+                            <Trans>No items found.</Trans>
+                          </>
+                        }
+                      />
                       {isInvalid && (
                         <FormError errors={field.state.meta.errors} />
                       )}
@@ -305,80 +411,22 @@ export function NewAccount() {
                   )
                 }}
               />
-              <form.Field
-                name="type"
-                children={(field) => {
-                  const isInvalid =
-                    field.state.meta.isTouched && !field.state.meta.isValid
-                  const labelId = `${field.name}-label`
-                  const errorId = `${field.name}-error`
-                  return (
-                    <fieldset data-invalid={isInvalid}>
-                      <legend id={labelId}>
-                        <Trans>Type</Trans>
-                      </legend>
-                      <AccountTypePicker
-                        value={field.state.value}
-                        onValueChange={field.handleChange}
-                        onBlur={field.handleBlur}
-                        labelledBy={labelId}
-                        describedBy={isInvalid ? errorId : undefined}
-                        invalid={isInvalid}
-                      />
-                      {isInvalid && (
-                        <FormError
-                          id={errorId}
-                          errors={field.state.meta.errors}
-                        />
-                      )}
-                    </fieldset>
-                  )
-                }}
-              />
-              {showCategory && (
-                <form.Field
-                  name="category"
-                  children={(field) => {
-                    const isInvalid =
-                      field.state.meta.isTouched && !field.state.meta.isValid
-                    const selectedItem =
-                      ACCOUNT_CATEGORY_OPTIONS.find(
-                        (o) => o.value === field.state.value,
-                      ) ?? null
-                    return (
-                      <Stack
-                        direction="vertical"
-                        gap={2}
-                        data-invalid={isInvalid}
-                      >
-                        <SearchSelect
-                          items={ACCOUNT_CATEGORY_OPTIONS}
-                          value={selectedItem}
-                          onChange={(item) =>
-                            field.handleChange(item?.value ?? '')
-                          }
-                          id={field.name}
-                          placeholder={t`None (Taxable)`}
-                          onBlur={field.handleBlur}
-                          label={t`Category (optional)`}
-                          renderOption={(item: {
-                            value: string
-                            label: string
-                          }) => <span>{item.label}</span>}
-                          emptyText={
-                            <>
-                              <Trans>No items found.</Trans>
-                            </>
-                          }
-                        />
-                        {isInvalid && (
-                          <FormError errors={field.state.meta.errors} />
-                        )}
-                      </Stack>
-                    )
-                  }}
-                />
-              )}
+            )}
+          </Stack>
+        </Section>
+        <Section padding={6} paddingInline={4} dividers={['top']}>
+          <Stack gap={5}>
+            <Stack gap={1}>
+              <Heading level={2}>
+                <Trans>Opening balance</Trans>
+              </Heading>
+              <Text type="supporting">
+                {accountType === 'liability'
+                  ? t`Enter the amount you owe. It will be recorded as a liability.`
+                  : t`Enter the balance today. Your transactions will build from here.`}
+              </Text>
+            </Stack>
+            <Grid columns={{ minWidth: 240, max: 2 }} gap={4}>
               <form.Field
                 name="currencyCode"
                 children={(field) => {
@@ -391,16 +439,17 @@ export function NewAccount() {
                       data-invalid={isInvalid}
                     >
                       <SearchSelect
+                        hasClear={false}
                         items={SUPPORTED_CURRENCIES.map((c) => c.code)}
                         value={field.state.value}
                         onChange={(value) => {
-                          field.handleChange(value || '')
+                          if (value) field.handleChange(value)
                         }}
                         id={field.name}
                         placeholder={t`Select a currency`}
                         onBlur={field.handleBlur}
                         label={t`Currency`}
-                        renderOption={(item: string) => <span>{item}</span>}
+                        renderOption={(item: string) => <Text>{item}</Text>}
                         emptyText={
                           <>
                             <Trans>No items found.</Trans>
@@ -426,10 +475,10 @@ export function NewAccount() {
                       data-invalid={isInvalid}
                     >
                       <CurrencyInput
-                        aria-label={t`Balance`}
+                        aria-label={t`Opening balance`}
                         id={field.name}
                         name={field.name}
-                        placeholder={t`Please enter a number`}
+                        placeholder="0.00"
                         onValueChange={(e) => {
                           field.handleChange(e.floatValue!)
                         }}
@@ -448,39 +497,50 @@ export function NewAccount() {
                   )
                 }}
               />
-            </FormLayout>
+            </Grid>
           </Stack>
-        </Stack>
-        <Stack
-          direction="horizontal"
-          gap={3}
-          align="center"
-          wrap="wrap"
-          justify="end"
-          as="footer"
-        >
-          <Stack direction="horizontal" gap={2} wrap="wrap">
+        </Section>
+        <Section padding={6} paddingInline={4} dividers={['top']}>
+          <Stack direction="horizontal" gap={3} justify="end" wrap="wrap">
             <Button
               type="button"
-              onClick={() => form.reset()}
               label={t`Reset`}
-              variant={'secondary'}
-            >
-              <Trans>Reset</Trans>
-            </Button>
+              variant="secondary"
+              isDisabled={isMutationInFlight}
+              onClick={() => form.reset()}
+            />
             <Button
               type="submit"
-              form="new-account-form"
-              label={String(isMutationInFlight ? t`Creating...` : t`Create`)}
-              variant={'primary'}
-
+              label={isMutationInFlight ? t`Creating...` : t`Create account`}
+              variant="primary"
               isDisabled={isMutationInFlight}
-            >
-              {isMutationInFlight ? t`Creating...` : t`Create`}
-            </Button>
+            />
           </Stack>
-        </Stack>
+        </Section>
       </Stack>
-    </Card>
+    </Stack>
+  )
+}
+
+function AccountLogoPreview({ domain }: { domain: string }) {
+  const { t } = useLingui()
+  const [failed, setFailed] = useState(false)
+  return (
+    <Stack
+      className="size-8 shrink-0 overflow-hidden rounded-md"
+      align="center"
+      justify="center"
+    >
+      {domain && !failed ? (
+        <img
+          src={getLogoDomainURL(domain)}
+          alt={t`Institution logo preview`}
+          className="size-full object-contain"
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        <Icon icon={LandmarkIcon} size="md" color="secondary" />
+      )}
+    </Stack>
   )
 }

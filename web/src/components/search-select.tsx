@@ -10,6 +10,7 @@ import { Text } from '@astryxdesign/core/Text'
 import { TextInput } from '@astryxdesign/core/TextInput'
 
 type SearchSelectProps<T> = {
+  hasClear?: boolean
   inline?: boolean
   items: readonly T[]
   value?: T | null
@@ -38,6 +39,7 @@ type SearchSelectProps<T> = {
 // Keep domain objects intact while Astryx owns the searchable selector surface.
 export function SearchSelect<T>({
   inline = false,
+  hasClear = true,
   items,
   value,
   onChange,
@@ -145,7 +147,6 @@ export function SearchSelect<T>({
       {...props}
       label={label}
       htmlName={name}
-      hasClear
       hasSearch={searchable}
       presentation="adaptive"
       disabledMessage={disabledMessage}
@@ -196,8 +197,21 @@ export function SearchSelect<T>({
           ? (renderOption?.(entry.item) ?? entry.label)
           : option.label
       }}
-      value={value == null ? null : key(value)}
-      onChange={(next) => onChange?.(optionText(next ?? '')?.item ?? null)}
+      {...(hasClear
+        ? {
+            hasClear: true as const,
+            value: value == null ? null : key(value),
+            onChange: (next: string | null) =>
+              onChange?.(optionText(next ?? '')?.item ?? null),
+          }
+        : {
+            hasClear: false as const,
+            value: value == null ? '' : key(value),
+            onChange: (next: string) => {
+              const item = optionText(next)?.item
+              if (item != null) onChange?.(item)
+            },
+          })}
       width="100%"
     />
   )
