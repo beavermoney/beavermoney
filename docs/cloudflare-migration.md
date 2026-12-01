@@ -47,7 +47,7 @@ pnpm --dir deploy/cloudflare install --frozen-lockfile
 pnpm --dir deploy/cloudflare check
 pnpm --dir deploy/cloudflare test
 WRANGLER_SEND_METRICS=false pnpm --dir deploy/cloudflare dry-run
-docker build --platform linux/amd64 -t beavermoney-cloudflare:prep .
+docker build --platform linux/amd64 -t corgimoney-cloudflare:prep .
 ```
 
 The local shell may export a stale GOROOT; `env -u GOROOT go test ...` uses the
@@ -81,7 +81,7 @@ container networking, Google OAuth, or PlanetScale permissions.
    ```sh
    go run ./cmd/migrate
    # Or use the image, passing the existing environment variable without its value:
-   docker run --rm --env POSTGRES_URL --entrypoint /app/migrate beavermoney-cloudflare:prep
+   docker run --rm --env POSTGRES_URL --entrypoint /app/migrate corgimoney-cloudflare:prep
    ```
 
    Use a direct connection for migration advisory locks, not a transaction pooler.
