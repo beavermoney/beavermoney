@@ -64,8 +64,8 @@ After installing mise and activating it in your shell, follow these steps:
 
    ```bash
    # From project root
-   cp .env.example .env
-   cp web/.env.example web/.env
+   cp apps/api/.env.example apps/api/.env
+   cp apps/web/.env.example apps/web/.env
    ```
 
 3. **Generate secrets** (SESSION_SECRET and JWT_SECRET in .env):
@@ -108,7 +108,7 @@ After installing mise and activating it in your shell, follow these steps:
 The Go server automatically:
 
 - Drops and recreates the database schema on startup (development only)
-- Applies all migrations from `ent/migrate/migrations`
+- Applies all migrations from `apps/api/ent/migrate/migrations`
 - Seeds the database with test data
 
 You don't need to run atlas migrations manually.

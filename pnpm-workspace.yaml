@@ -1,0 +1,11 @@
+packages:
+  - 'apps/web'
+  - 'apps/marketing'
+
+allowBuilds:
+  esbuild: true
+  msw: false
+
+# TanStack devtools pins Solid 1.9.10, which pins a vulnerable serializer.
+overrides:
+  'seroval@<=1.5.2': ^1.6.4

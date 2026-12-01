@@ -1,6 +1,0 @@
-{
-  "src": "./src",
-  "schema": "../relay.graphql",
-  "language": "typescript",
-  "eagerEsModules": true
-}

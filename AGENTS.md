@@ -16,29 +16,14 @@ Use Astryx's default neutral theme and native component conventions. See [DESIGN
 
 ```
 corgimoney/
-├── cmd/server/           # Go HTTP server entry point (Chi router, JWT auth, OAuth)
-│   ├── auth/             # Goth OAuth (Google), JWT middleware, household context
-│   ├── config/           # Env-based config loader
-│   └── database/         # PostgreSQL connection + Ent migrations
-├── ent/                  # Ent ORM (mostly generated)
-│   ├── schema/           # MANUAL: 7 schema files defining 16 entity types + 1 mixin
-│   └── rules/            # MANUAL: privacy rules (FilterMember/Admin/Owner/...)
-├── gql/                  # GraphQL resolvers + schema (see gql/AGENTS.md)
-├── internal/             # Go internal packages
-│   ├── contextkeys/      # Request context keys (UserID, HouseholdID, DisplayCurrencyID, PrivacyBypass)
-│   ├── currencies/       # Currency list + validation
-│   ├── frankfurter/      # FX rates client (OpenAPI-generated)
-│   ├── gqlutil/          # GraphQL helpers
-│   ├── market/           # Stock/crypto quotes (EODHD + Yahoo fallback)
-│   └── seed/             # Demo data seeding (dev only)
-├── scripts/              # merge-graphql.js (combines gql/*.graphql → relay.graphql)
-├── docs/                 # development.md, database-triggers.md
-├── .github/workflows/    # CI: frontend tests/checks + server (golangci-lint, build)
-├── web/                  # React frontend (see web/AGENTS.md)
-├── relay.graphql         # Merged GraphQL schema (auto-generated, don't edit)
-├── generate.go           # `go generate` entry: runs ent codegen + gqlgen
-├── gqlgen.yml            # gqlgen config: schema sources, resolver layout, type bindings
-├── justfile              # Task runner commands
+├── apps/api/             # Go module: cmd, internal, ent, gql, migrations
+├── apps/web/             # React + Vite + Relay application
+├── apps/marketing/       # Standalone React + Vite marketing site
+├── assets/brand/         # Shared canonical brand artwork
+├── contracts/graphql/   # Generated merged API schema
+├── scripts/              # Cross-app codegen and local development
+├── pnpm-workspace.yaml   # One TypeScript workspace and lockfile
+├── justfile              # Cross-language commands
 └── docker-compose.dev.yml
 ```
 
@@ -46,16 +31,16 @@ corgimoney/
 
 | Task                       | Location                                             | Notes                                           |
 | -------------------------- | ---------------------------------------------------- | ----------------------------------------------- |
-| Add entity/field           | `ent/schema/*.go`                                    | Run `just codegen` after                        |
-| Add GraphQL query/mutation | `gql/query.graphql` or `gql/mutation.graphql`        | Run `just codegen` then `just relay`            |
-| Write resolver logic       | `gql/*_resolvers.go`                                 | See `gql/AGENTS.md`                             |
-| Add frontend route         | `web/src/routes/`                                    | TanStack Router file-based routing              |
-| Add frontend component     | Route: `-components/`, Shared: `web/src/components/` | See `web/AGENTS.md`                             |
-| Add custom hook            | `web/src/hooks/`                                     | Context+Relay fragment pattern                  |
-| Add utility                | `web/src/lib/`                                       | Direct imports, no barrel files (except relay/) |
-| Modify auth flow           | `cmd/server/auth/` + `cmd/server/main.go`            | JWT + Goth OAuth                                |
+| Add entity/field           | `apps/api/ent/schema/*.go`                                    | Run `just codegen` after                        |
+| Add GraphQL query/mutation | `apps/api/gql/query.graphql` or `apps/api/gql/mutation.graphql`        | Run `just codegen` then `just relay`            |
+| Write resolver logic       | `apps/api/gql/*_resolvers.go`                                 | See `apps/api/gql/AGENTS.md`                             |
+| Add frontend route         | `apps/web/src/routes/`                                    | TanStack Router file-based routing              |
+| Add frontend component     | Route: `-components/`, Shared: `apps/web/src/components/` | See `apps/web/AGENTS.md`                             |
+| Add custom hook            | `apps/web/src/hooks/`                                     | Context+Relay fragment pattern                  |
+| Add utility                | `apps/web/src/lib/`                                       | Direct imports, no barrel files (except relay/) |
+| Modify auth flow           | `apps/api/cmd/server/auth/` + `apps/api/cmd/server/main.go`            | JWT + Goth OAuth                                |
 | Database migration         | `just migrate <name>` then `just migrate-hash`       | Atlas-managed                                   |
-| Environment vars           | `.env` (backend), `web/.env` (frontend)              | See `.env.example` files                        |
+| Environment vars           | `.env` (backend), `apps/web/.env` (frontend)              | See `.env.example` files                        |
 
 ## ENTITIES (ent/schema/)
 
@@ -69,7 +54,7 @@ corgimoney/
 | RecurringSubscription | name, interval, cost, active             | Household, User, Currency                                              |
 | Snapshot              | note                                     | Entries (balance by type), Rates (FX at snapshot time)                 |
 
-Privacy rules (`ent/rules/privacy.go`) enforce access control: `FilterByHousehold`, `FilterMemberHousehold`, `FilterAdminHousehold`, `FilterOwner`, `FilterMe`, `FilterMeOrCoMember`, `FilterAdminOfTargetHousehold`, `BlockDemoHouseholdMutation`, `AllowPrivacyBypass`. Beyond the 7 top-level entities above, `ent/schema/` also defines junction/value types: `UserKey`, `UserHousehold`, `HouseholdCurrency`, `HouseholdRate`, `TransactionCategory`, `TransactionEntry`, `InvestmentLot`, `SnapshotEntry`, `SnapshotRate`.
+Privacy rules (`apps/api/ent/rules/privacy.go`) enforce access control: `FilterByHousehold`, `FilterMemberHousehold`, `FilterAdminHousehold`, `FilterOwner`, `FilterMe`, `FilterMeOrCoMember`, `FilterAdminOfTargetHousehold`, `BlockDemoHouseholdMutation`, `AllowPrivacyBypass`. Beyond the 7 top-level entities above, `apps/api/ent/schema/` also defines junction/value types: `UserKey`, `UserHousehold`, `HouseholdCurrency`, `HouseholdRate`, `TransactionCategory`, `TransactionEntry`, `InvestmentLot`, `SnapshotEntry`, `SnapshotRate`.
 
 ## CONVENTIONS
 
@@ -77,7 +62,7 @@ Privacy rules (`ent/rules/privacy.go`) enforce access control: `FilterByHousehol
 - **Single quotes** for strings
 - **Trailing commas** everywhere
 - **Unused vars** must be prefixed with `_`
-- **Path alias**: `@/` maps to `web/src/`
+- **Path alias**: `@/` maps to `apps/web/src/`
 - **Icons**: Lucide (`lucide-react`)
 - **UI components**: Astryx with the default neutral theme
 - **Data fetching**: Relay only (no REST, no Apollo, no TanStack Query)
@@ -85,7 +70,7 @@ Privacy rules (`ent/rules/privacy.go`) enforce access control: `FilterByHousehol
 - **Decimal fields**: PostgreSQL `numeric(36,18)` for money
 - **GraphQL IDs**: `IntID` (Go int, not string)
 - **Auth headers**: `Authorization: Bearer <jwt>`, `X-Household-ID`, `X-Display-Currency-ID`
-- **Generated code**: Never edit files in `__generated__/`, `ent/*.go` (except `ent/schema/`), `gql/generated.go`, `gql/ent.graphql`, `relay.graphql`, `routeTree.gen.ts`
+- **Generated code**: Never edit files in `__generated__/`, `apps/api/ent/*.go` (except `apps/api/ent/schema/`), `apps/api/gql/generated.go`, `apps/api/gql/ent.graphql`, `contracts/graphql/schema.graphql`, `routeTree.gen.ts`
 
 ## ANTI-PATTERNS (THIS PROJECT)
 
@@ -104,7 +89,7 @@ ent/schema/*.go
     → ent/*.go (ORM)
     → gql/ent.graphql (auto-generated schema)
       → scripts/merge-graphql.js
-        → relay.graphql (merged schema)
+        → contracts/graphql/schema.graphql (merged schema)
           → relay-compiler
             → **/__generated__/*.graphql.ts (Relay artifacts)
 ```
@@ -179,16 +164,23 @@ ports 3000 or 5173, and do not start a second app process outside `just worktree
 ## NOTES
 
 - Server runs migrations + seeds demo data on startup in dev mode (`!cfg.IsProd`)
-- `relay.graphql` is auto-merged from `gql/*.graphql` files via `scripts/merge-graphql.js` — never edit directly
+- `contracts/graphql/schema.graphql` is auto-merged from `apps/api/gql/*.graphql` files via `scripts/merge-graphql.js` — never edit directly
 - React Compiler (`babel-plugin-react-compiler`) is enabled — manual `memo()`/`useMemo()` rarely needed
-- Frontend uses `ky` HTTP client (not `fetch`) inside `web/src/environment.ts` for the GraphQL transport. App code never calls `ky` or `fetch` directly — Relay only.
+- Frontend uses `ky` HTTP client (not `fetch`) inside `apps/web/src/environment.ts` for the GraphQL transport. App code never calls `ky` or `fetch` directly — Relay only.
 - Data invalidation: Relay `useSubscribeToInvalidationState` + `invalidateRecord()` on the household record (no GraphQL subscriptions, no WebSocket)
 - Observability: Sentry (BE + FE) + OpenTelemetry tracing on the GraphQL handler (`gqlgen-opentelemetry` + Sentry OTel span processor). `SENTRY_DSN` / `VITE_SENTRY_DSN` env vars.
 - Rate limiting: `httprate.LimitByIP(100, time.Minute)` on all routes (Chi middleware)
-- Market data: EODHD provider when `EODHD_API_KEY` is set, otherwise Yahoo Finance fallback (see `internal/market`)
+- Market data: EODHD provider when `EODHD_API_KEY` is set, otherwise Yahoo Finance fallback (see `apps/api/internal/market`)
 - Dev login shortcut: `/auth/local/callback` issues a JWT for `joey@corgimoney.com` when `!cfg.IsProd` (uses `PrivacyBypass` context)
-- Tests: 3 Go test files in `gql/` (member mutations, aggregations, view-user resolvers) + `ent/rules/privacy_test.go`. Frontend: Vitest configured, minimal coverage today (`web/src/lib/date-range.test.ts`).
+- Tests: 3 Go test files in `apps/api/gql/` (member mutations, aggregations, view-user resolvers) + `apps/api/ent/rules/privacy_test.go`. Frontend: Vitest configured, minimal coverage today (`apps/web/src/lib/date-range.test.ts`).
 - CI (`.github/workflows/ci.yml`): frontend Vitest + Prettier + ESLint + TSC + Vite build, server `golangci-lint v2.11.4` + `go mod tidy` + `go build ./...`
 - Not implemented (by design today): GraphQL subscriptions, WebSocket/SSE push, background job queue, cron jobs, feature flags, A/B tests
-- `web/src/components/ui/icons-data.ts` is 17k lines of icon metadata — expected, not a bug
+- `apps/web/src/components/ui/icons-data.ts` is 17k lines of icon metadata — expected, not a bug
 - Migration generation requires `MIGRATION_DATABASE_URL` pointing at a dedicated disposable PostgreSQL database. Never use the application database for Atlas replay.
+
+## Monorepo operations
+
+Run Go commands from `apps/api`. Run `pnpm install` at the repository root.
+`just generate` runs backend codegen, schema merging, and Relay in order.
+Deployment configurations live with each app. Read `docs/monorepo.md` before
+changing Railway settings or deploying this migration. Native iOS is future work.

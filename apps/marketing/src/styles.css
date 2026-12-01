@@ -1,0 +1,28 @@
+/* App-wide bootstrap only: cascade order, dependency resets/themes, shared
+   financial color tokens, and document defaults. Component styles are imported
+   by their owners; do not add feature selectors here. */
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+@import './fonts.css';
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import '@astryxdesign/core/reset.css';
+@import '@astryxdesign/core/astryx.css';
+@import '@astryxdesign/theme-neutral/theme.css';
+@import '@astryxdesign/core/tailwind-theme.css';
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@layer base {
+  html,
+  body,
+  #app {
+    min-height: 100%;
+  }
+  body {
+    background: var(--color-background-body);
+    color: var(--color-text-primary);
+    font-family: var(--font-family-body);
+  }
+  * {
+    border-color: var(--color-border);
+  }
+}

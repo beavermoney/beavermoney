@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ./web
+        working-directory: ./apps/web
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: "24"
           cache: "pnpm"
-          cache-dependency-path: web/pnpm-lock.yaml
+          cache-dependency-path: pnpm-lock.yaml
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -38,7 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ./web
+        working-directory: ./apps/web
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -51,7 +51,7 @@ jobs:
         with:
           node-version: "24"
           cache: "pnpm"
-          cache-dependency-path: web/pnpm-lock.yaml
+          cache-dependency-path: pnpm-lock.yaml
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -69,6 +69,9 @@ jobs:
         run: pnpm build
 
   server-checks:
+    defaults:
+      run:
+        working-directory: apps/api
     name: Server Checks
     runs-on: ubuntu-latest
     steps:
@@ -78,13 +81,14 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v6
         with:
-          go-version-file: "go.mod"
-          cache-dependency-path: go.sum
+          go-version-file: "apps/api/go.mod"
+          cache-dependency-path: apps/api/go.sum
 
       - name: Run golangci-lint check
         uses: golangci/golangci-lint-action@v9
         with:
           version: v2.11.4
+          working-directory: apps/api
 
       - name: Tidy Go modules
         run: go mod tidy && git diff --exit-code go.mod go.sum
@@ -93,6 +97,9 @@ jobs:
         run: go build -v ./...
 
   server-tests:
+    defaults:
+      run:
+        working-directory: apps/api
     name: Server Tests
     runs-on: ubuntu-latest
     services:
@@ -118,8 +125,8 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v6
         with:
-          go-version-file: "go.mod"
-          cache-dependency-path: go.sum
+          go-version-file: "apps/api/go.mod"
+          cache-dependency-path: apps/api/go.sum
 
       - name: Install PostgreSQL client
         run: sudo apt-get update && sudo apt-get install -y postgresql-client
@@ -132,3 +139,29 @@ jobs:
 
       - name: Run Go tests including PostgreSQL snapshot regressions
         run: go test -race -count=1 ./...
+
+  marketing-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter corgimoney-marketing typecheck
+      - run: pnpm build:marketing
+
+  graphql-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm schema && pnpm relay
+      - run: git diff --exit-code -- contracts/graphql apps/web/src
