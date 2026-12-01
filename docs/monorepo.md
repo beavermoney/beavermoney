@@ -40,8 +40,11 @@ Web additionally watches `/contracts/**`. CI checks all apps on every PR/push.
 Changes to these Railway service settings must be applied through Railway;
 Dockerfile and Caddyfile edits take effect through GitHub auto-deploy.
 
-Web builds with `VITE_SERVER_URL=/api`. Runtime `API_UPSTREAM` and `AUTH_ORIGIN`
-are `https://api.corgimoney.com`. Caddy strips `/api` for backend requests;
+Web builds with `VITE_SERVER_URL=/api`. Runtime `API_UPSTREAM` is
+`http://server.railway.internal:8080`; `AUTH_ORIGIN` is `https://api.corgimoney.com`.
+The upstream uses Railway's encrypted private network: sending these requests
+through the public Cloudflare hostname can trigger a 403 before reaching Go.
+Caddy strips `/api` for backend requests;
 `/api/auth/*` redirects to the existing API host so OAuth's temporary state
 cookie and registered callback stay on the same host. The backend's `WEB_URL`
 is `https://app.corgimoney.com`. Google callback configuration is retained.

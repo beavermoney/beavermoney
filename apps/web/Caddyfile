@@ -34,7 +34,8 @@
 	}
 
 	handle_path /api/* {
-		reverse_proxy {$API_UPSTREAM:https://api.corgimoney.com} {
+		# Keep service-to-service requests inside Railway's private network.
+		reverse_proxy {$API_UPSTREAM:http://server.railway.internal:8080} {
 			header_up Host {upstream_hostport}
 		}
 	}
