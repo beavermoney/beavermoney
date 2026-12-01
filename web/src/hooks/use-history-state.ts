@@ -3,7 +3,7 @@ import { getHistoryViewKey } from '@/lib/history-view-key'
 import { useCallback, useSyncExternalStore, type SetStateAction } from 'react'
 import { useRouterState } from '@tanstack/react-router'
 
-const storageKey = 'beaver-history-view-state-v1'
+const storageKey = 'corgi-history-view-state-v1'
 type Entry = Record<string, unknown>
 const entries = new Map<string, Entry>()
 const listeners = new Set<() => void>()

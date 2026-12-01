@@ -1,14 +1,17 @@
+import { migrateBrandStorage } from './migrate-brand-storage'
+
 type ApplicationModule = {
   mountApp: (onCommit: () => void) => void | Promise<void>
 }
 
 export async function startApplication(load: () => Promise<ApplicationModule>) {
+  migrateBrandStorage()
   const startup = document.getElementById('app-startup')
   const status = document.getElementById('app-startup-status')
   const retry = document.getElementById('app-startup-retry')
   let chinese = false
   try {
-    const language = localStorage.getItem('beaver-language')
+    const language = localStorage.getItem('corgi-language')
     chinese =
       language === 'zh-CN' ||
       (!language && /^zh(?:$|-CN|-SG|-Hans)/i.test(navigator.language))

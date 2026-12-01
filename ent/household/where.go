@@ -5,7 +5,7 @@ package household
 import (
 	"time"
 
-	"beavermoney.app/ent/predicate"
+	"corgimoney.com/ent/predicate"
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
 )

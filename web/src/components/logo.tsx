@@ -11,7 +11,7 @@ export function Logo({ size = 100, className = '' }: LogoProps) {
       className={className}
       alt=""
 
-      src="/assets/logo.png"
+      src="/assets/corgi-transparent.png"
     />
   )
 }

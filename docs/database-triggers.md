@@ -1,10 +1,10 @@
 # Database Triggers
 
-This document describes the PostgreSQL triggers that automatically maintain derived/aggregate fields in the Beaver Money database.
+This document describes the PostgreSQL triggers that automatically maintain derived/aggregate fields in the Corgi Money database.
 
 ## Overview
 
-Beaver Money uses database triggers to maintain data consistency and avoid the need for manual balance/value calculations in application code. The trigger system maintains:
+Corgi Money uses database triggers to maintain data consistency and avoid the need for manual balance/value calculations in application code. The trigger system maintains:
 
 - **Account balances**: Cash portion from transaction entries
 - **Account values**: Total value including cash + investments

@@ -1,9 +1,9 @@
 package schema
 
 import (
-	"beavermoney.app/ent/privacy"
-	"beavermoney.app/ent/rules"
-	beavermoney_mixin "beavermoney.app/ent/schema/mixin"
+	"corgimoney.com/ent/privacy"
+	"corgimoney.com/ent/rules"
+	corgimoney_mixin "corgimoney.com/ent/schema/mixin"
 	"entgo.io/contrib/entgql"
 	"entgo.io/ent"
 	"entgo.io/ent/dialect"
@@ -233,7 +233,7 @@ func (HouseholdCurrency) Annotations() []schema.Annotation {
 
 func (HouseholdCurrency) Mixin() []ent.Mixin {
 	return []ent.Mixin{
-		beavermoney_mixin.HouseholdMixin{},
+		corgimoney_mixin.HouseholdMixin{},
 		mixin.AnnotateFields(mixin.Time{},
 			entgql.Skip(
 				entgql.SkipMutationCreateInput,
@@ -335,7 +335,7 @@ func (HouseholdRate) Annotations() []schema.Annotation {
 
 func (HouseholdRate) Mixin() []ent.Mixin {
 	return []ent.Mixin{
-		beavermoney_mixin.HouseholdMixin{},
+		corgimoney_mixin.HouseholdMixin{},
 		mixin.AnnotateFields(mixin.Time{},
 			entgql.Skip(
 				entgql.SkipMutationCreateInput,

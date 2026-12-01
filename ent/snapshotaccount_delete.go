@@ -5,8 +5,8 @@ package ent
 import (
 	"context"
 
-	"beavermoney.app/ent/predicate"
-	"beavermoney.app/ent/snapshotaccount"
+	"corgimoney.com/ent/predicate"
+	"corgimoney.com/ent/snapshotaccount"
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"

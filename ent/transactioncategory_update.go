@@ -8,9 +8,9 @@ import (
 	"fmt"
 	"time"
 
-	"beavermoney.app/ent/predicate"
-	"beavermoney.app/ent/transaction"
-	"beavermoney.app/ent/transactioncategory"
+	"corgimoney.com/ent/predicate"
+	"corgimoney.com/ent/transaction"
+	"corgimoney.com/ent/transactioncategory"
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
 	"entgo.io/ent/schema/field"

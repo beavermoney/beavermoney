@@ -5,10 +5,10 @@ import (
 	"net/http"
 	"strconv"
 
-	"beavermoney.app/ent"
-	"beavermoney.app/ent/householdcurrency"
-	"beavermoney.app/ent/userhousehold"
-	"beavermoney.app/internal/contextkeys"
+	"corgimoney.com/ent"
+	"corgimoney.com/ent/householdcurrency"
+	"corgimoney.com/ent/userhousehold"
+	"corgimoney.com/internal/contextkeys"
 	"github.com/go-chi/jwtauth/v5"
 )
 

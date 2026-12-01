@@ -5,11 +5,11 @@ package enttest
 import (
 	"context"
 
-	"beavermoney.app/ent"
+	"corgimoney.com/ent"
 	// required by schema hooks.
-	_ "beavermoney.app/ent/runtime"
+	_ "corgimoney.com/ent/runtime"
 
-	"beavermoney.app/ent/migrate"
+	"corgimoney.com/ent/migrate"
 	"entgo.io/ent/dialect/sql/schema"
 )
 

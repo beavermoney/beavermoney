@@ -29,7 +29,7 @@ type Account implements Node {
 """
 AccountCategory is enum for the field category
 """
-enum AccountCategory @goModel(model: "beavermoney.app/ent/account.Category") {
+enum AccountCategory @goModel(model: "corgimoney.com/ent/account.Category") {
   tfsa
   rrsp
   rrif
@@ -81,7 +81,7 @@ type AccountEdge {
 """
 AccountType is enum for the field type
 """
-enum AccountType @goModel(model: "beavermoney.app/ent/account.Type") {
+enum AccountType @goModel(model: "corgimoney.com/ent/account.Type") {
   liquidity
   investment
   property
@@ -1323,7 +1323,7 @@ input InvestmentLotWhereInput {
 """
 InvestmentType is enum for the field type
 """
-enum InvestmentType @goModel(model: "beavermoney.app/ent/investment.Type") {
+enum InvestmentType @goModel(model: "corgimoney.com/ent/investment.Type") {
   stock
   crypto
 }
@@ -1710,7 +1710,7 @@ input MerchantWhereInput {
 An object with an ID.
 Follows the [Relay Global Object Identification Specification](https://relay.dev/graphql/objectidentification.htm)
 """
-interface Node @goModel(model: "beavermoney.app/ent.Noder") {
+interface Node @goModel(model: "corgimoney.com/ent.Noder") {
   """
   The id of the object.
   """
@@ -2115,7 +2115,7 @@ type RecurringSubscriptionEdge {
 """
 RecurringSubscriptionInterval is enum for the field interval
 """
-enum RecurringSubscriptionInterval @goModel(model: "beavermoney.app/ent/recurringsubscription.Interval") {
+enum RecurringSubscriptionInterval @goModel(model: "corgimoney.com/ent/recurringsubscription.Interval") {
   week
   month
   year
@@ -2835,7 +2835,7 @@ type TransactionCategoryEdge {
 """
 TransactionCategoryType is enum for the field type
 """
-enum TransactionCategoryType @goModel(model: "beavermoney.app/ent/transactioncategory.Type") {
+enum TransactionCategoryType @goModel(model: "corgimoney.com/ent/transactioncategory.Type") {
   expense
   income
   transfer
@@ -3421,7 +3421,7 @@ type UserHousehold implements Node {
 """
 UserHouseholdRole is enum for the field role
 """
-enum UserHouseholdRole @goModel(model: "beavermoney.app/ent/userhousehold.Role") {
+enum UserHouseholdRole @goModel(model: "corgimoney.com/ent/userhousehold.Role") {
   admin
   member
 }
@@ -3486,7 +3486,7 @@ type UserKey implements Node {
 """
 UserKeyProvider is enum for the field provider
 """
-enum UserKeyProvider @goModel(model: "beavermoney.app/ent/userkey.Provider") {
+enum UserKeyProvider @goModel(model: "corgimoney.com/ent/userkey.Provider") {
   google
 }
 """

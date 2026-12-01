@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"beavermoney.app/ent/account"
-	"beavermoney.app/internal/contextkeys"
+	"corgimoney.com/ent/account"
+	"corgimoney.com/internal/contextkeys"
 )
 
 func TestUnarchiveAccount(t *testing.T) {

@@ -13,12 +13,12 @@ export function PublicHeader() {
     <header className={publicStyles['public-header']}>
       <Link
         to="/"
-        aria-label="Beaver Money"
+        aria-label="Corgi Money"
         className={publicStyles['public-brand']}
       >
         <Logo size={32} />
         <Text weight="semibold" className={publicStyles['public-wordmark']}>
-          Beaver Money
+          Corgi Money
         </Text>
       </Link>
       <Stack direction="horizontal" gap={2} align="center">

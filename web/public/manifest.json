@@ -1,39 +1,22 @@
 {
-  "short_name": "Beaver Money",
-  "name": "Beaver Money - Log your transactions. Build your dam.",
+  "name": "Corgi Money",
+  "short_name": "Corgi Money",
   "icons": [
     {
-      "src": "favicon.ico",
-      "sizes": "48x48",
-      "type": "image/x-icon",
-      "purpose": "maskable"
-    },
-    {
-      "src": "web-app-manifest-192x192.png",
-      "type": "image/png",
+      "src": "/android-chrome-192x192.png",
       "sizes": "192x192",
-      "purpose": "maskable"
+      "type": "image/png"
     },
     {
-      "src": "web-app-manifest-512x512.png",
-      "type": "image/png",
+      "src": "/android-chrome-512x512.png",
       "sizes": "512x512",
-      "purpose": "maskable"
-    },
-    {
-      "src": "web-app-manifest-192x192.png",
-      "type": "image/png",
-      "sizes": "192x192",
-      "purpose": "any"
-    },
-    {
-      "src": "web-app-manifest-512x512.png",
-      "type": "image/png",
-      "sizes": "512x512",
-      "purpose": "any"
+      "type": "image/png"
     }
   ],
-  "display": "standalone",
   "theme_color": "#ffffff",
-  "background_color": "#ffffff"
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "description": "Log your transactions. Know where your money goes.",
+  "start_url": "/",
+  "scope": "/"
 }

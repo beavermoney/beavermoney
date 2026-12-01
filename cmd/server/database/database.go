@@ -4,7 +4,7 @@ import (
 	"database/sql"
 	"log/slog"
 
-	"beavermoney.app/ent"
+	"corgimoney.com/ent"
 	"entgo.io/ent/dialect"
 	entsql "entgo.io/ent/dialect/sql"
 	"github.com/golang-migrate/migrate/v4"

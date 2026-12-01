@@ -47,7 +47,7 @@ it('shows a reload action when application loading fails', async () => {
 })
 
 it('uses the saved language and appearance before the application loads', async () => {
-  localStorage.setItem('beaver-language', 'zh-CN')
+  localStorage.setItem('corgi-language', 'zh-CN')
   localStorage.setItem('theme', 'dark')
   await startApplication(async () => ({ mountApp: () => {} }))
   expect(document.getElementById('app-startup-status')?.textContent).toBe(

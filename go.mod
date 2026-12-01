@@ -1,4 +1,4 @@
-module beavermoney.app
+module corgimoney.com
 
 go 1.26.8
 

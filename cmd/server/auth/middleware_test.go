@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"beavermoney.app/internal/contextkeys"
+	"corgimoney.com/internal/contextkeys"
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/jwtauth/v5"
 )

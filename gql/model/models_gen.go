@@ -5,9 +5,9 @@ package model
 import (
 	"time"
 
-	"beavermoney.app/ent"
-	"beavermoney.app/ent/transactioncategory"
-	"beavermoney.app/ent/userhousehold"
+	"corgimoney.com/ent"
+	"corgimoney.com/ent/transactioncategory"
+	"corgimoney.com/ent/userhousehold"
 )
 
 type AddHouseholdUserInput struct {

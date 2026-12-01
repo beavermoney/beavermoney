@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="web/public/assets/logo.png" width="128" alt="Beaver Money logo" />
+<img src="web/public/assets/corgi.png" width="128" alt="Corgi Money logo" />
 
-# Beaver Money
+# Corgi Money
 
-**Log your transactions. Build your dam.**
+**Log your transactions. Know where your money goes.**
 
 A personal finance ledger for people who track every transaction by hand, on purpose.
 
-[Try it at beavermoney.app](https://beavermoney.app) · [Self-host](#self-host) · [Discord](https://discord.gg/V6yDJrrJ6h)
+[Try it at corgimoney.com](https://corgimoney.com) · [Self-host](#self-host) · [Discord](https://discord.gg/V6yDJrrJ6h)
 
 [![License: AGPL v3](https://img.shields.io/badge/license-AGPL_v3-1f1f1f)](LICENSE)
 [![Discord](https://img.shields.io/badge/discord-join-1f1f1f?logo=discord&logoColor=white)](https://discord.gg/V6yDJrrJ6h)
@@ -22,7 +22,7 @@ A personal finance ledger for people who track every transaction by hand, on pur
 
 Most finance apps want to do the work for you. Plug in your bank, watch the categories auto-fill, look at a number once a month. The work disappears, and so does the awareness.
 
-Beaver Money goes the other way. You type each transaction in. The act of logging it is the point: you notice what you spent, where it went, and how it adds up. After a few weeks the awareness compounds, and the dam is real.
+Corgi Money goes the other way. You type each transaction in. The act of logging it is the point: you notice what you spent, where it went, and how it adds up. After a few weeks the awareness compounds, and your financial picture becomes clearer.
 
 This is a niche, on purpose. If you want auto-import from Plaid or your bank, this isn't the project for you. If you want a careful, private ledger that respects the discipline of writing things down, you're in the right place.
 
@@ -73,7 +73,7 @@ This is a niche, on purpose. If you want auto-import from Plaid or your bank, th
 
 ## Try it
 
-The hosted instance lives at **[beavermoney.app](https://beavermoney.app)**. Sign in with Google, create a household, log a few transactions, and see if the workflow fits.
+The planned home for the hosted instance is **[corgimoney.com](https://corgimoney.com)**. Sign in with Google, create a household, log a few transactions, and see if the workflow fits.
 
 If you'd rather not put real numbers on someone else's server, jump straight to [Self-host](#self-host).
 
@@ -142,7 +142,7 @@ The codebase is intentionally documented for AI-assisted development:
 
 Same reason the app exists. Auto-import erases the awareness that manual logging creates. The friction of typing it in is the feature.
 
-If that's a dealbreaker, [Monarch](https://www.monarchmoney.com/), [Lunch Money](https://lunchmoney.app/), and [Copilot](https://copilot.money/) are excellent at the auto-import workflow. Beaver Money is for the other crowd.
+If that's a dealbreaker, [Monarch](https://www.monarchmoney.com/), [Lunch Money](https://lunchmoney.app/), and [Copilot](https://copilot.money/) are excellent at the auto-import workflow. Corgi Money is for the other crowd.
 
 ## Contributing
 
@@ -156,4 +156,4 @@ Issues and pull requests are welcome.
 
 [GNU Affero General Public License v3.0](LICENSE).
 
-In plain English: you can run, fork, and modify Beaver Money however you like. If you run a modified version as a network service that other people use, you have to publish your changes under the same license. The point is to keep the project (and any descendants of it) open.
+In plain English: you can run, fork, and modify Corgi Money however you like. If you run a modified version as a network service that other people use, you have to publish your changes under the same license. The point is to keep the project (and any descendants of it) open.

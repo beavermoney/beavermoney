@@ -6,12 +6,12 @@ import (
 	"testing"
 	"time"
 
-	"beavermoney.app/ent"
-	"beavermoney.app/ent/account"
-	"beavermoney.app/ent/merchant"
-	"beavermoney.app/ent/transactioncategory"
-	"beavermoney.app/gql/model"
-	"beavermoney.app/internal/contextkeys"
+	"corgimoney.com/ent"
+	"corgimoney.com/ent/account"
+	"corgimoney.com/ent/merchant"
+	"corgimoney.com/ent/transactioncategory"
+	"corgimoney.com/gql/model"
+	"corgimoney.com/internal/contextkeys"
 	"github.com/shopspring/decimal"
 )
 

@@ -6,10 +6,10 @@ import (
 	"sort"
 	"sync"
 
-	"beavermoney.app/ent"
-	"beavermoney.app/ent/snapshot"
-	"beavermoney.app/ent/snapshotrate"
-	"beavermoney.app/gql/model"
+	"corgimoney.com/ent"
+	"corgimoney.com/ent/snapshot"
+	"corgimoney.com/ent/snapshotrate"
+	"corgimoney.com/gql/model"
 	"entgo.io/ent/dialect/sql"
 	"github.com/99designs/gqlgen/graphql"
 )

@@ -1,10 +1,10 @@
 package gql
 
 import (
-	"beavermoney.app/ent"
-	"beavermoney.app/ent/account"
-	"beavermoney.app/ent/investment"
-	"beavermoney.app/ent/transactioncategory"
+	"corgimoney.com/ent"
+	"corgimoney.com/ent/account"
+	"corgimoney.com/ent/investment"
+	"corgimoney.com/ent/transactioncategory"
 	"github.com/shopspring/decimal"
 	"testing"
 	"time"

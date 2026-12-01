@@ -9,11 +9,11 @@ import (
 	"strings"
 	"testing"
 
-	"beavermoney.app/ent"
-	"beavermoney.app/ent/enttest"
-	_ "beavermoney.app/ent/runtime"
-	"beavermoney.app/ent/userhousehold"
-	"beavermoney.app/internal/contextkeys"
+	"corgimoney.com/ent"
+	"corgimoney.com/ent/enttest"
+	_ "corgimoney.com/ent/runtime"
+	"corgimoney.com/ent/userhousehold"
+	"corgimoney.com/internal/contextkeys"
 
 	_ "github.com/mattn/go-sqlite3"
 )
@@ -57,12 +57,12 @@ func seedHouseholdWithUsers(
 	suffix := uniqueSuffix(t)
 
 	memberUser := client.User.Create().
-		SetEmail("member-" + suffix + "@test.beavermoney.local").
+		SetEmail("member-" + suffix + "@test.corgimoney.local").
 		SetName("Test Member").
 		SaveX(bypassCtx)
 
 	nonMemberUser := client.User.Create().
-		SetEmail("nonmember-" + suffix + "@test.beavermoney.local").
+		SetEmail("nonmember-" + suffix + "@test.corgimoney.local").
 		SetName("Test NonMember").
 		SaveX(bypassCtx)
 

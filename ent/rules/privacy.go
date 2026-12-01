@@ -3,13 +3,13 @@ package rules
 import (
 	"context"
 
-	"beavermoney.app/ent"
-	"beavermoney.app/ent/household"
-	"beavermoney.app/ent/predicate"
-	"beavermoney.app/ent/privacy"
-	"beavermoney.app/ent/user"
-	"beavermoney.app/ent/userhousehold"
-	"beavermoney.app/internal/contextkeys"
+	"corgimoney.com/ent"
+	"corgimoney.com/ent/household"
+	"corgimoney.com/ent/predicate"
+	"corgimoney.com/ent/privacy"
+	"corgimoney.com/ent/user"
+	"corgimoney.com/ent/userhousehold"
+	"corgimoney.com/internal/contextkeys"
 	"entgo.io/ent/entql"
 )
 

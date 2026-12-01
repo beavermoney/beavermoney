@@ -1,13 +1,13 @@
 package gql
 
 import (
-	"beavermoney.app/ent/account"
-	"beavermoney.app/ent/household"
-	"beavermoney.app/ent/investment"
-	"beavermoney.app/ent/snapshot"
-	"beavermoney.app/gql/model"
-	"beavermoney.app/internal/contextkeys"
-	"beavermoney.app/internal/gqlutil"
+	"corgimoney.com/ent/account"
+	"corgimoney.com/ent/household"
+	"corgimoney.com/ent/investment"
+	"corgimoney.com/ent/snapshot"
+	"corgimoney.com/gql/model"
+	"corgimoney.com/internal/contextkeys"
+	"corgimoney.com/internal/gqlutil"
 	"context"
 	"crypto/sha256"
 	"encoding/json"
@@ -16,7 +16,7 @@ import (
 	"sort"
 	"time"
 
-	"beavermoney.app/ent"
+	"corgimoney.com/ent"
 	"entgo.io/ent/dialect"
 	"entgo.io/ent/dialect/sql"
 	"github.com/shopspring/decimal"

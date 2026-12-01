@@ -1,7 +1,7 @@
 package schema
 
 import (
-	beavermoney_mixin "beavermoney.app/ent/schema/mixin"
+	corgimoney_mixin "corgimoney.com/ent/schema/mixin"
 	"entgo.io/contrib/entgql"
 	"entgo.io/ent"
 	"entgo.io/ent/dialect"
@@ -155,7 +155,7 @@ func (Investment) Mixin() []ent.Mixin {
 				entgql.SkipMutationUpdateInput,
 			),
 		),
-		beavermoney_mixin.HouseholdMixin{},
+		corgimoney_mixin.HouseholdMixin{},
 	}
 }
 
@@ -242,6 +242,6 @@ func (InvestmentLot) Mixin() []ent.Mixin {
 				entgql.SkipMutationUpdateInput,
 			),
 		),
-		beavermoney_mixin.HouseholdMixin{},
+		corgimoney_mixin.HouseholdMixin{},
 	}
 }

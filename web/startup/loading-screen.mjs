@@ -19,7 +19,7 @@ export function loadingScreen() {
       {
         id: 'app-startup',
         'data-astryx-theme': 'neutral',
-        'aria-label': 'Beaver Money',
+        'aria-label': 'Corgi Money',
       },
       h(
         Stack,
@@ -32,7 +32,7 @@ export function loadingScreen() {
         h(
           Heading,
           { level: 2, accessibilityLevel: 1, justify: 'center' },
-          'Beaver Money',
+          'Corgi Money',
         ),
         h(
           'section',
@@ -48,7 +48,7 @@ export function loadingScreen() {
           { id: 'app-startup-retry', hidden: true },
           h(Button, { label: 'Reload', variant: 'secondary' }),
         ),
-        h('noscript', null, 'Enable JavaScript to open Beaver Money.'),
+        h('noscript', null, 'Enable JavaScript to open Corgi Money.'),
       ),
     ),
   )

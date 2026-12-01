@@ -7,7 +7,7 @@ import (
 	"log"
 	"os"
 
-	"beavermoney.app/ent/migrate"
+	"corgimoney.com/ent/migrate"
 
 	"ariga.io/atlas/sql/sqltool"
 	"entgo.io/ent/dialect"

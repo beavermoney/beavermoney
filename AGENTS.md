@@ -1,4 +1,4 @@
-# BEAVER MONEY - PROJECT KNOWLEDGE BASE
+# CORGI MONEY - PROJECT KNOWLEDGE BASE
 
 **Generated:** 2026-05-03
 **Commit:** 5e32a5e
@@ -15,7 +15,7 @@ Use Astryx's default neutral theme and native component conventions. See [DESIGN
 ## STRUCTURE
 
 ```
-beavermoney/
+corgimoney/
 ├── cmd/server/           # Go HTTP server entry point (Chi router, JWT auth, OAuth)
 │   ├── auth/             # Goth OAuth (Google), JWT middleware, household context
 │   ├── config/           # Env-based config loader

@@ -3,7 +3,7 @@ import { messages as english } from '@/locales/en/messages.po'
 import { messages as chinese } from '@/locales/zh-CN/messages.po'
 
 export type AppLocale = 'en' | 'zh-CN'
-export const LANGUAGE_STORAGE_KEY = 'beaver-language'
+export const LANGUAGE_STORAGE_KEY = 'corgi-language'
 
 // Only Simplified Chinese is available; do not silently treat Traditional
 // Chinese preferences as a request for Simplified Chinese.

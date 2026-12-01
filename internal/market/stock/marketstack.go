@@ -11,7 +11,7 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 	"github.com/shopspring/decimal"
 
-	"beavermoney.app/internal/marketstack"
+	"corgimoney.com/internal/marketstack"
 )
 
 type MarketstackProvider struct {

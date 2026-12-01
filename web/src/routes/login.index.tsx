@@ -100,7 +100,7 @@ function RouteComponent() {
                   03
                 </Text>
                 <Text>
-                  <Trans>Build your dam, day by day.</Trans>
+                  <Trans>Know where your money goes, day by day.</Trans>
                 </Text>
               </Stack>
             </Stack>

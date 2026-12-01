@@ -7,12 +7,12 @@ import (
 	"strings"
 	"testing"
 
-	"beavermoney.app/ent"
-	"beavermoney.app/ent/enttest"
-	"beavermoney.app/ent/user"
-	"beavermoney.app/ent/userhousehold"
-	"beavermoney.app/gql/model"
-	"beavermoney.app/internal/contextkeys"
+	"corgimoney.com/ent"
+	"corgimoney.com/ent/enttest"
+	"corgimoney.com/ent/user"
+	"corgimoney.com/ent/userhousehold"
+	"corgimoney.com/gql/model"
+	"corgimoney.com/internal/contextkeys"
 
 	entcore "entgo.io/ent"
 	"go.opentelemetry.io/otel/trace/noop"

@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"beavermoney.app/ent/user"
-	"beavermoney.app/ent/userkey"
+	"corgimoney.com/ent/user"
+	"corgimoney.com/ent/userkey"
 	"entgo.io/ent"
 	"entgo.io/ent/dialect/sql"
 )

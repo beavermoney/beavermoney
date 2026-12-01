@@ -7,12 +7,12 @@ import (
 	"testing"
 	"time"
 
-	"beavermoney.app/ent/account"
-	"beavermoney.app/ent/enttest"
-	"beavermoney.app/ent/transactioncategory"
-	"beavermoney.app/ent/userhousehold"
-	"beavermoney.app/gql/model"
-	"beavermoney.app/internal/contextkeys"
+	"corgimoney.com/ent/account"
+	"corgimoney.com/ent/enttest"
+	"corgimoney.com/ent/transactioncategory"
+	"corgimoney.com/ent/userhousehold"
+	"corgimoney.com/gql/model"
+	"corgimoney.com/internal/contextkeys"
 
 	"github.com/shopspring/decimal"
 	"go.opentelemetry.io/otel/trace/noop"

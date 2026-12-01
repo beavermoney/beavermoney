@@ -6,7 +6,7 @@ import (
 	"context"
 	"fmt"
 
-	"beavermoney.app/ent"
+	"corgimoney.com/ent"
 )
 
 // The AccountFunc type is an adapter to allow the use of ordinary

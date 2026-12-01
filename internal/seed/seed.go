@@ -4,8 +4,8 @@ import (
 	"context"
 	"log/slog"
 
-	"beavermoney.app/ent"
-	"beavermoney.app/internal/frankfurter"
+	"corgimoney.com/ent"
+	"corgimoney.com/internal/frankfurter"
 )
 
 func Setup(
