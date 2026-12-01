@@ -90,7 +90,7 @@ Privacy rules (`ent/rules/privacy.go`) enforce access control: `FilterByHousehol
 ## ANTI-PATTERNS (THIS PROJECT)
 
 - Do NOT edit generated files (Ent, gqlgen, Relay compiler output)
-- Do NOT hardcode database connection strings (see `ent/migrate/main.go` TODO)
+- Do NOT hardcode database connection strings (migration generation requires `MIGRATION_DATABASE_URL`)
 - Do NOT use React Server Components (RSC disabled: `rsc: false`)
 - Do NOT use `as any` or `@ts-ignore` (strict TypeScript)
 - Do NOT add barrel files (direct imports preferred, except `lib/relay/`)
@@ -151,30 +151,30 @@ For browser verification from any checkout or Codex worktree:
 4. Use the local development login when authentication is required.
 
 Each worktree gets stable, independent frontend and backend ports. PostgreSQL, Redis, and
-Frankfurter are shared through the `beavermoney` Docker Compose project. Do not assume
+Frankfurter are shared through the `corgimoney` Docker Compose project. Do not assume
 ports 3000 or 5173, and do not start a second app process outside `just worktree-dev`.
 
 ## TECH STACK
 
-| Layer          | Technology                | Version   |
-| -------------- | ------------------------- | --------- |
-| Language (BE)  | Go                        | 1.26.2    |
-| ORM            | Ent                       | 0.14.5    |
-| GraphQL (BE)   | gqlgen                    | 0.17.86   |
-| HTTP Router    | Chi v5                    | 5.2.4     |
-| Auth           | JWT + Goth (Google OAuth) | —         |
-| Database       | PostgreSQL 17             | —         |
-| Cache          | Redis 8.2                 | —         |
-| Language (FE)  | TypeScript                | 5.9.3     |
-| Framework (FE) | React                     | 19.2.5    |
-| Build          | Vite                      | 7.3.2     |
-| Routing        | TanStack Router           | 1.168.24  |
-| Data           | Relay                     | 20.1.1    |
-| Styling        | Tailwind CSS              | 4.2.4     |
-| UI Kit         | Astryx                   | 0.7.11 |
-| Testing        | Vitest + Testing Library  | 3.2.4     |
-| Tool Manager   | mise                      | —         |
-| Task Runner    | just                      | —         |
+| Layer          | Technology                | Version  |
+| -------------- | ------------------------- | -------- |
+| Language (BE)  | Go                        | 1.26.2   |
+| ORM            | Ent                       | 0.14.5   |
+| GraphQL (BE)   | gqlgen                    | 0.17.86  |
+| HTTP Router    | Chi v5                    | 5.2.4    |
+| Auth           | JWT + Goth (Google OAuth) | —        |
+| Database       | PostgreSQL 17             | —        |
+| Cache          | Redis 8.2                 | —        |
+| Language (FE)  | TypeScript                | 5.9.3    |
+| Framework (FE) | React                     | 19.2.5   |
+| Build          | Vite                      | 7.3.2    |
+| Routing        | TanStack Router           | 1.168.24 |
+| Data           | Relay                     | 20.1.1   |
+| Styling        | Tailwind CSS              | 4.2.4    |
+| UI Kit         | Astryx                    | 0.7.11   |
+| Testing        | Vitest + Testing Library  | 3.2.4    |
+| Tool Manager   | mise                      | —        |
+| Task Runner    | just                      | —        |
 
 ## NOTES
 
@@ -186,9 +186,9 @@ ports 3000 or 5173, and do not start a second app process outside `just worktree
 - Observability: Sentry (BE + FE) + OpenTelemetry tracing on the GraphQL handler (`gqlgen-opentelemetry` + Sentry OTel span processor). `SENTRY_DSN` / `VITE_SENTRY_DSN` env vars.
 - Rate limiting: `httprate.LimitByIP(100, time.Minute)` on all routes (Chi middleware)
 - Market data: EODHD provider when `EODHD_API_KEY` is set, otherwise Yahoo Finance fallback (see `internal/market`)
-- Dev login shortcut: `/auth/local/callback` issues a JWT for `joey@beavermoney.app` when `!cfg.IsProd` (uses `PrivacyBypass` context)
+- Dev login shortcut: `/auth/local/callback` issues a JWT for `joey@corgimoney.com` when `!cfg.IsProd` (uses `PrivacyBypass` context)
 - Tests: 3 Go test files in `gql/` (member mutations, aggregations, view-user resolvers) + `ent/rules/privacy_test.go`. Frontend: Vitest configured, minimal coverage today (`web/src/lib/date-range.test.ts`).
 - CI (`.github/workflows/ci.yml`): frontend Vitest + Prettier + ESLint + TSC + Vite build, server `golangci-lint v2.11.4` + `go mod tidy` + `go build ./...`
 - Not implemented (by design today): GraphQL subscriptions, WebSocket/SSE push, background job queue, cron jobs, feature flags, A/B tests
 - `web/src/components/ui/icons-data.ts` is 17k lines of icon metadata — expected, not a bug
-- 2 open TODOs: refresh tokens (`cmd/server/main.go:260`), hardcoded migration DSN (`ent/migrate/main.go:44`)
+- Migration generation requires `MIGRATION_DATABASE_URL` pointing at a dedicated disposable PostgreSQL database. Never use the application database for Atlas replay.

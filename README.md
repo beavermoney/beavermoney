@@ -28,16 +28,16 @@ This is a niche, on purpose. If you want auto-import from Plaid or your bank, th
 
 ## What it looks like
 
-<!-- Placeholders. Drop real screenshots into docs/screenshots/ and they'll render here. -->
+Screenshots of the current Astryx interface using an isolated sample household (December 2026).
 
 <table>
 <tr>
-<td width="50%"><img src="docs/screenshots/transactions.png" alt="Transactions list with date range filtering, category badges, and tabular amounts." /></td>
-<td width="50%"><img src="docs/screenshots/accounts.png" alt="See all of your accounts and stats in one place" /></td>
+<td width="50%"><img src="docs/screenshots/transactions.jpg" alt="Transactions list with date range filtering, category badges, and tabular amounts." /></td>
+<td width="50%"><img src="docs/screenshots/accounts.jpg" alt="See all of your accounts and stats in one place" /></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/screenshots/investments.png" alt="Investments view showing holdings grouped by account with lot-level cost basis." /></td>
-<td width="50%"><img src="docs/screenshots/categories.png" alt="Category insights with date-range spending breakdown." /></td>
+<td width="50%"><img src="docs/screenshots/investments.jpg" alt="Investments view showing holdings grouped by account with lot-level cost basis." /></td>
+<td width="50%"><img src="docs/screenshots/categories.jpg" alt="Category insights with date-range spending breakdown." /></td>
 </tr>
 </table>
 
@@ -127,7 +127,7 @@ A monorepo. Go backend serves a single GraphQL endpoint to a React 19 SPA.
 | Market data | [EODHD](https://eodhd.com/) (optional) or Yahoo Finance        |
 | Frontend    | React 19, Vite, [TanStack Router](https://tanstack.com/router) |
 | Data        | [Relay](https://relay.dev/) (no REST, no Apollo)               |
-| Styling     | Astryx neutral theme + Tailwind CSS 4                 |
+| Styling     | Astryx neutral theme + Tailwind CSS 4                          |
 | Tools       | [mise](https://mise.jdx.dev/) + [just](https://just.systems/)  |
 
 The codebase is intentionally documented for AI-assisted development:

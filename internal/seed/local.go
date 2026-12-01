@@ -28,10 +28,14 @@ func Seed(
 	frankfurterClient *frankfurter.ClientWithResponses,
 	stockClient *stock.Client,
 ) error {
+	if err := migrateLocalIdentity(ctx, entClient); err != nil {
+		return err
+	}
+
 	// Bypass required: seed runs at server startup before any auth context
 	// exists, so FilterMeOrCoMember has no UserIDKey/HouseholdIDKey to use.
 	alreadySeeded := entClient.User.Query().
-		Where(user.EmailEQ("joey@beavermoney.app")).
+		Where(user.EmailEQ("joey@corgimoney.com")).
 		ExistX(contextkeys.NewPrivacyBypassContext(ctx))
 	if alreadySeeded {
 		return nil
@@ -64,7 +68,7 @@ func Seed(
 	_ = usdToCadRate
 
 	joey := entClient.User.Create().
-		SetEmail("joey@beavermoney.app").
+		SetEmail("joey@corgimoney.com").
 		SetName("Joey").
 		SaveX(ctx)
 

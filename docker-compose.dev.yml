@@ -6,7 +6,7 @@ services:
     environment:
       - POSTGRES_PASSWORD=password
       - POSTGRES_USER=user
-      - POSTGRES_DB=beavermoney
+      - POSTGRES_DB=corgimoney
     volumes:
       - pgdata:/var/lib/postgresql/data
 

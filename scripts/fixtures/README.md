@@ -7,7 +7,7 @@ It refuses to run against any other database. It can be rerun without duplicatin
 From the repository root, after the local demo seed has run:
 
 ```sh
-docker compose -p beavermoney -f docker-compose.dev.yml exec -T postgres \
+docker compose -p corgimoney -f docker-compose.dev.yml exec -T postgres \
   psql -U user -d astryx_review -v ON_ERROR_STOP=1 < scripts/fixtures/astryx-review.sql
 ```
 
@@ -15,7 +15,7 @@ Point the local development server at `astryx_review` using `DEV_POSTGRES_URL`. 
 
 ## Manual snapshot forward compatibility
 
-CI starts PostgreSQL 17 with an empty, disposable `beaver_review_compat_test`
+CI starts PostgreSQL 17 with an empty, disposable `corgi_review_compat_test`
 database. The fixture is deterministic and offline: it never uses personal preview
 data, market providers, or production connections.
 
