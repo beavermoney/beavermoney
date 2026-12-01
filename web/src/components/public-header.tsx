@@ -24,7 +24,7 @@ export function PublicHeader() {
       <Stack direction="horizontal" gap={2} align="center">
         <LanguageSelector compact />
         <IconButton
-          href="https://github.com/corgimoney/beavermoney"
+          href="https://github.com/corgimoney/corgimoney"
           label={t`Open source on GitHub`}
           tooltip={t`Open source on GitHub`}
           variant="ghost"

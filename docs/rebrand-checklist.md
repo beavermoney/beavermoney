@@ -105,7 +105,10 @@ Do not rewrite historical SQL migrations or erase Git history to hide the old na
 All six repositories were transferred (not copied), preserving GitHub history and
 redirects: `beavermoney`, `finance-go`, `ent`, `frankfurter`, `playground`, `.github`.
 Their canonical owner is now `corgimoney`. The old organization is empty.
-The existing private `corgimoney/corgimoney` repository was not modified.
+The pre-existing private repository was not modified by this migration.
+After the transfer to `corgimoney/beavermoney`, GitHub reported an external rename
+to `corgimoney/corgimoney` (same app repository ID: `748266440`).
+The old private repository's current location has not been verified.
 
 - `finance-go` v0.1.4 uses the new module path. Serial mock-backed tests and build passed.
 - Planning docs and the Frankfurter CI badge now use Corgi naming/links.
