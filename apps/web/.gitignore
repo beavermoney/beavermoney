@@ -1,0 +1,15 @@
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+count.txt
+.env
+.nitro
+.tanstack
+.wrangler
+.output
+.vinxi
+todos.json
+# Vite compiles PO catalogs; these are only produced by the strict CLI check.
+src/locales/*/messages.js

@@ -1,0 +1,7 @@
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+__generated__
+
+dist
+src/locales/*/messages.js

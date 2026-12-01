@@ -1,0 +1,156 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-11-09 16:30+0800\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: zh-CN\n"
+
+#: src/routes/index.tsx
+msgid "A day in your life"
+msgstr "生活中的一天"
+
+#: src/routes/index.tsx
+msgid "A little attention. A clearer picture."
+msgstr "用心记录，从容掌握。"
+
+#: src/routes/index.tsx
+msgid "A little more clarity.<0/>Starting today."
+msgstr "让收支更清楚，<0/>就从今天开始。"
+
+#: src/routes/index.tsx
+msgid "A shared life. A shared perspective."
+msgstr "共同生活，一起掌握。"
+
+#: src/routes/index.tsx
+msgid "A thoughtful home for your money. Track the everyday, bring your accounts together, and see the bigger picture."
+msgstr "为你的财务找个家。记录日常收支，汇集各个账户，看清财务全貌。"
+
+#: src/routes/index.tsx
+msgid "Accounts · Investments · Multiple currencies"
+msgstr "账户 · 投资 · 多币种"
+
+#: src/routes/index.tsx
+msgid "Bring accounts, investments, and currencies into the same view. Follow your balances and understand how your money moves."
+msgstr "将账户、投资和不同币种汇于一处。掌握余额变化，看清资金流向。"
+
+#: src/routes/index.tsx
+msgid "Built with care. Built for clarity."
+msgstr "用心打造，让每一笔更清楚。"
+
+#: src/routes/index.tsx
+msgid "EXAMPLE"
+msgstr "示例"
+
+#: src/routes/index.tsx
+msgid "Example transaction ledger"
+msgstr "交易账本示例"
+
+#: src/routes/index.tsx
+msgid "Food & drink"
+msgstr "餐饮"
+
+#: src/routes/index.tsx
+msgid "For you. For your household. At your pace."
+msgstr "为你，也为家人。按自己的节奏来。"
+
+#: src/routes/index.tsx
+msgid "From your first coffee to your long-term investments, give every part of your finances a place."
+msgstr "从早晨的第一杯咖啡到长期投资，让每一笔钱都有迹可循。"
+
+#: src/routes/index.tsx
+msgid "Get started"
+msgstr "开始使用"
+
+#: src/routes/index.tsx
+msgid "Household"
+msgstr "家庭"
+
+#: src/routes/index.tsx
+msgid "Households · Members · Shared clarity"
+msgstr "家庭 · 成员 · 共同掌握"
+
+#: src/routes/index.tsx
+msgid "Illustrative entries in Canadian dollars."
+msgstr "以上为示例记录，金额以加元计。"
+
+#: src/routes/index.tsx
+msgid "Income"
+msgstr "收入"
+
+#: src/components/public-header.tsx
+msgid "Join us on Discord"
+msgstr "加入 Discord 社区"
+
+#: src/routes/index.tsx
+msgid "Know your money.<0/>Know where your money goes."
+msgstr "了解你的财务，<0/>看清每一笔钱的去向。"
+
+#: src/components/language-selector.tsx
+msgid "Language"
+msgstr "语言"
+
+#: src/routes/index.tsx
+msgid "Less scattered.<0/>More understood."
+msgstr "少一点零散，<0/>多一份明白。"
+
+#: src/routes/index.tsx
+msgid "Log income, expenses, and transfers with intention. Organize transactions into categories and keep recurring subscriptions in view."
+msgstr "用心记录收入、支出和转账。为交易归类，让定期订阅也一目了然。"
+
+#: src/routes/index.tsx
+msgid "Manage a household together, with room for everyone's accounts. Keep the details connected so you can see the same bigger picture."
+msgstr "一起管理家庭财务，兼顾每个人的账户。将点滴收支汇集起来，共同掌握全貌。"
+
+#: src/routes/index.tsx
+msgid "Morning coffee"
+msgstr "早晨的咖啡"
+
+#: src/routes/index.tsx
+msgid "One entry at a time."
+msgstr "从每一笔记录开始。"
+
+#: src/components/public-header.tsx
+msgid "Open source on GitHub"
+msgstr "在 GitHub 查看开源代码"
+
+#: src/routes/index.tsx
+msgid "OPEN SOURCE. OPEN POSSIBILITIES."
+msgstr "开放源代码，更多可能。"
+
+#: src/routes/index.tsx
+msgid "Payday"
+msgstr "工资到账"
+
+#: src/routes/index.tsx
+msgid "SMALL HABITS. A BIGGER PICTURE."
+msgstr "小小习惯，看清全貌。"
+
+#: src/routes/index.tsx
+msgid "The details make the difference."
+msgstr "每个细节，都有意义。"
+
+#: src/routes/index.tsx
+msgid "The everyday, accounted for."
+msgstr "日常点滴，笔笔有数。"
+
+#: src/routes/index.tsx
+msgid "Three moments. One clear record."
+msgstr "三个生活片段，一本清楚的账。"
+
+#: src/routes/index.tsx
+msgid "Transactions · Categories · Subscriptions"
+msgstr "交易 · 分类 · 订阅"
+
+#: src/routes/index.tsx
+msgid "Use Corgi Money for your everyday finances, or host it yourself. The code is open, and the choice is yours."
+msgstr "用 Corgi Money 管理日常财务，也可以自行部署。代码开放，选择由你。"
+
+#: src/routes/index.tsx
+msgid "Weekly groceries"
+msgstr "每周采购"
+
+#: src/routes/index.tsx
+msgid "Your whole picture, in one place."
+msgstr "财务全貌，尽在一处。"

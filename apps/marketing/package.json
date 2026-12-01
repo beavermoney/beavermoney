@@ -1,0 +1,38 @@
+{
+  "name": "corgimoney-marketing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5174",
+    "build": "pnpm i18n:check && vite build",
+    "typecheck": "tsc --noEmit",
+    "i18n:extract": "lingui extract",
+    "i18n:check": "node scripts/check-i18n.mjs",
+    "i18n:compile": "lingui compile --strict"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "^0.7.11",
+    "@astryxdesign/theme-neutral": "^0.7.11",
+    "@fontsource-variable/figtree": "^5.3.0",
+    "@lingui/core": "^6.12.0",
+    "@lingui/react": "^6.12.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@lingui/babel-plugin-lingui-macro": "^6.12.0",
+    "@lingui/cli": "^6.12.0",
+    "@lingui/format-po": "^6.12.0",
+    "@lingui/vite-plugin": "^6.12.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@types/node": "^24.13.3",
+    "@vitejs/plugin-react": "^5.2.0",
+    "prettier": "^3.9.6",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.2.4"
+  }
+}

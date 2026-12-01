@@ -48,11 +48,11 @@ allocate_ports() {
 
 load_shared_env() {
   local backend_env frontend_env
-  backend_env="$repo_root/.env"
-  frontend_env="$repo_root/web/.env"
+  backend_env="$repo_root/apps/api/.env"
+  frontend_env="$repo_root/apps/web/.env"
 
-  [[ -f "$backend_env" ]] || backend_env="$primary_root/.env"
-  [[ -f "$frontend_env" ]] || frontend_env="$primary_root/web/.env"
+  [[ -f "$backend_env" ]] || backend_env="$primary_root/apps/api/.env"
+  [[ -f "$frontend_env" ]] || frontend_env="$primary_root/apps/web/.env"
 
   if [[ ! -f "$backend_env" ]]; then
     echo "Missing .env in both this worktree and the primary checkout: $primary_root" >&2
@@ -102,7 +102,6 @@ start_dev() {
 
   # A warm pnpm install is cheap and keeps dependencies correct after branch switches.
   pnpm --dir "$repo_root" install --frozen-lockfile
-  pnpm --dir "$repo_root/web" install --frozen-lockfile
 
   # Generate once in order before starting the two independent watchers.
   # This keeps a fresh worktree from racing Relay against a missing schema.
@@ -110,19 +109,19 @@ start_dev() {
     cd "$repo_root"
     node ./scripts/merge-graphql.js
   )
-  pnpm --dir "$repo_root/web" exec relay-compiler
+  pnpm --dir "$repo_root/apps/web" exec relay-compiler
 
   echo "Frontend: http://localhost:$WEB_PORT"
   echo "Backend:  http://localhost:$API_PORT"
 
   (
-    cd "$repo_root"
+    cd "$repo_root/apps/api"
     air
   ) &
   server_pid=$!
 
   (
-    cd "$repo_root/web"
+    cd "$repo_root/apps/web"
     pnpm exec vite dev --host 127.0.0.1 --port "$WEB_PORT" --strictPort
   ) &
   web_pid=$!

@@ -1,0 +1,66 @@
+{
+	admin off
+	persist_config off
+	auto_https off
+	servers {
+		trusted_proxies static private_ranges 100.0.0.0/8
+	}
+}
+
+:{$PORT:8080} {
+	root * /srv
+	encode gzip zstd
+	header -Server
+	header {
+		X-Content-Type-Options nosniff
+		Cache-Control "no-store"
+		CDN-Cache-Control "no-store"
+		Cloudflare-CDN-Cache-Control "no-store"
+	}
+	handle_errors {
+		header {
+			Cache-Control "no-store"
+			CDN-Cache-Control "no-store"
+			Cloudflare-CDN-Cache-Control "no-store"
+		}
+		respond "{err.status_code} {err.status_text}" {err.status_code}
+	}
+	respond /health 200
+
+	# OAuth starts and returns on the existing registered callback host.
+	# Otherwise its host-only state cookie would be stranded on app.corgimoney.com.
+	handle_path /api/auth/* {
+		redir {$AUTH_ORIGIN:https://api.corgimoney.com}/auth{uri} 302
+	}
+
+	handle_path /api/* {
+		reverse_proxy {$API_UPSTREAM:https://api.corgimoney.com} {
+			header_up Host {upstream_hostport}
+		}
+	}
+
+	# Missing bundles must return 404 rather than HTML with a JavaScript URL.
+	handle /assets/* {
+		# Vite fingerprints these files. Cache only existing, versioned assets;
+		# missing bundles and HTML must retain the no-store policy above.
+		@versioned {
+			path_regexp versioned ^/assets/(.*/)?[^/]+-[A-Za-z0-9_-]{8}\.(js|css|woff|woff2)$
+			file {path}
+		}
+		header @versioned {
+			Cache-Control "public, max-age=31536000, immutable"
+			CDN-Cache-Control "public, max-age=31536000, immutable"
+			Cloudflare-CDN-Cache-Control "public, max-age=31536000, immutable"
+		}
+		file_server
+	}
+	handle /sw.js {
+		file_server
+	}
+	handle {
+		try_files {path} {path}.html {path}/index.html /index.html
+		file_server {
+			hide .git .env*
+		}
+	}
+}

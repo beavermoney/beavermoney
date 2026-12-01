@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="web/public/assets/corgi.png" width="128" alt="Corgi Money logo" />
+<img src="apps/web/public/assets/corgi.png" width="128" alt="Corgi Money logo" />
 
 # Corgi Money
 
@@ -79,7 +79,7 @@ If you'd rather not put real numbers on someone else's server, jump straight to 
 
 ## Self-host
 
-> Production deployment is a work in progress. Today the supported path is running the development stack locally (or on your own machine in a homelab). A first-class production setup (Dockerfile, `docker-compose.prod.yml`, deploy guide) is on the [roadmap](#roadmap).
+> Each app has its own Dockerfile and Railway configuration. See [the monorepo deployment guide](docs/monorepo.md) for build contexts and the coordinated domain cutover.
 
 The dev stack runs the full app locally with one Postgres, one Redis, and one Frankfurter container. Full setup lives in [docs/development.md](docs/development.md). The short version:
 
@@ -91,10 +91,10 @@ mise install
 just install-web
 
 # Env files
-cp .env.example .env
-cp web/.env.example web/.env
+cp apps/api/.env.example apps/api/.env
+cp apps/web/.env.example apps/web/.env
 
-# Generate session and JWT secrets, paste them into .env
+# Generate session and JWT secrets, paste them into apps/api/.env
 openssl rand -base64 32  # SESSION_SECRET
 openssl rand -base64 32  # JWT_SECRET
 
@@ -133,8 +133,8 @@ A monorepo. Go backend serves a single GraphQL endpoint to a React 19 SPA.
 The codebase is intentionally documented for AI-assisted development:
 
 - [`AGENTS.md`](AGENTS.md): top-level project knowledge base. Where to look for what.
-- [`web/AGENTS.md`](web/AGENTS.md): frontend conventions, routing patterns, Relay flows, hook contracts.
-- [`gql/AGENTS.md`](gql/AGENTS.md): resolver patterns and GraphQL conventions.
+- [`apps/web/AGENTS.md`](apps/web/AGENTS.md): frontend conventions, routing patterns, Relay flows, hook contracts.
+- [`apps/api/gql/AGENTS.md`](apps/api/gql/AGENTS.md): resolver patterns and GraphQL conventions.
 - [`PRODUCT.md`](PRODUCT.md): product strategy, users, anti-references, design principles.
 - [`DESIGN.md`](DESIGN.md): visual system. Brand color, typography, components, named rules.
 
@@ -148,7 +148,7 @@ If that's a dealbreaker, [Monarch](https://www.monarchmoney.com/), [Lunch Money]
 
 Issues and pull requests are welcome.
 
-- **Conventions and architecture**: read [`AGENTS.md`](AGENTS.md) (project) and [`web/AGENTS.md`](web/AGENTS.md) (frontend) before touching code. Codegen pipelines for Ent and Relay are documented there.
+- **Conventions and architecture**: read [`AGENTS.md`](AGENTS.md) (project) and [`apps/web/AGENTS.md`](apps/web/AGENTS.md) (frontend) before touching code. Codegen pipelines for Ent and Relay are documented there.
 - **Design**: [`DESIGN.md`](DESIGN.md) describes Astryx defaults; [`PRODUCT.md`](PRODUCT.md) documents product behavior.
 - **Discussion**: the [Discord](https://discord.gg/V6yDJrrJ6h) is the fastest way to ask a question.
 
