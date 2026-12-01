@@ -30,8 +30,6 @@ on `chore/corgimoney-rebrand-old-base`; do not merge that branch.
 
 | Item                             | Current locations                                                                                                          | Completion condition                                                                                                                                                                |
 | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Existing GitHub URL              | `web/src/components/public-header.tsx`                                                                                     | Rename/transfer the organization/repository, then change the link to the verified new URL.                                                                                          |
-| Finance dependency               | `go.mod`, `go.sum`, `internal/market/{stock,crypto}/yahoo.go`                                                              | Publish the renamed `github.com/beavermoney/finance-go` module and update imports/version/checksums together. Do not point at an unpublished module.                                |
 | Railway PR origins               | `cmd/server/main.go`                                                                                                       | Rename preview services, verify OAuth/CORS, then replace the old PR hostname pattern.                                                                                               |
 | Shared Docker project/database   | `docker-compose.dev.yml`, `justfile`, `scripts/dev-worktree.sh`, `.env.example`, `AGENTS.md`, `scripts/fixtures/README.md` | Back up and migrate existing local data/volumes before renaming `beavermoney`. Merely changing the project name creates a different volume set.                                     |
 | Migration scratch database       | `ent/migrate/main.go`                                                                                                      | Rename/provision the scratch DB, preferably replacing the hardcoded DSN with explicit configuration.                                                                                |
@@ -48,7 +46,11 @@ on `chore/corgimoney-rebrand-old-base`; do not merge that branch.
       callback URLs. Test sign-in, logout, and household access on the new origin.
 - [ ] Set up old-domain redirects after testing the new deployment. Plan for
       reauthentication: browser local/session storage does not move across domains.
-- [ ] Rename GitHub organization/repository, remotes, repo description/homepage,
+- [x] Transfer all six source repositories to `corgimoney` and update the app remote/link.
+      The app is `corgimoney/beavermoney`; the existing private `corgimoney/corgimoney`
+      is intentionally untouched.
+- [x] Publish `github.com/corgimoney/finance-go` v0.1.4 and update app imports/checksums.
+- [ ] Audit remaining repo description/homepage,
       badges, release labels, and any CI/container registry paths that still use the old name.
 - [ ] Rename deployment projects/services (including Railway/Cloudflare resources
       in other branches), preview URLs, monitoring/Sentry projects, dashboards, and alerts.
@@ -64,7 +66,8 @@ on `chore/corgimoney-rebrand-old-base`; do not merge that branch.
       especially the primary checkout's Capacitor/iOS files and older storage hooks.
 - [ ] Refresh installed PWAs/bookmarks/cached icons on target devices. Test icons,
       English/Chinese copy, theme switching, and auth after deployment.
-- [ ] Merge/release this branch and verify the exact CI/deployment run.
+- [x] Initial rebrand merged as `f025f7b` (PR #315), with main CI and both Railway
+      deployments successful on 2026-12-01.
 
 ## Verification
 
@@ -96,3 +99,18 @@ git grep -ni -E 'beaver|build your dam|筑坝|水坝' -- ':!docs/rebrand-checkli
 ```
 
 Do not rewrite historical SQL migrations or erase Git history to hide the old name.
+
+## GitHub organization migration
+
+All six repositories were transferred (not copied), preserving GitHub history and
+redirects: `beavermoney`, `finance-go`, `ent`, `frankfurter`, `playground`, `.github`.
+Their canonical owner is now `corgimoney`. The old organization is empty.
+The existing private `corgimoney/corgimoney` repository was not modified.
+
+- `finance-go` v0.1.4 uses the new module path. Serial mock-backed tests and build passed.
+- Planning docs and the Frankfurter CI badge now use Corgi naming/links.
+- Upstream Ent/Frankfurter names and legal copyright notices remain intact.
+- Railway Web/Server/Frankfurter source changes are prepared for the new owner;
+  verify their successful deployment when completing this migration.
+- Old release tags retain their historical module declarations; consumers should
+  explicitly upgrade to the new finance-go path and v0.1.4.
