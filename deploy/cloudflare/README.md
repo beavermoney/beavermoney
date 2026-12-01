@@ -29,3 +29,15 @@ python3 deploy/cloudflare/stage.py \
 Add `--dry-run` for an account-specific packaging check. The deployment script uses the `wrangler` executable on PATH or the executable named by `WRANGLER`. The base Wrangler configuration is for local checks. The staging script generates the configuration with the real account, Hyperdrive binding, and app URLs.
 
 Verify a real login, authenticated read, exact-decimal write, rollback, concurrent requests and outbound FX request against staging. Confirm an operation reaches Sentry and record cold and warm request timings before routing frontend traffic to the Worker.
+
+## Rebrand validation (2026-12-01)
+
+This experiment was ported onto Corgi Money main at `7c5cff7`, with new module
+paths, transferred Ent fork checksums and Corgi deployment names. Native and Wasm
+builds pass; the optimized Wasm is 50.62 MiB. It has not been deployed.
+
+The workerd smoke test passes health, unauthenticated rejection and an authenticated
+GraphQL request, then fails in Sentry outbound HTTP with an `Illegal invocation`
+error. The original pre-rebrand artifact reproduces the same failure under the
+same workerd version. This is an existing prototype limitation, not a production
+release validation result. Resolve it and packaging limits before deployment.
