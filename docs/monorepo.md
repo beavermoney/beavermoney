@@ -40,7 +40,9 @@ workspace/asset inputs. CI checks both frontends and Go on every PR for now.
 
 Keep existing secrets and service variables. Set web build `VITE_SERVER_URL=/api`
 and runtime `API_UPSTREAM=https://api.corgimoney.com` (or a tested private origin).
-Caddy strips `/api` and proxies to the existing Go `/query` and `/auth/*` routes;
+Caddy strips `/api` and proxies GraphQL to the existing Go `/query` route.
+OAuth `/api/auth/*` redirects to the existing API origin so its state cookie
+and registered callback stay on the same host;
 API requests are handled before SPA fallback. Marketing build `VITE_APP_URL`
 defaults to `https://app.corgimoney.com`.
 

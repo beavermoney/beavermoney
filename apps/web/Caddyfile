@@ -27,6 +27,12 @@
 	}
 	respond /health 200
 
+	# OAuth starts and returns on the existing registered callback host.
+	# Otherwise its host-only state cookie would be stranded on app.corgimoney.com.
+	handle_path /api/auth/* {
+		redir {$AUTH_ORIGIN:https://api.corgimoney.com}/auth{uri} 302
+	}
+
 	handle_path /api/* {
 		reverse_proxy {$API_UPSTREAM:https://api.corgimoney.com} {
 			header_up Host {upstream_hostport}
