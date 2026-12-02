@@ -1,3 +1,5 @@
+import groupStyles from '@/components/layouts/grouped-list.module.css'
+import { Card } from '@astryxdesign/core/Card'
 import { useLingui } from '@lingui/react/macro'
 import { Trans } from '@lingui/react/macro'
 import { HistoryCollapsible } from '@/components/history-collapsible'
@@ -5,7 +7,7 @@ import { Heading } from '@astryxdesign/core/Heading'
 import { HStack, VStack } from '@astryxdesign/core/Layout'
 import { List } from '@astryxdesign/core/List'
 import { Selector } from '@astryxdesign/core/Selector'
-import { Stack, StackItem } from '@astryxdesign/core/Stack'
+import { Stack } from '@astryxdesign/core/Stack'
 import { Text } from '@astryxdesign/core/Text'
 import currency from 'currency.js'
 import { groupBy, map } from 'lodash-es'
@@ -17,6 +19,11 @@ import invariant from 'tiny-invariant'
 import type { investmentsPanelFragment$key } from './__generated__/investmentsPanelFragment.graphql'
 import { InvestmentCard } from './investment-card'
 
+import { usePrivacyMode } from '@/hooks/use-privacy-mode'
+import {
+  calculateAllocationPercentage,
+  formatPercentageWithPrivacyMode,
+} from '../../accounts/-components/account-ledger-utils'
 import { PageAddButton } from '@/components/page-add-button'
 import { useCurrency } from '@/hooks/use-currency'
 import { useDisplayCurrency } from '@/hooks/use-display-currency'
@@ -75,7 +82,8 @@ export function InvestmentsPanel({ fragmentRef }: InvestmentsPanelProps) {
   } as const
 
   const data = useFragment(InvestmentsPanelFragment, fragmentRef)
-  const { household: _household } = useHousehold()
+  const { household } = useHousehold()
+  const { isPrivacyModeEnabled } = usePrivacyMode()
   const { displayCurrencyCode, convert } = useDisplayCurrency()
   const navigate = useNavigate()
   const { householdId } = useParams({
@@ -199,7 +207,10 @@ export function InvestmentsPanel({ fragmentRef }: InvestmentsPanelProps) {
               })
               .reduce((a, b) => a.add(b), currency(0))
 
-            const percentage = (value.value / totalInvestment.value) * 100
+            const percentage = calculateAllocationPercentage(
+              value.value,
+              totalInvestment.value,
+            )
 
             const totalShares =
               groupByOption === 'symbol'
@@ -215,50 +226,70 @@ export function InvestmentsPanel({ fragmentRef }: InvestmentsPanelProps) {
                 : null
 
             return (
-              <HistoryCollapsible
-                historyId={`investments:${groupByOption}:${groupKey}`}
-                value={groupKey}
+              <Card
                 key={groupKey}
-                trigger={
-                  <Stack
-                    direction="horizontal"
-                    gap={3}
-                    align="center"
-                    width="100%"
-                    wrap="wrap"
-                  >
-                    <Text type="label">{groupLabel}</Text>
-                    {totalShares !== null && totalShares > 0 && (
-                      <Text type="supporting" hasTabularNumbers>
-                        {totalShares} <Trans>shares</Trans>
-                      </Text>
-                    )}
-                    <StackItem size="fill" />
-                    <Text type="supporting" hasTabularNumbers>
-                      {percentage.toFixed(2)}%
-                    </Text>
-                    <Text type="label" hasTabularNumbers>
-                      {formatCurrencyWithPrivacyMode({
-                        value,
-                        currencyCode: displayCurrencyCode,
-                      })}
-                    </Text>
-                  </Stack>
-                }
-                defaultIsOpen
+                padding={0}
+                className="overflow-clip! border-0!"
               >
-                <List hasDividers edge="outset">
-                  {investments.map((investment) => {
-                    invariant(investment?.node, 'Investment node is null')
-                    return (
-                      <InvestmentCard
-                        key={investment.node.id}
-                        fragmentRef={investment.node}
-                      />
-                    )
-                  })}
-                </List>
-              </HistoryCollapsible>
+                <HistoryCollapsible
+                  historyId={`investments:${groupByOption}:${groupKey}`}
+                  value={groupKey}
+                  className={groupStyles['account-sticky-group']}
+                  chevronPosition="start"
+                  trigger={
+                    <HStack
+                      width="100%"
+                      hAlign="between"
+                      vAlign="center"
+                      gap={3}
+                    >
+                      <VStack gap={1} className="min-w-0">
+                        <Text type="label" maxLines={2}>
+                          {groupLabel}
+                        </Text>
+                        {totalShares !== null && totalShares > 0 && (
+                          <Text type="supporting" hasTabularNumbers>
+                            {isPrivacyModeEnabled ? '•••' : totalShares}{' '}
+                            <Trans>shares</Trans>
+                          </Text>
+                        )}
+                      </VStack>
+                      <VStack gap={1} hAlign="end">
+                        <Text
+                          color="secondary"
+                          hasTabularNumbers
+                          textWrap="nowrap"
+                        >
+                          {formatCurrencyWithPrivacyMode({
+                            value,
+                            currencyCode: displayCurrencyCode,
+                          })}
+                        </Text>
+                        <Text type="supporting" hasTabularNumbers>
+                          {formatPercentageWithPrivacyMode(
+                            percentage,
+                            household.locale,
+                            isPrivacyModeEnabled,
+                          )}
+                        </Text>
+                      </VStack>
+                    </HStack>
+                  }
+                  defaultIsOpen
+                >
+                  <List hasDividers edge="outset">
+                    {investments.map((investment) => {
+                      invariant(investment?.node, 'Investment node is null')
+                      return (
+                        <InvestmentCard
+                          key={investment.node.id}
+                          fragmentRef={investment.node}
+                        />
+                      )
+                    })}
+                  </List>
+                </HistoryCollapsible>
+              </Card>
             )
           })}
         </Stack>

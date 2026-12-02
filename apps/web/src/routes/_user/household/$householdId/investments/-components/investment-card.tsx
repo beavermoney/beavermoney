@@ -65,7 +65,7 @@ export function InvestmentCard({
   })
   const formattedPercent = isPrivacyModeEnabled
     ? '•••'
-    : ` ${Math.abs(unrealizedReturnPercent).toFixed(2)}%`
+    : `${Math.abs(unrealizedReturnPercent).toFixed(2)}%`
   const signedPercent = isPrivacyModeEnabled
     ? '•••'
     : isPositive
@@ -80,51 +80,64 @@ export function InvestmentCard({
       to="/household/$householdId/investments/$investmentId"
       params={{ investmentId: data.id }}
       {...linkOptions}
-      label={data.name}
-      startContent={
-        <HStack gap={0} vAlign="center" className="relative shrink-0 pr-2 pb-2">
-          <Avatar src={getLogoTickerURL(data.symbol || '')} name={data.name} />
-          <HStack className="absolute right-1 bottom-1 z-10 rounded-full bg-(--color-background-card) ring-2 ring-(--color-background-card)">
-            <Avatar name={data.user.name} size="xsm" />
+      label={
+        <HStack gap={3} vAlign="center" className="min-w-0">
+          <HStack
+            gap={0}
+            vAlign="center"
+            className="relative shrink-0 pr-2 pb-2"
+          >
+            <Avatar
+              src={getLogoTickerURL(data.symbol || '')}
+              name={data.name}
+            />
+            <HStack className="absolute right-1 bottom-1 z-10 rounded-full bg-(--color-background-card) ring-2 ring-(--color-background-card)">
+              <Avatar name={data.user.name} size="xsm" />
+            </HStack>
           </HStack>
-        </HStack>
-      }
-      description={
-        <VStack gap={1}>
-          {data.symbol && data.symbol !== data.name && (
-            <Text type="supporting">{data.symbol}</Text>
-          )}
-          <Text type="supporting" hasTabularNumbers>
-            {isPrivacyModeEnabled ? '•••' : data.amount} <Trans>shares ·</Trans>{' '}
-            {formatCurrency({
-              value: data.quote,
-              currencyCode: data.householdCurrency.code,
-            })}{' '}
-            <Trans>per share</Trans>
-          </Text>
-        </VStack>
-      }
-      endContent={
-        <VStack gap={1} hAlign="end">
-          <Text type="label" hasTabularNumbers>
-            {formatCurrencyWithPrivacyMode({
-              value: data.value,
-              currencyCode: data.householdCurrency.code,
-            })}
-          </Text>
-          {showReturn && hasShares && (
-            <Text type="supporting" hasTabularNumbers>
-              {data.unrealizedReturn === null ? (
-                <Trans>Average cost needs review</Trans>
-              ) : (
-                <>
-                  {formattedReturn} (
-                  {data.unrealizedReturnPercent === null ? '—' : signedPercent})
-                </>
+          <VStack gap={1} className="min-w-0 flex-1">
+            <HStack hAlign="between" vAlign="start" gap={3}>
+              <Text maxLines={2} className="min-w-0">
+                {data.name}
+              </Text>
+              <Text type="label" hasTabularNumbers textWrap="nowrap">
+                {formatCurrencyWithPrivacyMode({
+                  value: data.value,
+                  currencyCode: data.householdCurrency.code,
+                })}
+              </Text>
+            </HStack>
+            <HStack hAlign="between" vAlign="start" gap={3}>
+              <Text type="supporting" hasTabularNumbers className="min-w-0">
+                {data.symbol &&
+                  data.symbol !== data.name &&
+                  `${data.symbol} · `}
+                {isPrivacyModeEnabled ? '•••' : data.amount}{' '}
+                <Trans>shares ·</Trans>{' '}
+                {formatCurrency({
+                  value: data.quote,
+                  currencyCode: data.householdCurrency.code,
+                })}{' '}
+                <Trans>per share</Trans>
+              </Text>
+              {showReturn && hasShares && (
+                <Text type="supporting" hasTabularNumbers justify="end">
+                  {data.unrealizedReturn === null ? (
+                    <Trans>Average cost needs review</Trans>
+                  ) : (
+                    <>
+                      {formattedReturn} (
+                      {data.unrealizedReturnPercent === null
+                        ? '—'
+                        : signedPercent}
+                      )
+                    </>
+                  )}
+                </Text>
               )}
-            </Text>
-          )}
-        </VStack>
+            </HStack>
+          </VStack>
+        </HStack>
       }
     />
   )

@@ -4,6 +4,7 @@ import { formatLocalizedDate } from '@/lib/localized-date'
 import { useLingui } from '@lingui/react/macro'
 import { Trans } from '@lingui/react/macro'
 import { t } from '@lingui/core/macro'
+import { HistoryCollapsible } from '@/components/history-collapsible'
 import { Card } from '@astryxdesign/core/Card'
 import { TransactionDaySummary } from './transaction-day-summary'
 import { Divider } from '@astryxdesign/core/Divider'
@@ -173,40 +174,41 @@ export function TransactionsList({ fragmentRef }: TransactionsListProps) {
               padding={0}
               className="overflow-clip! border-0!"
             >
-              <Stack className={groupStyles['sticky-group-header']}>
-                <Stack
-                  direction="horizontal"
-                  gap={3}
-                  align="center"
-                  justify="between"
-                  padding={3}
-                  className="rounded-t-(--_card-radius) border border-b-0 border-(--color-border) bg-(--color-background-card)"
-                >
-                  <Text weight="semibold" textWrap="nowrap">
-                    {formatDateHeader(group.date, i18n.locale)}
-                  </Text>
-                  <TransactionDaySummary
-                    fragmentRef={group.transactions}
-                    isPartial={hasNext && groupIndex === groups.length - 1}
-                  />
-                </Stack>
-                <Divider />
-              </Stack>
-              <Stack
-                direction="vertical"
-                gap={0}
-                className="rounded-b-(--_card-radius) border border-t-0 border-(--color-border)"
-              >
-                {group.transactions.map((transaction, index) => (
-                  <Fragment key={transaction.id}>
-                    {index > 0 && <Divider />}
-                    <TransactionCard
-                      fragmentRef={transaction}
-                      onPreload={preloadTransaction}
+              <HistoryCollapsible
+                historyId={`transactions:${group.date.toISOString()}`}
+                defaultIsOpen
+                className={groupStyles['account-sticky-group']}
+                chevronPosition="start"
+                trigger={
+                  <Stack
+                    direction="horizontal"
+                    gap={3}
+                    align="center"
+                    justify="between"
+                    width="100%"
+                  >
+                    <Text weight="semibold" textWrap="nowrap">
+                      {formatDateHeader(group.date, i18n.locale)}
+                    </Text>
+                    <TransactionDaySummary
+                      fragmentRef={group.transactions}
+                      isPartial={hasNext && groupIndex === groups.length - 1}
                     />
-                  </Fragment>
-                ))}
-              </Stack>
+                  </Stack>
+                }
+              >
+                <Stack direction="vertical" gap={0}>
+                  {group.transactions.map((transaction, index) => (
+                    <Fragment key={transaction.id}>
+                      {index > 0 && <Divider />}
+                      <TransactionCard
+                        fragmentRef={transaction}
+                        onPreload={preloadTransaction}
+                      />
+                    </Fragment>
+                  ))}
+                </Stack>
+              </HistoryCollapsible>
             </Card>
           ))}
           {loadError && (

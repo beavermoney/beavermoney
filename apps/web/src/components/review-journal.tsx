@@ -220,7 +220,7 @@ export function ReviewJournal() {
     setDeleting(false)
   }
   return (
-    <Stack direction="vertical" gap={6} className="w-full max-w-4xl">
+    <Stack direction="vertical" gap={6} width="100%">
       <Stack
         direction="horizontal"
         justify="between"

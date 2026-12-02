@@ -25,6 +25,7 @@ export function loadingScreen() {
         Stack,
         { gap: 4, align: 'center' },
         h('img', {
+          id: 'app-startup-logo',
           src: '/android-chrome-192x192.png',
           width: 80,
           height: 80,

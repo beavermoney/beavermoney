@@ -1,7 +1,11 @@
 import composerStyles from '@/components/transaction-composer/composer.module.css'
-import { useMemo, useRef, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import { useLingui } from '@lingui/react/macro'
 import { Typeahead, type SearchSource } from '@astryxdesign/core/Typeahead'
+import { useIsMobile } from '@/hooks/use-mobile'
+import { Card } from '@astryxdesign/core/Card'
+import { Item } from '@astryxdesign/core/Item'
+import { TextInput } from '@astryxdesign/core/TextInput'
 import { Button } from '@astryxdesign/core/Button'
 import { Stack } from '@astryxdesign/core/Stack'
 import { Text } from '@astryxdesign/core/Text'
@@ -48,6 +52,7 @@ type MerchantPickerProps = {
 export function MerchantPicker(props: MerchantPickerProps) {
   const { t } = useLingui()
   const composer = useComposer()
+  const isMobile = useIsMobile()
   if (!composer) return <MerchantSearch {...props} />
   return (
     <>
@@ -80,6 +85,7 @@ export function MerchantPicker(props: MerchantPickerProps) {
       <ComposerEditor name="merchant">
         <MerchantSearch
           {...props}
+          inline={isMobile}
           autoFocus
           onChange={(value) => {
             props.onChange(value)
@@ -99,7 +105,8 @@ function MerchantSearch({
   disabled,
   label,
   autoFocus = false,
-}: MerchantPickerProps & { autoFocus?: boolean }) {
+  inline = false,
+}: MerchantPickerProps & { autoFocus?: boolean; inline?: boolean }) {
   const { t } = useLingui()
   const environment = useRelayEnvironment()
   const [error, setError] = useState(false)
@@ -169,6 +176,18 @@ function MerchantSearch({
         merchant: value,
       }
     : null
+  if (inline)
+    return (
+      <MerchantSearchList
+        source={source}
+        value={value}
+        onChange={onChange}
+        allowCreate={allowCreate}
+        disabled={disabled}
+        label={label}
+        error={error}
+      />
+    )
   return (
     <Stack gap={3} className="min-w-0">
       <Typeahead<MerchantItem>
@@ -211,6 +230,110 @@ function MerchantSearch({
           onClick={() => onChange(null)}
         />
       )}
+    </Stack>
+  )
+}
+
+// The composer already owns the mobile editor surface. Keep results in its
+// scroll region, like account choices, instead of opening a nested popover.
+function MerchantSearchList({
+  source,
+  value,
+  onChange,
+  allowCreate,
+  disabled,
+  label,
+  error,
+}: MerchantPickerProps & {
+  source: SearchSource<MerchantItem>
+  error: boolean
+}) {
+  const { t } = useLingui()
+  const [query, setQuery] = useState('')
+  const [items, setItems] = useState<MerchantItem[]>([])
+  const [loading, setLoading] = useState(true)
+  const generation = useRef(0)
+  const search = useCallback(
+    async (input: string) => {
+      const current = ++generation.current
+      setLoading(true)
+      const results = await source.search(input)
+      if (current !== generation.current) return
+      setItems(results)
+      setLoading(false)
+    },
+    [source],
+  )
+  const mount = useCallback(() => {
+    void search('')
+    return () => {
+      generation.current++
+      source.cancel?.()
+    }
+  }, [source, search])
+
+  return (
+    <Stack ref={mount} gap={3} className={composerStyles['composer-choice']}>
+      <Text type="label">{label ?? t`Merchant`}</Text>
+      <TextInput
+        label={t`Search merchants`}
+        isLabelHidden
+        type="search"
+        placeholder={
+          allowCreate ? t`Search or add a merchant` : t`Search merchants`
+        }
+        value={query}
+        isDisabled={disabled}
+        isLoading={loading}
+        hasClear
+        onChange={(input) => {
+          setQuery(input)
+          void search(input)
+        }}
+      />
+      <Stack
+        className={composerStyles['composer-choice-results']}
+        aria-busy={loading}
+      >
+        <Stack gap={2}>
+          <Card padding={0}>
+            <Item
+              label={t`No merchant`}
+              density="spacious"
+              isSelected={!value}
+              isDisabled={disabled}
+              onClick={() => onChange(null)}
+            />
+          </Card>
+          {items.map((item) => (
+            <Card key={item.id} padding={0}>
+              <Item
+                density="spacious"
+                label={item.label}
+                labelLines={2}
+                startContent={<MerchantAvatar merchant={item.merchant} />}
+                isSelected={item.id === (value?.id ?? `new:${value?.name}`)}
+                isDisabled={disabled || loading}
+                onClick={() => onChange(item.merchant)}
+              />
+            </Card>
+          ))}
+          {!loading && (error || items.length === 0) && (
+            <Text type="supporting" role="status">
+              {error
+                ? t`Could not load merchants. Type to retry.`
+                : t`No matching merchants.`}
+            </Text>
+          )}
+          {error && !loading && (
+            <Button
+              label={t`Retry`}
+              variant="secondary"
+              onClick={() => void search(query)}
+            />
+          )}
+        </Stack>
+      </Stack>
     </Stack>
   )
 }

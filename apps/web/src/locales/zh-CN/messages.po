@@ -2209,6 +2209,7 @@ msgstr "请先恢复账户，再恢复其中的投资。所有历史记录都会
 msgid "Restore investment"
 msgstr "恢复投资"
 
+#: src/components/merchant-picker.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/transactions-list.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/transactions-table.tsx
 msgid "Retry"

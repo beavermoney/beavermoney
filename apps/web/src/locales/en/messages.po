@@ -2209,6 +2209,7 @@ msgstr "Restore an account first to make its investments available again. All hi
 msgid "Restore investment"
 msgstr "Restore investment"
 
+#: src/components/merchant-picker.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/transactions-list.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/transactions-table.tsx
 msgid "Retry"

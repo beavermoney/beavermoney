@@ -782,7 +782,7 @@ it.each([true, false])(
   async (mobile) => {
     const view = await enter()
     fireEvent.click(screen.getByRole('button', { name: 'Choose merchant' }))
-    fireEvent.click(await screen.findByRole('option', { name: /Corner Cafe/ }))
+    fireEvent.click(await screen.findByRole('button', { name: /Corner Cafe/ }))
     mocks.mobile = mobile
     view.rerender(<NewExpense fragmentRef={fixture as never} />)
     fireEvent.click(screen.getByRole('button', { name: 'Save again' }))
@@ -813,11 +813,14 @@ it.each([true, false])(
 it('preserves a newly entered merchant after Save again', async () => {
   await enter()
   fireEvent.click(screen.getByRole('button', { name: 'Choose merchant' }))
-  fireEvent.change(await screen.findByRole('combobox', { name: /Merchant/ }), {
-    target: { value: 'New Bakery' },
-  })
+  fireEvent.change(
+    await screen.findByRole('searchbox', { name: 'Search merchants' }),
+    {
+      target: { value: 'New Bakery' },
+    },
+  )
   fireEvent.click(
-    await screen.findByRole('option', { name: /Add “New Bakery”/ }),
+    await screen.findByRole('button', { name: /Add “New Bakery”/ }),
   )
   expect(mocks.commit).not.toHaveBeenCalled()
   fireEvent.click(screen.getByRole('button', { name: 'Save again' }))
@@ -841,11 +844,14 @@ it('preserves a newly entered merchant after Save again', async () => {
 it('reset discards a staged merchant without creating it', async () => {
   await enter()
   fireEvent.click(screen.getByRole('button', { name: 'Choose merchant' }))
-  fireEvent.change(await screen.findByRole('combobox', { name: /Merchant/ }), {
-    target: { value: 'Unsaved Bakery' },
-  })
+  fireEvent.change(
+    await screen.findByRole('searchbox', { name: 'Search merchants' }),
+    {
+      target: { value: 'Unsaved Bakery' },
+    },
+  )
   fireEvent.click(
-    await screen.findByRole('option', { name: /Add “Unsaved Bakery”/ }),
+    await screen.findByRole('button', { name: /Add “Unsaved Bakery”/ }),
   )
   fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
   expect(mocks.commit).not.toHaveBeenCalled()
@@ -871,10 +877,13 @@ it('a failed merchant search never offers to create an unknown duplicate', async
   mocks.search.mockRejectedValue(new Error('Offline'))
   await enter()
   fireEvent.click(screen.getByRole('button', { name: 'Choose merchant' }))
-  fireEvent.change(await screen.findByRole('combobox', { name: /Merchant/ }), {
-    target: { value: 'Corner Cafe' },
-  })
+  fireEvent.change(
+    await screen.findByRole('searchbox', { name: 'Search merchants' }),
+    {
+      target: { value: 'Corner Cafe' },
+    },
+  )
   await screen.findByText('Could not load merchants. Type to retry.')
-  expect(screen.queryByRole('option', { name: /Add/ })).toBeNull()
+  expect(screen.queryByRole('button', { name: /Add “/ })).toBeNull()
   expect(mocks.commit).not.toHaveBeenCalled()
 })

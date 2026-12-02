@@ -42,12 +42,14 @@ export function NetWorthChartLayout({
       </Stack>
       <Stack className={styles.controls} data-chart-controls>
         {controls}
-        <Stack className={styles.stats} data-chart-stats>
-          {stats}
+        <Stack className={styles.summary}>
+          <Stack className={styles.older} data-chart-older>
+            {older}
+          </Stack>
+          <Stack className={styles.stats} data-chart-stats>
+            {stats}
+          </Stack>
         </Stack>
-      </Stack>
-      <Stack className={styles.older} data-chart-older>
-        {older}
       </Stack>
     </Stack>
   )

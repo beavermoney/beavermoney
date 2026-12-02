@@ -19,6 +19,7 @@ const relay = vi.hoisted(() => ({
 }))
 const router = vi.hoisted(() => ({
   navigate: vi.fn(),
+  historyKey: 0,
   search: { edit_transaction_id: null as string | null },
   searchFrom: undefined as string | undefined,
 }))
@@ -47,6 +48,13 @@ vi.mock('react-relay', () => ({
 }))
 vi.mock('@tanstack/react-router', () => ({
   useNavigate: () => router.navigate,
+  useRouterState: ({ select }: { select: (state: unknown) => unknown }) =>
+    select({
+      location: {
+        href: '/transactions',
+        state: { __TSR_key: String(router.historyKey) },
+      },
+    }),
   useSearch: (options?: {
     from?: string
     select?: (search: typeof router.search) => unknown
@@ -71,9 +79,11 @@ vi.mock('@/hooks/use-pagination-sentinel', () => ({
   },
 }))
 vi.mock('./transaction-day-summary', () => ({
-  TransactionDaySummary: () => null,
+  TransactionDaySummary: () => <span>Daily total</span>,
 }))
-vi.mock('./transaction-card', () => ({ TransactionCard: () => null }))
+vi.mock('./transaction-card', () => ({
+  TransactionCard: () => <button>Open transaction</button>,
+}))
 vi.mock('./edit-transaction-dialog', () => ({
   LazyEditTransactionDialog: (props: {
     transactionId: string
@@ -102,6 +112,7 @@ const fragmentRef = {} as transactionsListFragment$key
 
 afterEach(() => {
   cleanup()
+  router.historyKey++
   vi.clearAllMocks()
   router.search.edit_transaction_id = null
   relay.queryRef = null
@@ -188,4 +199,25 @@ it('starts at transaction details when the same transaction is reopened', () => 
     screen.getByRole('button', { name: 'Transaction details' }),
   ).toBeTruthy()
   expect(screen.queryByRole('button', { name: 'Editing entry' })).toBeNull()
+})
+
+it('collapses daily rows while retaining the summary and restores the choice on remount', () => {
+  const view = render(<TransactionsList fragmentRef={fragmentRef} />)
+  const trigger = screen.getByRole('button', { name: /January 15/ })
+  expect(trigger.getAttribute('aria-expanded')).toBe('true')
+  expect(screen.getByRole('button', { name: 'Open transaction' })).toBeTruthy()
+  fireEvent.click(trigger)
+  expect(trigger.getAttribute('aria-expanded')).toBe('false')
+  // Astryx hides the controlled region via its stylesheet in the browser.
+  const content = document.getElementById(
+    trigger.getAttribute('aria-controls')!,
+  )!
+  expect(content.getAttribute('data-open')).toBeNull()
+  expect(screen.getByText('Daily total')).toBeTruthy()
+  view.unmount()
+  render(<TransactionsList fragmentRef={fragmentRef} />)
+  const restored = screen.getByRole('button', { name: /January 15/ })
+  expect(restored.getAttribute('aria-expanded')).toBe('false')
+  fireEvent.click(restored)
+  expect(screen.getByRole('button', { name: 'Open transaction' })).toBeTruthy()
 })

@@ -593,11 +593,14 @@ it('prefills and clears the merchant when editing an expense', async () => {
 it('creates a newly named merchant as part of the same expense edit', async () => {
   open()
   fireEvent.click(screen.getByRole('button', { name: 'Choose merchant' }))
-  fireEvent.change(await screen.findByRole('combobox', { name: /Merchant/ }), {
-    target: { value: 'New Bakery' },
-  })
+  fireEvent.change(
+    await screen.findByRole('searchbox', { name: 'Search merchants' }),
+    {
+      target: { value: 'New Bakery' },
+    },
+  )
   fireEvent.click(
-    await screen.findByRole('option', { name: /Add “New Bakery”/ }),
+    await screen.findByRole('button', { name: /Add “New Bakery”/ }),
   )
   fireEvent.click(screen.getByRole('button', { name: 'Save' }))
   await waitFor(() => expect(mocks.commit).toHaveBeenCalledTimes(1))

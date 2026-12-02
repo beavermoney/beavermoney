@@ -302,7 +302,7 @@ export function AccountsPanel({ fragmentRef }: AccountsListPageProps) {
         <Suspense fallback={<NetWorthChartSkeleton />}>
           <NetWorthChart />
         </Suspense>
-        <Section padding={6}>
+        <Section paddingBlock={0} paddingInline={4}>
           <VStack gap={4}>
             <HStack gap={3} vAlign="end" wrap="wrap">
               <Selector

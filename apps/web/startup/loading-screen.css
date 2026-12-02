@@ -1,4 +1,4 @@
-/* Placement only; component appearance and tokens are extracted from Astryx. */
+/* Startup layout and logo shape; appearance tokens are extracted from Astryx. */
 #app-startup {
   position: fixed;
   inset: 0;
@@ -21,6 +21,9 @@
 }
 #app-startup[data-theme='dark'] {
   color-scheme: dark;
+}
+#app-startup-logo {
+  border-radius: var(--radius-container);
 }
 #app-startup [hidden] {
   display: none !important;
