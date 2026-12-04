@@ -170,7 +170,7 @@ func (TransactionCategory) Edges() []ent.Edge {
 
 func (TransactionCategory) Indexes() []ent.Index {
 	return []ent.Index{
-		index.Fields("name", "household_id").Unique(),
+		index.Fields("name", "type", "household_id").Unique(),
 	}
 }
 

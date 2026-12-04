@@ -1,6 +1,8 @@
 import { useLingui } from '@lingui/react/macro'
 import { useComposer } from './transaction-composer/context'
 import { ComposerChoice } from './transaction-composer/controls'
+import { GroupedSearchChoices } from './grouped-search-choices'
+import { GroupedSearchTypeahead } from './grouped-search-typeahead'
 import { Selector } from '@astryxdesign/core/Selector'
 import { useState, type ReactNode } from 'react'
 import { Stack } from '@astryxdesign/core/Stack'
@@ -16,6 +18,7 @@ type SearchSelectProps<T> = {
   value?: T | null
   onChange?: (value: T | null) => void
   getLabel?: (item: T) => string
+  getGroupLabel?: (item: T) => string
   getSearchText?: (item: T) => string
   renderOption?: (item: T) => ReactNode
   label: string
@@ -45,6 +48,7 @@ export function SearchSelect<T>({
   onChange,
   getLabel,
   getSearchText,
+  getGroupLabel,
   renderOption,
   label,
   name,
@@ -83,6 +87,52 @@ export function SearchSelect<T>({
     item,
   }))
   const optionText = (id: string) => options.find((option) => option.id === id)
+  const groupedChoices = (choose: (item: T) => void) =>
+    getGroupLabel ? (
+      <GroupedSearchChoices
+        items={items}
+        value={value}
+        getKey={key}
+        getLabel={text}
+        getGroupLabel={getGroupLabel}
+        getSearchText={getSearchText}
+        renderOption={renderOption}
+        onChange={choose}
+        label={label}
+        disabled={props.isDisabled}
+        emptyText={emptyText}
+      />
+    ) : null
+  if (getGroupLabel && (inline || !composer)) {
+    const choose = (item: T) => {
+      onChange?.(item)
+      props.onBlur?.()
+    }
+    if (inline) return groupedChoices(choose)
+    return (
+      <GroupedSearchTypeahead
+        items={items}
+        value={value}
+        getKey={key}
+        getLabel={text}
+        getGroupLabel={getGroupLabel}
+        getSearchText={getSearchText}
+        renderOption={renderOption}
+        renderIcon={renderChipIcon}
+        getDescription={getChipDescription}
+        label={label}
+        placeholder={props.placeholder}
+        disabled={props.isDisabled}
+        invalid={invalid}
+        onChange={(item) => {
+          onChange?.(item)
+          props.onBlur?.()
+        }}
+        onBlur={props.onBlur}
+        emptyText={emptyText}
+      />
+    )
+  }
   if (inline) {
     const matches = options.filter(({ item, label }) =>
       `${label} ${getSearchText?.(item) ?? ''}`
@@ -135,6 +185,7 @@ export function SearchSelect<T>({
         disabled={props.isDisabled}
         invalid={invalid}
         searchable={searchable}
+        renderChoices={getGroupLabel ? groupedChoices : undefined}
         closeOnSelect={!confirmSelection}
         hideChipLabel={hideChipLabel}
         renderChipIcon={renderChipIcon}

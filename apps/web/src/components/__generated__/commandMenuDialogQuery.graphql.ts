@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<1331f0f4e77742cc2604196d00bb529a>>
+ * @generated SignedSource<<54757b6dafd161e8a3b48c78cc9c94ae>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -26,6 +26,7 @@ export type commandMenuDialogQuery$data = {
           readonly id: string;
           readonly name: string;
           readonly user: {
+            readonly isSynthetic: boolean;
             readonly name: string;
           };
         } | null | undefined;
@@ -41,6 +42,7 @@ export type commandMenuDialogQuery$data = {
             readonly icon: string | null | undefined;
             readonly name: string;
             readonly user: {
+              readonly isSynthetic: boolean;
               readonly name: string;
             };
           };
@@ -167,23 +169,31 @@ v8 = [
 v9 = {
   "alias": null,
   "args": null,
+  "kind": "ScalarField",
+  "name": "isSynthetic",
+  "storageKey": null
+},
+v10 = {
+  "alias": null,
+  "args": null,
   "concreteType": "User",
   "kind": "LinkedField",
   "name": "user",
   "plural": false,
   "selections": [
-    (v3/*: any*/)
+    (v3/*: any*/),
+    (v9/*: any*/)
   ],
   "storageKey": null
 },
-v10 = {
+v11 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "code",
   "storageKey": null
 },
-v11 = {
+v12 = {
   "alias": null,
   "args": null,
   "concreteType": "HouseholdCurrency",
@@ -191,11 +201,11 @@ v11 = {
   "name": "householdCurrency",
   "plural": false,
   "selections": [
-    (v10/*: any*/)
+    (v11/*: any*/)
   ],
   "storageKey": null
 },
-v12 = [
+v13 = [
   {
     "fields": [
       (v6/*: any*/),
@@ -212,21 +222,21 @@ v12 = [
     "name": "where"
   }
 ],
-v13 = {
+v14 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "symbol",
   "storageKey": null
 },
-v14 = {
+v15 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "type",
   "storageKey": null
 },
-v15 = {
+v16 = {
   "alias": null,
   "args": null,
   "concreteType": "User",
@@ -235,11 +245,12 @@ v15 = {
   "plural": false,
   "selections": [
     (v3/*: any*/),
+    (v9/*: any*/),
     (v2/*: any*/)
   ],
   "storageKey": null
 },
-v16 = {
+v17 = {
   "alias": null,
   "args": null,
   "concreteType": "HouseholdCurrency",
@@ -247,7 +258,7 @@ v16 = {
   "name": "householdCurrency",
   "plural": false,
   "selections": [
-    (v10/*: any*/),
+    (v11/*: any*/),
     (v2/*: any*/)
   ],
   "storageKey": null
@@ -298,8 +309,8 @@ return {
                           (v2/*: any*/),
                           (v3/*: any*/),
                           (v4/*: any*/),
-                          (v9/*: any*/),
-                          (v11/*: any*/)
+                          (v10/*: any*/),
+                          (v12/*: any*/)
                         ],
                         "storageKey": null
                       }
@@ -311,7 +322,7 @@ return {
               },
               {
                 "alias": null,
-                "args": (v12/*: any*/),
+                "args": (v13/*: any*/),
                 "concreteType": "InvestmentConnection",
                 "kind": "LinkedField",
                 "name": "investments",
@@ -335,8 +346,8 @@ return {
                         "selections": [
                           (v2/*: any*/),
                           (v3/*: any*/),
-                          (v13/*: any*/),
                           (v14/*: any*/),
+                          (v15/*: any*/),
                           {
                             "alias": null,
                             "args": null,
@@ -347,8 +358,8 @@ return {
                             "selections": [
                               (v3/*: any*/),
                               (v4/*: any*/),
-                              (v9/*: any*/),
-                              (v11/*: any*/)
+                              (v10/*: any*/),
+                              (v12/*: any*/)
                             ],
                             "storageKey": null
                           }
@@ -424,8 +435,8 @@ return {
                           (v2/*: any*/),
                           (v3/*: any*/),
                           (v4/*: any*/),
-                          (v15/*: any*/),
-                          (v16/*: any*/)
+                          (v16/*: any*/),
+                          (v17/*: any*/)
                         ],
                         "storageKey": null
                       }
@@ -437,7 +448,7 @@ return {
               },
               {
                 "alias": null,
-                "args": (v12/*: any*/),
+                "args": (v13/*: any*/),
                 "concreteType": "InvestmentConnection",
                 "kind": "LinkedField",
                 "name": "investments",
@@ -461,8 +472,8 @@ return {
                         "selections": [
                           (v2/*: any*/),
                           (v3/*: any*/),
-                          (v13/*: any*/),
                           (v14/*: any*/),
+                          (v15/*: any*/),
                           {
                             "alias": null,
                             "args": null,
@@ -473,8 +484,8 @@ return {
                             "selections": [
                               (v3/*: any*/),
                               (v4/*: any*/),
-                              (v15/*: any*/),
                               (v16/*: any*/),
+                              (v17/*: any*/),
                               (v2/*: any*/)
                             ],
                             "storageKey": null
@@ -499,16 +510,16 @@ return {
     ]
   },
   "params": {
-    "cacheID": "17cb4ce963daf8c3b9249ab1c15663fa",
+    "cacheID": "17dd3653ffd07fea82a3daa8382c1ca6",
     "id": null,
     "metadata": {},
     "name": "commandMenuDialogQuery",
     "operationKind": "query",
-    "text": "query commandMenuDialogQuery(\n  $householdId: ID!\n  $viewUserIds: [ID!]\n) {\n  node(id: $householdId) {\n    __typename\n    ... on Household {\n      merchants {\n        edges {\n          node {\n            id\n            name\n            icon\n          }\n        }\n      }\n      accounts(where: {archived: false, userIDIn: $viewUserIds}) {\n        edges {\n          node {\n            id\n            name\n            icon\n            user {\n              name\n              id\n            }\n            householdCurrency {\n              code\n              id\n            }\n          }\n        }\n      }\n      investments(where: {archived: false, userIDIn: $viewUserIds, hasAccountWith: {archived: false}}) {\n        edges {\n          node {\n            id\n            name\n            symbol\n            type\n            account {\n              name\n              icon\n              user {\n                name\n                id\n              }\n              householdCurrency {\n                code\n                id\n              }\n              id\n            }\n          }\n        }\n      }\n    }\n    id\n  }\n}\n"
+    "text": "query commandMenuDialogQuery(\n  $householdId: ID!\n  $viewUserIds: [ID!]\n) {\n  node(id: $householdId) {\n    __typename\n    ... on Household {\n      merchants {\n        edges {\n          node {\n            id\n            name\n            icon\n          }\n        }\n      }\n      accounts(where: {archived: false, userIDIn: $viewUserIds}) {\n        edges {\n          node {\n            id\n            name\n            icon\n            user {\n              name\n              isSynthetic\n              id\n            }\n            householdCurrency {\n              code\n              id\n            }\n          }\n        }\n      }\n      investments(where: {archived: false, userIDIn: $viewUserIds, hasAccountWith: {archived: false}}) {\n        edges {\n          node {\n            id\n            name\n            symbol\n            type\n            account {\n              name\n              icon\n              user {\n                name\n                isSynthetic\n                id\n              }\n              householdCurrency {\n                code\n                id\n              }\n              id\n            }\n          }\n        }\n      }\n    }\n    id\n  }\n}\n"
   }
 };
 })();
 
-(node as any).hash = "6c78124a0a396fc90d7d3d20b3110074";
+(node as any).hash = "5e8516c1a4a31a0625377e3a621a27ff";
 
 export default node;

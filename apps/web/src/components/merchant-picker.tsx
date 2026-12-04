@@ -1,3 +1,4 @@
+import selectedStyles from '@/components/selected-typeahead.module.css'
 import composerStyles from '@/components/transaction-composer/composer.module.css'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { useLingui } from '@lingui/react/macro'
@@ -191,6 +192,7 @@ function MerchantSearch({
   return (
     <Stack gap={3} className="min-w-0">
       <Typeahead<MerchantItem>
+        controlClassName={selectedStyles.control}
         label={label ?? t`Merchant`}
         isOptional
         placeholder={
@@ -198,6 +200,7 @@ function MerchantSearch({
         }
         searchSource={source}
         value={selected}
+        startIcon={value ? <MerchantAvatar merchant={value} /> : undefined}
         onChange={(item) => onChange(item?.merchant ?? null)}
         isDisabled={disabled}
         hasEntriesOnFocus

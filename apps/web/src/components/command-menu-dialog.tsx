@@ -42,6 +42,7 @@ const query = graphql`
               icon
               user {
                 name
+                isSynthetic
               }
               householdCurrency {
                 code
@@ -67,6 +68,7 @@ const query = graphql`
                 icon
                 user {
                   name
+                  isSynthetic
                 }
                 householdCurrency {
                   code
@@ -83,7 +85,7 @@ const query = graphql`
 type AccountIdentity = {
   name: string
   icon?: string | null
-  user: { name: string }
+  user: { name: string; isSynthetic?: boolean }
   householdCurrency: { code: string }
 }
 type PaletteItem = CommandSearchItem & {
@@ -185,7 +187,10 @@ export default function CommandMenuDialog({
             account: {
               name: account.name,
               icon: account.icon,
-              user: account.user,
+              user: {
+                name: account.user.name,
+                isSynthetic: account.user.isSynthetic,
+              },
               householdCurrency: account.householdCurrency,
             },
             keywords: `${account.user.name} ${account.householdCurrency.code}`,
@@ -215,7 +220,10 @@ export default function CommandMenuDialog({
             account: {
               name: account.name,
               icon: account.icon,
-              user: account.user,
+              user: {
+                name: account.user.name,
+                isSynthetic: account.user.isSynthetic,
+              },
               householdCurrency: account.householdCurrency,
             },
             keywords: `${investment.symbol} ${account.name} ${account.user.name} ${account.householdCurrency.code}`,

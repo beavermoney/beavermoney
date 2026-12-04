@@ -1,3 +1,4 @@
+import { Stack } from '@astryxdesign/core/Stack'
 import { CategoryGlyph } from '@/components/category-glyph'
 import { Icon as AstryxIcon } from '@astryxdesign/core/Icon'
 import {
@@ -33,7 +34,7 @@ export function CategoryIcon({
   )
 
   return (
-    <span aria-hidden="true">
+    <Stack as="span" aria-hidden="true" align="center" justify="center">
       {icon ? (
         <CategoryGlyph
           name={icon as IconName}
@@ -43,6 +44,6 @@ export function CategoryIcon({
       ) : (
         fallback
       )}
-    </span>
+    </Stack>
   )
 }

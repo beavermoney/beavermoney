@@ -36,6 +36,7 @@ export function ComposerChoice<T>({
   getSearchText,
   getKey,
   renderOption,
+  renderChoices,
   onChange,
   disabled,
   invalid,
@@ -54,6 +55,7 @@ export function ComposerChoice<T>({
   getKey: (item: T) => string
   getSearchText?: (item: T) => string
   renderOption?: (item: T) => ReactNode
+  renderChoices?: (onChange: (item: T) => void) => ReactNode
   onChange: (item: T) => void
   disabled?: boolean
   invalid?: boolean
@@ -135,37 +137,48 @@ export function ComposerChoice<T>({
       <ComposerEditor name={name}>
         <Stack gap={3} className={composerStyles['composer-choice']}>
           <Text type="label">{label}</Text>
-          {searchable && (
-            <TextInput
-              label={t`Search ${label.toLowerCase()}`}
-              placeholder={t`Search ${label.toLowerCase()}`}
-              isLabelHidden
-              value={query}
-              onChange={setQuery}
-            />
-          )}
-          <Stack className={composerStyles['composer-choice-results']}>
-            <Stack gap={2}>
-              {matches.map((item) => (
-                <Card key={getKey(item)} padding={0}>
-                  <Item
-                    density="spacious"
-                    label={renderOption?.(item) ?? getLabel(item)}
-                    isSelected={value != null && getKey(item) === getKey(value)}
-                    onClick={() => {
-                      onChange(item)
-                      if (closeOnSelect) composer.setEditor(null)
-                    }}
-                  />
-                </Card>
-              ))}
-              {matches.length === 0 && (
-                <Text type="supporting">
-                  <Trans>No matching options.</Trans>
-                </Text>
+          {renderChoices ? (
+            renderChoices((item) => {
+              onChange(item)
+              if (closeOnSelect) composer.setEditor(null)
+            })
+          ) : (
+            <>
+              {searchable && (
+                <TextInput
+                  label={t`Search ${label.toLowerCase()}`}
+                  placeholder={t`Search ${label.toLowerCase()}`}
+                  isLabelHidden
+                  value={query}
+                  onChange={setQuery}
+                />
               )}
-            </Stack>
-          </Stack>
+              <Stack className={composerStyles['composer-choice-results']}>
+                <Stack gap={2}>
+                  {matches.map((item) => (
+                    <Card key={getKey(item)} padding={0}>
+                      <Item
+                        density="spacious"
+                        label={renderOption?.(item) ?? getLabel(item)}
+                        isSelected={
+                          value != null && getKey(item) === getKey(value)
+                        }
+                        onClick={() => {
+                          onChange(item)
+                          if (closeOnSelect) composer.setEditor(null)
+                        }}
+                      />
+                    </Card>
+                  ))}
+                  {matches.length === 0 && (
+                    <Text type="supporting">
+                      <Trans>No matching options.</Trans>
+                    </Text>
+                  )}
+                </Stack>
+              </Stack>
+            </>
+          )}
         </Stack>
       </ComposerEditor>
     </>

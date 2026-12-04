@@ -1,0 +1,18 @@
+/* Typeahead exposes no plain selected-value variant. Scope this refinement to
+   the transaction category and merchant fields, preserving its native input,
+   keyboard editing, clear control, and fixed-height selected-value overlay. */
+.control {
+  column-gap: var(--spacing-2);
+}
+
+.control :global(.astryx-token) {
+  inset-inline-start: 0;
+  inset-block: 0;
+  margin-block: auto;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  padding-inline: 0;
+  margin-inline: 0;
+  font: inherit;
+}

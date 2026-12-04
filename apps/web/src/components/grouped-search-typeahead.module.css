@@ -1,0 +1,4 @@
+.popup {
+  width: anchor-size(width);
+  max-width: calc(100vw - var(--spacing-6));
+}
