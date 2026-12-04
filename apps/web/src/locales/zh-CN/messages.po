@@ -252,6 +252,10 @@ msgstr "用于持有投资的账户，例如证券账户"
 msgid "Actions for {0}"
 msgstr "{0}的操作"
 
+#: src/routes/_user/household/$householdId/transactions/-components/transaction-category-picker.tsx
+msgid "Add “{label}”"
+msgstr "添加“{label}”"
+
 #: src/components/merchant-picker.tsx
 msgid "Add “{name}”"
 msgstr "添加“{name}”"
@@ -272,7 +276,9 @@ msgstr "添加账户"
 msgid "Add amount"
 msgstr "添加金额"
 
+#: src/components/category-create-dialog.tsx
 #: src/routes/_user/household/$householdId/categories/-components/categories-panel.tsx
+#: src/routes/_user/household/$householdId/transactions/-components/transaction-category-picker.tsx
 msgid "Add category"
 msgstr "添加分类"
 
@@ -489,6 +495,7 @@ msgstr "按代码"
 msgid "Calculator"
 msgstr "计算器式"
 
+#: src/components/category-create-dialog.tsx
 #: src/components/date-period-filter.tsx
 #: src/routes/_user/household/$householdId/-components/snapshot-dialog.tsx
 #: src/routes/_user/household/$householdId/accounts/$accountId/route.tsx
@@ -564,11 +571,16 @@ msgstr "分类（可选）"
 msgid "Category deleted!"
 msgstr "分类已删除！"
 
+#: src/components/category-create-dialog.tsx
+msgid "Category name"
+msgstr "分类名称"
+
 #: src/routes/_user/household/$householdId/categories/-components/edit-category.tsx
 #: src/routes/_user/household/$householdId/categories/-components/new-category.tsx
 msgid "Category name must be at least 1 character."
 msgstr "分类名称不能为空。"
 
+#: src/components/category-create-dialog.tsx
 #: src/routes/_user/household/$householdId/categories/-components/edit-category.tsx
 #: src/routes/_user/household/$householdId/categories/-components/new-category.tsx
 msgid "Category name must be at most 32 characters."
@@ -633,6 +645,10 @@ msgstr "选择账户"
 #: src/routes/_user/household/$householdId/transactions/-components/investment-start.tsx
 msgid "Choose an investment"
 msgstr "选择投资"
+
+#: src/components/category-create-dialog.tsx
+msgid "Choose category icon"
+msgstr "选择分类图标"
 
 #: src/components/date-period-filter.tsx
 msgid "Choose date view"
@@ -760,6 +776,7 @@ msgstr "无法更新日期，请重试。"
 msgid "Count"
 msgstr "笔数"
 
+#: src/components/category-create-dialog.tsx
 #: src/routes/_user/household/$householdId/categories/-components/new-category.tsx
 #: src/routes/_user/household/$householdId/investments/-components/new-investment.tsx
 #: src/routes/_user/household/$householdId/subscriptions/-components/new-subscription.tsx
@@ -786,6 +803,7 @@ msgstr "创建快照"
 msgid "Create Your Household"
 msgstr "创建你的家庭"
 
+#: src/components/category-create-dialog.tsx
 #: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
 #: src/routes/_user/household/$householdId/categories/-components/new-category.tsx
 #: src/routes/_user/household/$householdId/investments/-components/new-investment.tsx
@@ -1463,6 +1481,7 @@ msgstr "不为以下任一项"
 msgid "Join us on Discord"
 msgstr "加入 Discord 社区"
 
+#: src/components/account-avatar.tsx
 #: src/routes/_user/household/$householdId/settings/-components/members-settings.tsx
 msgid "Joint"
 msgstr "共同持有"
@@ -1561,6 +1580,10 @@ msgstr "正在加载内容"
 #: src/routes/_user/household/$householdId/transactions/-components/transaction-day-summary.tsx
 msgid "Loading daily totals"
 msgstr "正在加载每日汇总"
+
+#: src/components/category-create-dialog.tsx
+msgid "Loading icons..."
+msgstr "正在加载图标…"
 
 #: src/routes/_user/household/$householdId/transactions/-components/transactions-table.tsx
 msgid "Loading more transactions…"
@@ -1771,6 +1794,7 @@ msgstr "我的家庭"
 msgid "My Household"
 msgstr "我的家庭"
 
+#: src/components/category-create-dialog.tsx
 #: src/routes/_user/household/$householdId/accounts/-components/edit-account.tsx
 #: src/routes/_user/household/$householdId/categories/-components/edit-category.tsx
 #: src/routes/_user/household/$householdId/categories/-components/new-category.tsx
@@ -1902,6 +1926,10 @@ msgstr "没有刷新任何数据"
 msgid "No holdings"
 msgstr "暂无持仓"
 
+#: src/components/category-icon-grid.tsx
+msgid "No icon"
+msgstr "不使用图标"
+
 #: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
 #: src/routes/_user/household/$householdId/categories/-components/new-category.tsx
 #: src/routes/_user/household/$householdId/investments/-components/new-investment.tsx
@@ -1928,6 +1956,10 @@ msgstr "没有匹配的账户。"
 msgid "No matching categories."
 msgstr "没有匹配的分类。"
 
+#: src/components/category-icon-grid.tsx
+msgid "No matching icons."
+msgstr "没有匹配的图标。"
+
 #: src/routes/_user/household/$householdId/transactions/-components/transaction-investment-picker.tsx
 msgid "No matching investments available."
 msgstr "没有匹配的投资。"
@@ -1936,6 +1968,8 @@ msgstr "没有匹配的投资。"
 msgid "No matching merchants."
 msgstr "没有匹配的商户。"
 
+#: src/components/grouped-search-choices.tsx
+#: src/components/grouped-search-typeahead.tsx
 #: src/components/search-select.tsx
 #: src/components/transaction-composer/controls.tsx
 msgid "No matching options."
@@ -2397,6 +2431,7 @@ msgid "Search"
 msgstr "搜索"
 
 #. placeholder {0}: label.toLowerCase()
+#: src/components/grouped-search-choices.tsx
 #: src/components/search-select.tsx
 #: src/components/transaction-composer/controls.tsx
 msgid "Search {0}"
@@ -2418,6 +2453,7 @@ msgstr "搜索账户、代码、商户或所有者…"
 msgid "Search categories"
 msgstr "搜索分类"
 
+#: src/components/category-icon-grid.tsx
 #: src/components/icon-picker.tsx
 msgid "Search icons"
 msgstr "搜索图标"
@@ -2430,9 +2466,17 @@ msgstr "搜索投资"
 msgid "Search merchants"
 msgstr "搜索商户"
 
+#: src/routes/_user/household/$householdId/transactions/-components/transaction-category-picker.tsx
+msgid "Search or add a category"
+msgstr "搜索或添加分类"
+
 #: src/components/merchant-picker.tsx
 msgid "Search or add a merchant"
 msgstr "搜索或添加商户"
+
+#: src/components/category-icon-grid.tsx
+msgid "Search results"
+msgstr "搜索结果"
 
 #: src/components/transaction-power-search.tsx
 msgid "Search transactions"
@@ -2445,10 +2489,6 @@ msgstr "搜索交易或添加筛选条件…"
 #: src/components/transaction-power-search.tsx
 msgid "Searching…"
 msgstr "正在搜索…"
-
-#: src/routes/_user/household/$householdId/transactions/-components/transaction-category-picker.tsx
-msgid "Select a category"
-msgstr "选择分类"
 
 #: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
 #: src/routes/_user/household/$householdId/subscriptions/-components/edit-subscription.tsx
@@ -2651,6 +2691,10 @@ msgstr "订阅"
 msgid "Subtract"
 msgstr "减去"
 
+#: src/components/category-icon-grid.tsx
+msgid "Suggested icons"
+msgstr "推荐图标"
+
 #: src/routes/_user/household/$householdId/settings/-components/general-settings.tsx
 msgid "Sunday"
 msgstr "星期日"
@@ -2829,6 +2873,10 @@ msgstr "收取总额"
 #: src/routes/_user/household/$householdId/transactions/-components/new-sell.tsx
 msgid "Total received must be positive"
 msgstr "收取总额必须大于零"
+
+#: src/routes/_user/household/$householdId/merchants/-components/merchant-statistics.tsx
+msgid "Total spend"
+msgstr "总支出"
 
 #: src/components/average-cost-prompt-surface.tsx
 msgid "Trade saved. Enter your updated average cost per share."

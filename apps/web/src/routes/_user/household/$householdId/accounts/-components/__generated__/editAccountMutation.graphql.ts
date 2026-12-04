@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<8e9643235d039130cc3a4eaf9601fb4e>>
+ * @generated SignedSource<<fae6f05a62bb83f3065f999ab51a8028>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -211,6 +211,13 @@ return {
                 "plural": false,
                 "selections": [
                   (v3/*: any*/),
+                  {
+                    "alias": null,
+                    "args": null,
+                    "kind": "ScalarField",
+                    "name": "isSynthetic",
+                    "storageKey": null
+                  },
                   (v2/*: any*/)
                 ],
                 "storageKey": null
@@ -238,12 +245,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "74d2bed726f1375aadea315876c302b4",
+    "cacheID": "b07057cad50f3734fe0440074ab86d95",
     "id": null,
     "metadata": {},
     "name": "editAccountMutation",
     "operationKind": "mutation",
-    "text": "mutation editAccountMutation(\n  $id: ID!\n  $input: UpdateAccountInput!\n) {\n  updateAccount(id: $id, input: $input) {\n    node {\n      id\n      name\n      icon\n      category\n      ...accountCardFragment\n    }\n  }\n}\n\nfragment accountCardFragment on Account {\n  id\n  name\n  type\n  icon\n  latestTransaction {\n    datetime\n    id\n  }\n  householdCurrency {\n    code\n    id\n  }\n  user {\n    name\n    id\n  }\n  value\n  balance\n}\n"
+    "text": "mutation editAccountMutation(\n  $id: ID!\n  $input: UpdateAccountInput!\n) {\n  updateAccount(id: $id, input: $input) {\n    node {\n      id\n      name\n      icon\n      category\n      ...accountCardFragment\n    }\n  }\n}\n\nfragment accountCardFragment on Account {\n  id\n  name\n  type\n  icon\n  latestTransaction {\n    datetime\n    id\n  }\n  householdCurrency {\n    code\n    id\n  }\n  user {\n    name\n    isSynthetic\n    id\n  }\n  value\n  balance\n}\n"
   }
 };
 })();

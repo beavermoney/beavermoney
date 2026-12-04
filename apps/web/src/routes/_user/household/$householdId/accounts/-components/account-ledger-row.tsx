@@ -62,6 +62,7 @@ const AccountLedgerRowFragment = graphql`
     }
     user {
       name
+      isSynthetic
     }
   }
 `
@@ -145,7 +146,14 @@ export function AccountLedgerRow({
           >
             <Stack direction="horizontal" gap={3} align="center">
               <AccountAvatar
-                account={{ name: data.name, icon: data.icon, user: data.user }}
+                account={{
+                  name: data.name,
+                  icon: data.icon,
+                  user: {
+                    name: data.user.name,
+                    isSynthetic: data.user.isSynthetic,
+                  },
+                }}
               />
               <Stack direction="vertical" gap={1} className="min-w-0 flex-1">
                 <Stack

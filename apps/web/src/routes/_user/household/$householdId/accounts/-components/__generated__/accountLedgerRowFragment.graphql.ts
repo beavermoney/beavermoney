@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<e3e2c42df5e1bc7de96e5b25a43e99d5>>
+ * @generated SignedSource<<7c9d33cab29c350eb16e6c7b8807b194>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -47,6 +47,7 @@ export type accountLedgerRowFragment$data = {
   readonly name: string;
   readonly type: AccountType;
   readonly user: {
+    readonly isSynthetic: boolean;
     readonly name: string;
   };
   readonly value: string;
@@ -235,7 +236,14 @@ return {
       "name": "user",
       "plural": false,
       "selections": [
-        (v1/*: any*/)
+        (v1/*: any*/),
+        {
+          "alias": null,
+          "args": null,
+          "kind": "ScalarField",
+          "name": "isSynthetic",
+          "storageKey": null
+        }
       ],
       "storageKey": null
     }
@@ -245,6 +253,6 @@ return {
 };
 })();
 
-(node as any).hash = "2a134e36a439f950bd56ba2e0f317154";
+(node as any).hash = "cfce65f111e5eb2a2d10d2f3c3c468fc";
 
 export default node;

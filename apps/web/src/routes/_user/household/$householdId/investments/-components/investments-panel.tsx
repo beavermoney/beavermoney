@@ -1,3 +1,4 @@
+import { AccountAvatar } from '@/components/account-avatar'
 import groupStyles from '@/components/layouts/grouped-list.module.css'
 import { Card } from '@astryxdesign/core/Card'
 import { useLingui } from '@lingui/react/macro'
@@ -56,6 +57,11 @@ const InvestmentsPanelFragment = graphql`
           amount
           value
           account {
+            icon
+            user {
+              name
+              isSynthetic
+            }
             name
             id
             householdCurrency {
@@ -243,17 +249,36 @@ export function InvestmentsPanel({ fragmentRef }: InvestmentsPanelProps) {
                       vAlign="center"
                       gap={3}
                     >
-                      <VStack gap={1} className="min-w-0">
-                        <Text type="label" maxLines={2}>
-                          {groupLabel}
-                        </Text>
-                        {totalShares !== null && totalShares > 0 && (
-                          <Text type="supporting" hasTabularNumbers>
-                            {isPrivacyModeEnabled ? '•••' : totalShares}{' '}
-                            <Trans>shares</Trans>
-                          </Text>
+                      <HStack
+                        gap={2}
+                        vAlign="center"
+                        className="min-w-0 flex-1"
+                      >
+                        {groupByOption === 'account' && (
+                          <AccountAvatar
+                            account={{
+                              name: investments[0].node.account.name,
+                              icon: investments[0].node.account.icon,
+                              user: {
+                                name: investments[0].node.account.user.name,
+                                isSynthetic:
+                                  investments[0].node.account.user.isSynthetic,
+                              },
+                            }}
+                          />
                         )}
-                      </VStack>
+                        <VStack gap={1} className="min-w-0">
+                          <Text type="label" maxLines={2}>
+                            {groupLabel}
+                          </Text>
+                          {totalShares !== null && totalShares > 0 && (
+                            <Text type="supporting" hasTabularNumbers>
+                              {isPrivacyModeEnabled ? '•••' : totalShares}{' '}
+                              <Trans>shares</Trans>
+                            </Text>
+                          )}
+                        </VStack>
+                      </HStack>
                       <VStack gap={1} hAlign="end">
                         <Text
                           color="secondary"

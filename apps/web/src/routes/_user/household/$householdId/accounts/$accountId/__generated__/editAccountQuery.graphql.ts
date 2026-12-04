@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<152074b4b765209bd95f576bcfff5635>>
+ * @generated SignedSource<<5cf2680bf079e0cb8a4a2b3dacab26c7>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -130,6 +130,13 @@ return {
                 "plural": false,
                 "selections": [
                   (v3/*: any*/),
+                  {
+                    "alias": null,
+                    "args": null,
+                    "kind": "ScalarField",
+                    "name": "isSynthetic",
+                    "storageKey": null
+                  },
                   (v2/*: any*/)
                 ],
                 "storageKey": null
@@ -144,12 +151,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "f11846bbd6026a5adf93e1d6cc497232",
+    "cacheID": "574bc892386b60c35433e8d9ae74b450",
     "id": null,
     "metadata": {},
     "name": "editAccountQuery",
     "operationKind": "query",
-    "text": "query editAccountQuery(\n  $id: ID!\n) {\n  node(id: $id) {\n    __typename\n    ... on Account {\n      id\n      ...editAccountFragment\n    }\n    id\n  }\n}\n\nfragment editAccountFragment on Account {\n  id\n  name\n  icon\n  user {\n    name\n    id\n  }\n}\n"
+    "text": "query editAccountQuery(\n  $id: ID!\n) {\n  node(id: $id) {\n    __typename\n    ... on Account {\n      id\n      ...editAccountFragment\n    }\n    id\n  }\n}\n\nfragment editAccountFragment on Account {\n  id\n  name\n  icon\n  user {\n    name\n    isSynthetic\n    id\n  }\n}\n"
   }
 };
 })();

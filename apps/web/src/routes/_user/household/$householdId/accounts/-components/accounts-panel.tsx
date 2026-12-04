@@ -275,9 +275,6 @@ export function AccountsPanel({ fragmentRef }: AccountsListPageProps) {
                   </Text>
                 </HStack>
               ))}
-              <Text type="supporting" color="secondary">
-                {displayCurrencyCode}
-              </Text>
             </VStack>
           </Card>
         ) : (
@@ -293,7 +290,6 @@ export function AccountsPanel({ fragmentRef }: AccountsListPageProps) {
                       liability: index === 2,
                     })}
                   </Heading>
-                  <Text type="supporting">{displayCurrencyCode}</Text>
                 </VStack>
               </Card>
             ))}

@@ -29,6 +29,7 @@ export const editAccountFragment = graphql`
     icon
     user {
       name
+      isSynthetic
     }
   }
 `
@@ -117,7 +118,14 @@ export function EditAccount({ fragmentRef }: EditAccountProps) {
         <Stack direction="vertical" gap={2} as="header">
           <Stack direction="horizontal" gap={3} align="center">
             <AccountAvatar
-              account={{ name: data.name, icon: data.icon, user: data.user }}
+              account={{
+                name: data.name,
+                icon: data.icon,
+                user: {
+                  name: data.user.name,
+                  isSynthetic: data.user.isSynthetic,
+                },
+              }}
             />
             <Stack direction="vertical" gap={4}>
               <Heading level={2}>
