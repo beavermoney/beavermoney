@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<e151355cc588fc4a87d29d18a63465e5>>
+ * @generated SignedSource<<b9421d1f10d9ca39a51c73ae3897742d>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -88,6 +88,13 @@ v7 = {
   "plural": false,
   "selections": [
     (v3/*: any*/),
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "isSynthetic",
+      "storageKey": null
+    },
     (v0/*: any*/)
   ],
   "storageKey": null
@@ -244,12 +251,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "eff419274922ebc52d8822acdaf8de56",
+    "cacheID": "75dea905f8c53b9fcda5b230d6fd9fcf",
     "id": null,
     "metadata": {},
     "name": "accountsSettingsQuery",
     "operationKind": "query",
-    "text": "query accountsSettingsQuery {\n  household {\n    id\n  }\n  ...accountSettingsFragment\n}\n\nfragment accountSettingsFragment on Query {\n  investments(where: {archived: true}) {\n    edges {\n      node {\n        id\n        name\n        symbol\n        type\n        archived\n        account {\n          name\n          icon\n          archived\n          user {\n            name\n            id\n          }\n          id\n        }\n        ...investmentArchiveActionFragment\n      }\n    }\n  }\n  accounts(where: {archived: true}) {\n    edges {\n      node {\n        id\n        name\n        icon\n        type\n        archived\n        user {\n          name\n          id\n        }\n        householdCurrency {\n          code\n          id\n        }\n      }\n    }\n  }\n}\n\nfragment investmentArchiveActionFragment on Investment {\n  id\n  archived\n  amount\n  account {\n    archived\n    id\n  }\n}\n"
+    "text": "query accountsSettingsQuery {\n  household {\n    id\n  }\n  ...accountSettingsFragment\n}\n\nfragment accountSettingsFragment on Query {\n  investments(where: {archived: true}) {\n    edges {\n      node {\n        id\n        name\n        symbol\n        type\n        archived\n        account {\n          name\n          icon\n          archived\n          user {\n            name\n            isSynthetic\n            id\n          }\n          id\n        }\n        ...investmentArchiveActionFragment\n      }\n    }\n  }\n  accounts(where: {archived: true}) {\n    edges {\n      node {\n        id\n        name\n        icon\n        type\n        archived\n        user {\n          name\n          isSynthetic\n          id\n        }\n        householdCurrency {\n          code\n          id\n        }\n      }\n    }\n  }\n}\n\nfragment investmentArchiveActionFragment on Investment {\n  id\n  archived\n  amount\n  account {\n    archived\n    id\n  }\n}\n"
   }
 };
 })();

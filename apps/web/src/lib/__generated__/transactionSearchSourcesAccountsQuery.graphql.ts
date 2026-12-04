@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<352acc0e5aa6ce31c47d6d47449623d2>>
+ * @generated SignedSource<<ce586db41a5b013bb67953c137dbe7bc>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -1313,6 +1313,7 @@ export type transactionSearchSourcesAccountsQuery$data = {
           readonly name: string;
           readonly type: AccountType;
           readonly user: {
+            readonly isSynthetic: boolean;
             readonly name: string;
           };
         } | null | undefined;
@@ -1384,6 +1385,13 @@ v7 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
+  "name": "isSynthetic",
+  "storageKey": null
+},
+v8 = {
+  "alias": null,
+  "args": null,
+  "kind": "ScalarField",
   "name": "code",
   "storageKey": null
 };
@@ -1439,7 +1447,8 @@ return {
                         "name": "user",
                         "plural": false,
                         "selections": [
-                          (v3/*: any*/)
+                          (v3/*: any*/),
+                          (v7/*: any*/)
                         ],
                         "storageKey": null
                       },
@@ -1451,7 +1460,7 @@ return {
                         "name": "householdCurrency",
                         "plural": false,
                         "selections": [
-                          (v7/*: any*/)
+                          (v8/*: any*/)
                         ],
                         "storageKey": null
                       }
@@ -1523,6 +1532,7 @@ return {
                         "plural": false,
                         "selections": [
                           (v3/*: any*/),
+                          (v7/*: any*/),
                           (v2/*: any*/)
                         ],
                         "storageKey": null
@@ -1535,7 +1545,7 @@ return {
                         "name": "householdCurrency",
                         "plural": false,
                         "selections": [
-                          (v7/*: any*/),
+                          (v8/*: any*/),
                           (v2/*: any*/)
                         ],
                         "storageKey": null
@@ -1556,16 +1566,16 @@ return {
     ]
   },
   "params": {
-    "cacheID": "0b6ba87942d395f30478272d9c92e08e",
+    "cacheID": "eb9f17b142a146618e813ae71e305990",
     "id": null,
     "metadata": {},
     "name": "transactionSearchSourcesAccountsQuery",
     "operationKind": "query",
-    "text": "query transactionSearchSourcesAccountsQuery(\n  $where: AccountWhereInput\n) {\n  household {\n    accounts(first: 20, where: $where) {\n      edges {\n        node {\n          id\n          name\n          icon\n          type\n          balance\n          user {\n            name\n            id\n          }\n          householdCurrency {\n            code\n            id\n          }\n        }\n      }\n    }\n    id\n  }\n}\n"
+    "text": "query transactionSearchSourcesAccountsQuery(\n  $where: AccountWhereInput\n) {\n  household {\n    accounts(first: 20, where: $where) {\n      edges {\n        node {\n          id\n          name\n          icon\n          type\n          balance\n          user {\n            name\n            isSynthetic\n            id\n          }\n          householdCurrency {\n            code\n            id\n          }\n        }\n      }\n    }\n    id\n  }\n}\n"
   }
 };
 })();
 
-(node as any).hash = "610bd7340ff5fb52dad9b6e27a4f94dc";
+(node as any).hash = "e5c7074743994a76571753aba3fc3b63";
 
 export default node;

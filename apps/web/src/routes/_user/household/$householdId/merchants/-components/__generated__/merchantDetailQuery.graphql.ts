@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<a52e8c07814cb3ba39cd42697a8c1b48>>
+ * @generated SignedSource<<9924c94024a8987c954b0cd6de35f3e1>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -1307,6 +1307,9 @@ export type merchantDetailQuery$variables = {
 };
 export type merchantDetailQuery$data = {
   readonly household: {
+    readonly filteredTransactions: {
+      readonly totalCount: number;
+    };
     readonly merchantInsights?: {
       readonly currencyCode: string;
       readonly unassigned: {
@@ -1323,11 +1326,6 @@ export type merchantDetailQuery$data = {
     readonly insights?: {
       readonly currencyCode: string;
       readonly lifetime: {
-        readonly average: string;
-        readonly total: string;
-        readonly transactionCount: number;
-      };
-      readonly period: {
         readonly average: string;
         readonly total: string;
         readonly transactionCount: number;
@@ -1403,25 +1401,26 @@ v9 = {
   "name": "icon",
   "storageKey": null
 },
-v10 = {
+v10 = [
+  {
+    "alias": null,
+    "args": null,
+    "kind": "ScalarField",
+    "name": "totalCount",
+    "storageKey": null
+  }
+],
+v11 = {
   "alias": null,
   "args": null,
   "concreteType": "TransactionConnection",
   "kind": "LinkedField",
   "name": "transactions",
   "plural": false,
-  "selections": [
-    {
-      "alias": null,
-      "args": null,
-      "kind": "ScalarField",
-      "name": "totalCount",
-      "storageKey": null
-    }
-  ],
+  "selections": (v10/*: any*/),
   "storageKey": null
 },
-v11 = [
+v12 = [
   {
     "fields": [
       {
@@ -1444,14 +1443,14 @@ v11 = [
     "variableName": "viewUserIds"
   }
 ],
-v12 = {
+v13 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "currencyCode",
   "storageKey": null
 },
-v13 = [
+v14 = [
   {
     "alias": null,
     "args": null,
@@ -1474,25 +1473,15 @@ v13 = [
     "storageKey": null
   }
 ],
-v14 = {
+v15 = {
   "alias": null,
-  "args": (v11/*: any*/),
+  "args": (v12/*: any*/),
   "concreteType": "MerchantInsights",
   "kind": "LinkedField",
   "name": "insights",
   "plural": false,
   "selections": [
-    (v12/*: any*/),
-    {
-      "alias": null,
-      "args": null,
-      "concreteType": "MerchantSpendSummary",
-      "kind": "LinkedField",
-      "name": "period",
-      "plural": false,
-      "selections": (v13/*: any*/),
-      "storageKey": null
-    },
+    (v13/*: any*/),
     {
       "alias": null,
       "args": null,
@@ -1500,40 +1489,11 @@ v14 = {
       "kind": "LinkedField",
       "name": "lifetime",
       "plural": false,
-      "selections": (v13/*: any*/),
+      "selections": (v14/*: any*/),
       "storageKey": null
     }
   ],
   "storageKey": null
-},
-v15 = {
-  "condition": "assigned",
-  "kind": "Condition",
-  "passingValue": false,
-  "selections": [
-    {
-      "alias": null,
-      "args": (v11/*: any*/),
-      "concreteType": "MerchantOverview",
-      "kind": "LinkedField",
-      "name": "merchantInsights",
-      "plural": false,
-      "selections": [
-        (v12/*: any*/),
-        {
-          "alias": null,
-          "args": null,
-          "concreteType": "MerchantSpendSummary",
-          "kind": "LinkedField",
-          "name": "unassigned",
-          "plural": false,
-          "selections": (v13/*: any*/),
-          "storageKey": null
-        }
-      ],
-      "storageKey": null
-    }
-  ]
 },
 v16 = {
   "kind": "Variable",
@@ -1541,6 +1501,48 @@ v16 = {
   "variableName": "where"
 },
 v17 = [
+  (v16/*: any*/)
+],
+v18 = {
+  "alias": "filteredTransactions",
+  "args": (v17/*: any*/),
+  "concreteType": "TransactionConnection",
+  "kind": "LinkedField",
+  "name": "transactions",
+  "plural": false,
+  "selections": (v10/*: any*/),
+  "storageKey": null
+},
+v19 = {
+  "condition": "assigned",
+  "kind": "Condition",
+  "passingValue": false,
+  "selections": [
+    {
+      "alias": null,
+      "args": (v12/*: any*/),
+      "concreteType": "MerchantOverview",
+      "kind": "LinkedField",
+      "name": "merchantInsights",
+      "plural": false,
+      "selections": [
+        (v13/*: any*/),
+        {
+          "alias": null,
+          "args": null,
+          "concreteType": "MerchantSpendSummary",
+          "kind": "LinkedField",
+          "name": "unassigned",
+          "plural": false,
+          "selections": (v14/*: any*/),
+          "storageKey": null
+        }
+      ],
+      "storageKey": null
+    }
+  ]
+},
+v20 = [
   {
     "kind": "Literal",
     "name": "first",
@@ -1556,21 +1558,21 @@ v17 = [
   },
   (v16/*: any*/)
 ],
-v18 = {
+v21 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "type",
   "storageKey": null
 },
-v19 = {
+v22 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "amount",
   "storageKey": null
 },
-v20 = {
+v23 = {
   "alias": null,
   "args": null,
   "concreteType": "HouseholdCurrency",
@@ -1589,7 +1591,7 @@ v20 = {
   ],
   "storageKey": null
 },
-v21 = {
+v24 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
@@ -1629,8 +1631,8 @@ return {
                   (v7/*: any*/),
                   (v8/*: any*/),
                   (v9/*: any*/),
-                  (v10/*: any*/),
-                  (v14/*: any*/)
+                  (v11/*: any*/),
+                  (v15/*: any*/)
                 ],
                 "type": "Merchant",
                 "abstractKey": null
@@ -1648,11 +1650,10 @@ return {
         "name": "household",
         "plural": false,
         "selections": [
-          (v15/*: any*/),
+          (v18/*: any*/),
+          (v19/*: any*/),
           {
-            "args": [
-              (v16/*: any*/)
-            ],
+            "args": (v17/*: any*/),
             "kind": "FragmentSpread",
             "name": "transactionsListFragment"
           }
@@ -1684,11 +1685,12 @@ return {
         "name": "household",
         "plural": false,
         "selections": [
-          (v15/*: any*/),
+          (v18/*: any*/),
+          (v19/*: any*/),
           (v7/*: any*/),
           {
             "alias": null,
-            "args": (v17/*: any*/),
+            "args": (v20/*: any*/),
             "concreteType": "TransactionConnection",
             "kind": "LinkedField",
             "name": "transactions",
@@ -1733,7 +1735,7 @@ return {
                         "name": "category",
                         "plural": false,
                         "selections": [
-                          (v18/*: any*/),
+                          (v21/*: any*/),
                           (v7/*: any*/),
                           (v8/*: any*/),
                           (v9/*: any*/)
@@ -1748,7 +1750,7 @@ return {
                         "name": "transactionEntries",
                         "plural": true,
                         "selections": [
-                          (v19/*: any*/),
+                          (v22/*: any*/),
                           {
                             "alias": null,
                             "args": null,
@@ -1769,7 +1771,7 @@ return {
                                 ],
                                 "storageKey": null
                               },
-                              (v20/*: any*/),
+                              (v23/*: any*/),
                               (v7/*: any*/),
                               (v8/*: any*/)
                             ],
@@ -1809,7 +1811,7 @@ return {
                         "plural": true,
                         "selections": [
                           (v7/*: any*/),
-                          (v19/*: any*/),
+                          (v22/*: any*/),
                           {
                             "alias": null,
                             "args": null,
@@ -1833,7 +1835,7 @@ return {
                                 "name": "symbol",
                                 "storageKey": null
                               },
-                              (v18/*: any*/),
+                              (v21/*: any*/),
                               {
                                 "alias": null,
                                 "args": null,
@@ -1847,7 +1849,7 @@ return {
                                 ],
                                 "storageKey": null
                               },
-                              (v20/*: any*/),
+                              (v23/*: any*/),
                               (v7/*: any*/)
                             ],
                             "storageKey": null
@@ -1855,7 +1857,7 @@ return {
                         ],
                         "storageKey": null
                       },
-                      (v21/*: any*/)
+                      (v24/*: any*/)
                     ],
                     "storageKey": null
                   },
@@ -1911,7 +1913,7 @@ return {
           },
           {
             "alias": null,
-            "args": (v17/*: any*/),
+            "args": (v20/*: any*/),
             "filters": [
               "where",
               "orderBy"
@@ -1937,15 +1939,15 @@ return {
             "name": "node",
             "plural": false,
             "selections": [
-              (v21/*: any*/),
+              (v24/*: any*/),
               (v7/*: any*/),
               {
                 "kind": "InlineFragment",
                 "selections": [
                   (v8/*: any*/),
                   (v9/*: any*/),
-                  (v10/*: any*/),
-                  (v14/*: any*/)
+                  (v11/*: any*/),
+                  (v15/*: any*/)
                 ],
                 "type": "Merchant",
                 "abstractKey": null
@@ -1958,16 +1960,16 @@ return {
     ]
   },
   "params": {
-    "cacheID": "4288280601b4661f175834da2972db1e",
+    "cacheID": "b121cac37ba4d04f534abc1e7019714b",
     "id": null,
     "metadata": {},
     "name": "merchantDetailQuery",
     "operationKind": "query",
-    "text": "query merchantDetailQuery(\n  $id: ID!\n  $assigned: Boolean!\n  $startDate: Time!\n  $endDate: Time!\n  $viewUserIds: [ID!]\n  $where: TransactionWhereInput!\n) {\n  node(id: $id) @include(if: $assigned) {\n    __typename\n    ... on Merchant {\n      id\n      name\n      icon\n      transactions {\n        totalCount\n      }\n      insights(period: {startDate: $startDate, endDate: $endDate}, viewUserIDs: $viewUserIds) {\n        currencyCode\n        period {\n          total\n          transactionCount\n          average\n        }\n        lifetime {\n          total\n          transactionCount\n          average\n        }\n      }\n    }\n    id\n  }\n  household {\n    merchantInsights(period: {startDate: $startDate, endDate: $endDate}, viewUserIDs: $viewUserIds) @skip(if: $assigned) {\n      currencyCode\n      unassigned {\n        total\n        transactionCount\n        average\n      }\n    }\n    ...transactionsListFragment_3FC4Qo\n    id\n  }\n}\n\nfragment transactionCardFragment on Transaction {\n  id\n  excludeFromReports\n  pending\n  merchant {\n    id\n    name\n    icon\n  }\n  transactionEntries {\n    id\n    amount\n    account {\n      name\n      householdCurrency {\n        code\n        id\n      }\n      id\n    }\n  }\n  investmentLots {\n    id\n    amount\n    price\n    investment {\n      name\n      symbol\n      type\n      account {\n        name\n        id\n      }\n      householdCurrency {\n        code\n        id\n      }\n      id\n    }\n  }\n  category {\n    name\n    type\n    icon\n    id\n  }\n}\n\nfragment transactionDaySummaryFragment on Transaction {\n  ...transactionDayTotalsFragment\n}\n\nfragment transactionDayTotalsFragment on Transaction {\n  excludeFromReports\n  category {\n    type\n    id\n  }\n  transactionEntries {\n    amount\n    account {\n      user {\n        id\n      }\n      householdCurrency {\n        code\n        id\n      }\n      id\n    }\n    id\n  }\n}\n\nfragment transactionsListFragment_3FC4Qo on Household {\n  id\n  transactions(first: 20, where: $where, orderBy: {field: DATETIME, direction: DESC}) {\n    edges {\n      node {\n        id\n        datetime\n        ...transactionDaySummaryFragment\n        ...transactionCardFragment\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      hasNextPage\n      endCursor\n    }\n  }\n}\n"
+    "text": "query merchantDetailQuery(\n  $id: ID!\n  $assigned: Boolean!\n  $startDate: Time!\n  $endDate: Time!\n  $viewUserIds: [ID!]\n  $where: TransactionWhereInput!\n) {\n  node(id: $id) @include(if: $assigned) {\n    __typename\n    ... on Merchant {\n      id\n      name\n      icon\n      transactions {\n        totalCount\n      }\n      insights(period: {startDate: $startDate, endDate: $endDate}, viewUserIDs: $viewUserIds) {\n        currencyCode\n        lifetime {\n          total\n          transactionCount\n          average\n        }\n      }\n    }\n    id\n  }\n  household {\n    filteredTransactions: transactions(where: $where) {\n      totalCount\n    }\n    merchantInsights(period: {startDate: $startDate, endDate: $endDate}, viewUserIDs: $viewUserIds) @skip(if: $assigned) {\n      currencyCode\n      unassigned {\n        total\n        transactionCount\n        average\n      }\n    }\n    ...transactionsListFragment_3FC4Qo\n    id\n  }\n}\n\nfragment transactionCardFragment on Transaction {\n  id\n  excludeFromReports\n  pending\n  merchant {\n    id\n    name\n    icon\n  }\n  transactionEntries {\n    id\n    amount\n    account {\n      name\n      householdCurrency {\n        code\n        id\n      }\n      id\n    }\n  }\n  investmentLots {\n    id\n    amount\n    price\n    investment {\n      name\n      symbol\n      type\n      account {\n        name\n        id\n      }\n      householdCurrency {\n        code\n        id\n      }\n      id\n    }\n  }\n  category {\n    name\n    type\n    icon\n    id\n  }\n}\n\nfragment transactionDaySummaryFragment on Transaction {\n  ...transactionDayTotalsFragment\n}\n\nfragment transactionDayTotalsFragment on Transaction {\n  excludeFromReports\n  category {\n    type\n    id\n  }\n  transactionEntries {\n    amount\n    account {\n      user {\n        id\n      }\n      householdCurrency {\n        code\n        id\n      }\n      id\n    }\n    id\n  }\n}\n\nfragment transactionsListFragment_3FC4Qo on Household {\n  id\n  transactions(first: 20, where: $where, orderBy: {field: DATETIME, direction: DESC}) {\n    edges {\n      node {\n        id\n        datetime\n        ...transactionDaySummaryFragment\n        ...transactionCardFragment\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      hasNextPage\n      endCursor\n    }\n  }\n}\n"
   }
 };
 })();
 
-(node as any).hash = "db05df50541566c288326bfcc3957435";
+(node as any).hash = "b9c3d097b47c007a954807d17cc74827";
 
 export default node;

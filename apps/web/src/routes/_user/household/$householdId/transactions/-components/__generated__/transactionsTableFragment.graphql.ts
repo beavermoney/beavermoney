@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<9cec81f5df57cf34ff6df1032d482f36>>
+ * @generated SignedSource<<5a77c7582a1655517ee453749c99ddd0>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -29,6 +29,7 @@ export type transactionsTableFragment$data = ReadonlyArray<{
         readonly icon: string | null | undefined;
         readonly name: string;
         readonly user: {
+          readonly isSynthetic: boolean;
           readonly name: string;
         };
       };
@@ -53,6 +54,7 @@ export type transactionsTableFragment$data = ReadonlyArray<{
       readonly icon: string | null | undefined;
       readonly name: string;
       readonly user: {
+        readonly isSynthetic: boolean;
         readonly name: string;
       };
     };
@@ -60,6 +62,7 @@ export type transactionsTableFragment$data = ReadonlyArray<{
     readonly id: string;
   }> | null | undefined;
   readonly user: {
+    readonly isSynthetic: boolean;
     readonly name: string;
   };
   readonly " $fragmentType": "transactionsTableFragment";
@@ -99,7 +102,14 @@ v3 = {
   "name": "user",
   "plural": false,
   "selections": [
-    (v1/*: any*/)
+    (v1/*: any*/),
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "isSynthetic",
+      "storageKey": null
+    }
   ],
   "storageKey": null
 },
@@ -287,6 +297,6 @@ return {
 };
 })();
 
-(node as any).hash = "8bad2bb1d9f1f64a0c0fda100d084017";
+(node as any).hash = "c9284b9ea2e1ccb5cc2a59d9c57ba889";
 
 export default node;

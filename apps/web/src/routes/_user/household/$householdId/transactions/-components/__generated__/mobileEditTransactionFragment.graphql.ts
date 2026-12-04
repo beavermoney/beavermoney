@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<094f6fe18acb447b203509e4e865b3a7>>
+ * @generated SignedSource<<348fc09e2c7a0f2918764b802c355d87>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -39,6 +39,7 @@ export type mobileEditTransactionFragment$data = {
         readonly name: string;
         readonly type: AccountType;
         readonly user: {
+          readonly isSynthetic: boolean;
           readonly name: string;
         };
       };
@@ -67,6 +68,7 @@ export type mobileEditTransactionFragment$data = {
       readonly name: string;
       readonly type: AccountType;
       readonly user: {
+        readonly isSynthetic: boolean;
         readonly name: string;
       };
     };
@@ -74,6 +76,7 @@ export type mobileEditTransactionFragment$data = {
     readonly id: string;
   }> | null | undefined;
   readonly user: {
+    readonly isSynthetic: boolean;
     readonly name: string;
   };
   readonly " $fragmentType": "mobileEditTransactionFragment";
@@ -113,7 +116,14 @@ v3 = {
   "name": "user",
   "plural": false,
   "selections": [
-    (v1/*: any*/)
+    (v1/*: any*/),
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "isSynthetic",
+      "storageKey": null
+    }
   ],
   "storageKey": null
 },
@@ -306,6 +316,6 @@ return {
 };
 })();
 
-(node as any).hash = "9a2f9c9fe065129d3559502609f75b47";
+(node as any).hash = "21844b79b4cfd1710d445b52a49d4d2d";
 
 export default node;

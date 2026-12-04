@@ -1,3 +1,4 @@
+import { useFinanceLabel } from '@/hooks/use-finance-label'
 import { AccountAvatar } from '@/components/account-avatar'
 import { useLingui } from '@lingui/react/macro'
 import { Trans } from '@lingui/react/macro'
@@ -57,7 +58,7 @@ export type EditLotAccount = {
   icon: string | null
   value: string
   householdCurrency: { code: string }
-  user: { name: string }
+  user: { name: string; isSynthetic?: boolean }
   investments: ReadonlyArray<{
     id: string
     name: string
@@ -87,6 +88,7 @@ export function EditInvestmentLotDialog({
   onClose,
 }: EditInvestmentLotDialogProps) {
   const { t } = useLingui()
+  const financeLabel = useFinanceLabel()
   const formSchema = z.object({
     shares: z.number().positive(t`Shares must be positive`),
     pricePerShare: isTransfer
@@ -222,6 +224,12 @@ export function EditInvestmentLotDialog({
                     >
                       <SearchSelect
                         items={investmentAccounts.map((account) => account.id)}
+                        getGroupLabel={(id) =>
+                          financeLabel(
+                            investmentAccounts.find((a) => a.id === id)?.type ??
+                              '',
+                          )
+                        }
                         getLabel={(item) =>
                           investmentAccounts.find((acc) => acc.id === item)
                             ?.name || ''
@@ -247,7 +255,15 @@ export function EditInvestmentLotDialog({
                               gap={3}
                               align="center"
                             >
-                              <AccountAvatar account={account} />
+                              <AccountAvatar
+                                account={{
+                                  ...account,
+                                  user: {
+                                    ...account.user,
+                                    isSynthetic: account.user.isSynthetic,
+                                  },
+                                }}
+                              />
                               <Stack
                                 direction="vertical"
                                 gap={0.5}

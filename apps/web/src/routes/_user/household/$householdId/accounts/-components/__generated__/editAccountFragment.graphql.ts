@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<60363ec78a35a716bd21dc870cab4904>>
+ * @generated SignedSource<<f5b9029dbec6c2ba867bf1c6e5728eb7>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -15,6 +15,7 @@ export type editAccountFragment$data = {
   readonly id: string;
   readonly name: string;
   readonly user: {
+    readonly isSynthetic: boolean;
     readonly name: string;
   };
   readonly " $fragmentType": "editAccountFragment";
@@ -61,7 +62,14 @@ return {
       "name": "user",
       "plural": false,
       "selections": [
-        (v0/*: any*/)
+        (v0/*: any*/),
+        {
+          "alias": null,
+          "args": null,
+          "kind": "ScalarField",
+          "name": "isSynthetic",
+          "storageKey": null
+        }
       ],
       "storageKey": null
     }
@@ -71,6 +79,6 @@ return {
 };
 })();
 
-(node as any).hash = "96b68ff35fe9eca11977feacc11a3a04";
+(node as any).hash = "b64de1e67f651b208fd012e7c821d8b2";
 
 export default node;

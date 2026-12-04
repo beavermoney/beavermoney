@@ -25,6 +25,7 @@ export function TransactionPowerSearch({
   isPending,
   error,
   fixedAccount,
+  fixedMerchant,
 }: {
   filters: ReadonlyArray<PowerSearchFilter>
   onChange: (filters: ReadonlyArray<PowerSearchFilter>) => void
@@ -32,6 +33,7 @@ export function TransactionPowerSearch({
   isPending: boolean
   error: string | null
   fixedAccount?: { id: string; label: string }
+  fixedMerchant?: { id: string; label: string }
 }) {
   const { t } = useLingui()
   const isMobile = useIsMobile()
@@ -171,12 +173,15 @@ export function TransactionPowerSearch({
       config={config}
       presentation={isMobile ? 'bottom-sheet' : 'popover'}
       filters={
-        fixedAccount
+        fixedAccount || fixedMerchant
           ? [
               {
-                field: 'account',
+                field: fixedAccount ? 'account' : 'merchant',
                 operator: 'is',
-                value: { type: 'entity_list', value: [fixedAccount] },
+                value: {
+                  type: 'entity_list',
+                  value: [fixedAccount ?? fixedMerchant!],
+                },
                 isReadOnly: true,
               },
               ...filters,

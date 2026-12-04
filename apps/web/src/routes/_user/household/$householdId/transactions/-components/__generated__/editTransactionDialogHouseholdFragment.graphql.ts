@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<d58f0b8083daf654fd5fb282c7b833cf>>
+ * @generated SignedSource<<fa65497f97055d55abe45cedb9c31262>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -28,6 +28,7 @@ export type editTransactionDialogHouseholdFragment$data = {
         readonly name: string;
         readonly type: AccountType;
         readonly user: {
+          readonly isSynthetic: boolean;
           readonly name: string;
         };
         readonly value: string;
@@ -170,7 +171,14 @@ return {
                   "name": "user",
                   "plural": false,
                   "selections": [
-                    (v1/*: any*/)
+                    (v1/*: any*/),
+                    {
+                      "alias": null,
+                      "args": null,
+                      "kind": "ScalarField",
+                      "name": "isSynthetic",
+                      "storageKey": null
+                    }
                   ],
                   "storageKey": null
                 },
@@ -209,6 +217,6 @@ return {
 };
 })();
 
-(node as any).hash = "c3f718ba7aaccda48ee0cbab4fcfb364";
+(node as any).hash = "c5e6798aa3357b57e54d8f61483f2628";
 
 export default node;

@@ -9,17 +9,22 @@ export function MerchantStatistics({
   summary,
   currencyCode,
   lifetime,
+  allTime = false,
 }: {
   summary: Summary
   currencyCode: string
   lifetime?: Summary
+  allTime?: boolean
 }) {
   const { t, i18n } = useLingui()
   const { formatCurrencyWithPrivacyMode } = useCurrency()
   const money = (value: string) =>
     formatCurrencyWithPrivacyMode({ value, currencyCode })
   const statistics = [
-    { label: t`Spent this period`, value: money(summary.total) },
+    {
+      label: allTime ? t`Total spend` : t`Spent this period`,
+      value: money(summary.total),
+    },
     { label: t`Transactions`, value: i18n.number(summary.transactionCount) },
     { label: t`Average transaction`, value: money(summary.average) },
     ...(lifetime

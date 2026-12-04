@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<4d90a3f612be4c97dc5e93415f8edc94>>
+ * @generated SignedSource<<e6ad584fb85850535ed3de83ad141329>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -21,6 +21,7 @@ export type transactionAccountPickerFragment$data = {
   } | null | undefined;
   readonly name: string;
   readonly user: {
+    readonly isSynthetic: boolean;
     readonly name: string;
   };
   readonly " $fragmentType": "transactionAccountPickerFragment";
@@ -35,6 +36,6 @@ const node: ReaderInlineDataFragment = {
   "name": "transactionAccountPickerFragment"
 };
 
-(node as any).hash = "4c24fcd73398f4f734844a8ba536e7e3";
+(node as any).hash = "cc4bbbb9f5a47842de93e1cdd9b6f61c";
 
 export default node;

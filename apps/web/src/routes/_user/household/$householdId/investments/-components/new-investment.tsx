@@ -75,6 +75,7 @@ const newInvestmentFragment = graphql`
           }
           user {
             name
+            isSynthetic
           }
         }
       }
@@ -356,6 +357,12 @@ export function NewInvestment({
                     >
                       <SearchSelect
                         items={investmentAccounts.map((account) => account.id)}
+                        getGroupLabel={(id) =>
+                          financeLabel(
+                            investmentAccounts.find((a) => a.id === id)?.type ??
+                              '',
+                          )
+                        }
                         getLabel={(item) =>
                           investmentAccounts.find((acc) => acc.id === item)
                             ?.name || ''
@@ -385,7 +392,10 @@ export function NewInvestment({
                                 account={{
                                   name: account.name,
                                   icon: account.icon,
-                                  user: account.user,
+                                  user: {
+                                    name: account.user.name,
+                                    isSynthetic: account.user.isSynthetic,
+                                  },
                                 }}
                               />
                               <Stack gap={0.5} className="min-w-0">

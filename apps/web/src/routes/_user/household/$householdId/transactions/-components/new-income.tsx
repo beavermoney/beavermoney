@@ -265,6 +265,7 @@ export function NewIncome({ fragmentRef }: NewIncomeProps) {
               data-transaction-initial-focus
             >
               <TransactionCategoryPicker
+                categoryType="income"
                 categories={incomeCategories}
                 name={field.name}
                 value={field.state.value}

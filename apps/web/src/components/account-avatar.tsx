@@ -1,3 +1,5 @@
+import { UsersRoundIcon } from 'lucide-react'
+import { useLingui } from '@lingui/react/macro'
 import { Avatar } from '@astryxdesign/core/Avatar'
 import { HStack } from '@astryxdesign/core/Layout'
 import { getLogoDomainURL } from '@/lib/logo'
@@ -6,7 +8,7 @@ type Props = {
   account: {
     name: string
     icon?: string | null
-    user: { name: string }
+    user: { name: string; isSynthetic?: boolean }
   }
   size?: 'small' | 'large'
   tooltip?: boolean
@@ -17,6 +19,7 @@ export function AccountAvatar({
   size = 'large',
   tooltip = true,
 }: Props) {
+  const { t } = useLingui()
   const small = size === 'small'
   return (
     <HStack
@@ -37,11 +40,30 @@ export function AccountAvatar({
             : 'absolute right-1 bottom-1 z-10 rounded-full bg-(--color-background-card) ring-2 ring-(--color-background-card)'
         }
       >
-        <Avatar
-          tooltip={tooltip}
-          name={account.user?.name ?? '?'}
-          size={small ? 16 : 'xsm'}
-        />
+        {account.user.isSynthetic ? (
+          <HStack
+            role="img"
+            aria-label={t`Joint`}
+            hAlign="center"
+            vAlign="center"
+            className={
+              small
+                ? 'size-4 rounded-full bg-(--color-background-card)'
+                : 'size-5 rounded-full bg-(--color-background-card)'
+            }
+          >
+            <UsersRoundIcon
+              aria-hidden="true"
+              className={small ? 'size-3' : 'size-4'}
+            />
+          </HStack>
+        ) : (
+          <Avatar
+            tooltip={tooltip}
+            name={account.user?.name ?? '?'}
+            size={small ? 16 : 'xsm'}
+          />
+        )}
       </HStack>
     </HStack>
   )

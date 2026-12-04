@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<54defcc4723b147def1c05764b473e14>>
+ * @generated SignedSource<<8eecdf661d0436c1739aef3b4061c28d>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -24,6 +24,7 @@ export type accountCardFragment$data = {
   readonly name: string;
   readonly type: AccountType;
   readonly user: {
+    readonly isSynthetic: boolean;
     readonly name: string;
   };
   readonly value: string;
@@ -114,7 +115,14 @@ return {
       "name": "user",
       "plural": false,
       "selections": [
-        (v0/*: any*/)
+        (v0/*: any*/),
+        {
+          "alias": null,
+          "args": null,
+          "kind": "ScalarField",
+          "name": "isSynthetic",
+          "storageKey": null
+        }
       ],
       "storageKey": null
     },
@@ -138,6 +146,6 @@ return {
 };
 })();
 
-(node as any).hash = "8627722bdc70dfb31117c287d169ab5e";
+(node as any).hash = "50f26357740a9491feec0306d3435f76";
 
 export default node;

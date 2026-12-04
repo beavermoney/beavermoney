@@ -11,7 +11,7 @@ export type TransactionSearchDetails =
       icon?: string | null
       type: string
       balance: string
-      user: { name: string }
+      user: { name: string; isSynthetic?: boolean }
       householdCurrency: { code: string }
     }
   | { kind: 'category'; name: string; icon?: string | null; type: string }
@@ -30,6 +30,7 @@ const accountsQuery = graphql`
             balance
             user {
               name
+              isSynthetic
             }
             householdCurrency {
               code
@@ -100,7 +101,10 @@ export function createTransactionSearchSources(
                   icon: edge.node.icon,
                   type: edge.node.type,
                   balance: edge.node.balance,
-                  user: edge.node.user,
+                  user: {
+                    name: edge.node.user.name,
+                    isSynthetic: edge.node.user.isSynthetic,
+                  },
                   householdCurrency: edge.node.householdCurrency,
                 } satisfies TransactionSearchDetails & { id: string },
               },

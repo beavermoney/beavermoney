@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<4af81964040ea98e7b535ae5b05286e7>>
+ * @generated SignedSource<<4ed4b362a6c5b5827877a20361f15d76>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -178,6 +178,13 @@ return {
                 "plural": false,
                 "selections": [
                   (v3/*: any*/),
+                  {
+                    "alias": null,
+                    "args": null,
+                    "kind": "ScalarField",
+                    "name": "isSynthetic",
+                    "storageKey": null
+                  },
                   (v2/*: any*/)
                 ],
                 "storageKey": null
@@ -213,12 +220,12 @@ return {
     ]
   },
   "params": {
-    "cacheID": "968881913c991cb773fcf0df8f6c9fb2",
+    "cacheID": "6b62bdf4ac990ef4c3bf0edfb5029036",
     "id": null,
     "metadata": {},
     "name": "routeAccountIdQuery",
     "operationKind": "query",
-    "text": "query routeAccountIdQuery(\n  $id: ID!\n) {\n  node(id: $id) {\n    __typename\n    ... on Account {\n      ...accountCardFragment\n      ...routeAccountIdFragment\n    }\n    id\n  }\n}\n\nfragment accountCardFragment on Account {\n  id\n  name\n  type\n  icon\n  latestTransaction {\n    datetime\n    id\n  }\n  householdCurrency {\n    code\n    id\n  }\n  user {\n    name\n    id\n  }\n  value\n  balance\n}\n\nfragment routeAccountIdFragment on Account {\n  id\n  archived\n}\n"
+    "text": "query routeAccountIdQuery(\n  $id: ID!\n) {\n  node(id: $id) {\n    __typename\n    ... on Account {\n      ...accountCardFragment\n      ...routeAccountIdFragment\n    }\n    id\n  }\n}\n\nfragment accountCardFragment on Account {\n  id\n  name\n  type\n  icon\n  latestTransaction {\n    datetime\n    id\n  }\n  householdCurrency {\n    code\n    id\n  }\n  user {\n    name\n    isSynthetic\n    id\n  }\n  value\n  balance\n}\n\nfragment routeAccountIdFragment on Account {\n  id\n  archived\n}\n"
   }
 };
 })();

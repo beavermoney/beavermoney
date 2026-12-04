@@ -58,6 +58,7 @@ const account = {
   icon: null,
   type: 'liquidity',
   archived: false,
+  user: { name: 'Joey', isSynthetic: false },
   householdCurrency: { code: 'USD' },
   investments: [],
 }

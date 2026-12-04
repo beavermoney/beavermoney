@@ -28,6 +28,7 @@ const accountCardFragment = graphql`
     }
     user {
       name
+      isSynthetic
     }
     value
     balance
@@ -66,7 +67,11 @@ export function AccountCard({ fragmentRef }: AccountCardProps) {
     >
       <Stack direction="horizontal" gap={2} align="center">
         <AccountAvatar
-          account={{ name: data.name, icon: data.icon, user: data.user }}
+          account={{
+            name: data.name,
+            icon: data.icon,
+            user: { name: data.user.name, isSynthetic: data.user.isSynthetic },
+          }}
         />
         <Heading level={2} id={`account-${data.id}-name`}>
           {data.name}

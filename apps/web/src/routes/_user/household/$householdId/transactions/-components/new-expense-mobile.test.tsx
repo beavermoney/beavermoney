@@ -99,6 +99,7 @@ const fixture = {
           balance: '100',
           icon: null,
           latestTransaction: null,
+          user: { name: 'Joey', isSynthetic: false },
           householdCurrency: { code: 'USD' },
         },
       },
@@ -389,7 +390,7 @@ it('leaves the account unselected when none are eligible', async () => {
   fireEvent.click(
     await screen.findByRole('button', { name: 'Account: Choose' }),
   )
-  expect(screen.getByText('No matching options.')).toBeTruthy()
+  expect(screen.getByText('No matching accounts.')).toBeTruthy()
   expect(mocks.commit).not.toHaveBeenCalled()
 })
 
@@ -403,7 +404,7 @@ it('opens account search within the composer and returns to the numpad', async (
   expect(screen.queryByRole('button', { name: /Edit Amount/ })).toBeNull()
   expect(screen.queryByRole('button', { name: 'Owner: Joey' })).toBeNull()
   fireEvent.change(search, { target: { value: 'missing' } })
-  expect(screen.getByText('No matching options.')).toBeTruthy()
+  expect(screen.getByText('No matching accounts.')).toBeTruthy()
   fireEvent.change(search, { target: { value: 'checking' } })
   fireEvent.click(screen.getByRole('button', { name: /Checking.*Liquidity/ }))
   expect(screen.getByRole('button', { name: 'Done' })).toBeTruthy()
@@ -745,16 +746,22 @@ it.each([
     await screen.findByRole('button', { name: 'Save' })
     mocks.mobile = mobile
     view.rerender(<Component fragmentRef={investmentFixture as never} />)
-    expect(
-      screen.getByRole('button', {
+    const selectedControl = screen.getByRole(
+      !mobile && kind === 'Buy' ? 'combobox' : 'button',
+      {
         name: mobile
           ? kind === 'Buy'
             ? 'Account: Brokerage'
             : 'Investment: Apple'
           : kind === 'Buy'
-            ? /Brokerage/
+            ? 'Account'
             : /Apple/,
-      }).textContent,
+      },
+    )
+    expect(
+      selectedControl instanceof HTMLInputElement
+        ? selectedControl.value
+        : selectedControl.textContent,
     ).toContain(kind === 'Buy' ? '($100 USD)' : '(12.3456789 shares)')
     if (mobile) {
       const selected = screen.getByRole('button', {

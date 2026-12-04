@@ -252,6 +252,10 @@ msgstr "Accounts that hold investments, such as brokerage accounts"
 msgid "Actions for {0}"
 msgstr "Actions for {0}"
 
+#: src/routes/_user/household/$householdId/transactions/-components/transaction-category-picker.tsx
+msgid "Add “{label}”"
+msgstr "Add “{label}”"
+
 #: src/components/merchant-picker.tsx
 msgid "Add “{name}”"
 msgstr "Add “{name}”"
@@ -272,7 +276,9 @@ msgstr "Add account"
 msgid "Add amount"
 msgstr "Add amount"
 
+#: src/components/category-create-dialog.tsx
 #: src/routes/_user/household/$householdId/categories/-components/categories-panel.tsx
+#: src/routes/_user/household/$householdId/transactions/-components/transaction-category-picker.tsx
 msgid "Add category"
 msgstr "Add category"
 
@@ -489,6 +495,7 @@ msgstr "By Symbol"
 msgid "Calculator"
 msgstr "Calculator"
 
+#: src/components/category-create-dialog.tsx
 #: src/components/date-period-filter.tsx
 #: src/routes/_user/household/$householdId/-components/snapshot-dialog.tsx
 #: src/routes/_user/household/$householdId/accounts/$accountId/route.tsx
@@ -564,11 +571,16 @@ msgstr "Category (optional)"
 msgid "Category deleted!"
 msgstr "Category deleted!"
 
+#: src/components/category-create-dialog.tsx
+msgid "Category name"
+msgstr "Category name"
+
 #: src/routes/_user/household/$householdId/categories/-components/edit-category.tsx
 #: src/routes/_user/household/$householdId/categories/-components/new-category.tsx
 msgid "Category name must be at least 1 character."
 msgstr "Category name must be at least 1 character."
 
+#: src/components/category-create-dialog.tsx
 #: src/routes/_user/household/$householdId/categories/-components/edit-category.tsx
 #: src/routes/_user/household/$householdId/categories/-components/new-category.tsx
 msgid "Category name must be at most 32 characters."
@@ -633,6 +645,10 @@ msgstr "Choose an account"
 #: src/routes/_user/household/$householdId/transactions/-components/investment-start.tsx
 msgid "Choose an investment"
 msgstr "Choose an investment"
+
+#: src/components/category-create-dialog.tsx
+msgid "Choose category icon"
+msgstr "Choose category icon"
 
 #: src/components/date-period-filter.tsx
 msgid "Choose date view"
@@ -760,6 +776,7 @@ msgstr "Could not update dates. Please try again."
 msgid "Count"
 msgstr "Count"
 
+#: src/components/category-create-dialog.tsx
 #: src/routes/_user/household/$householdId/categories/-components/new-category.tsx
 #: src/routes/_user/household/$householdId/investments/-components/new-investment.tsx
 #: src/routes/_user/household/$householdId/subscriptions/-components/new-subscription.tsx
@@ -786,6 +803,7 @@ msgstr "Create snapshot"
 msgid "Create Your Household"
 msgstr "Create Your Household"
 
+#: src/components/category-create-dialog.tsx
 #: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
 #: src/routes/_user/household/$householdId/categories/-components/new-category.tsx
 #: src/routes/_user/household/$householdId/investments/-components/new-investment.tsx
@@ -1463,6 +1481,7 @@ msgstr "is none of"
 msgid "Join us on Discord"
 msgstr "Join us on Discord"
 
+#: src/components/account-avatar.tsx
 #: src/routes/_user/household/$householdId/settings/-components/members-settings.tsx
 msgid "Joint"
 msgstr "Joint"
@@ -1561,6 +1580,10 @@ msgstr "Loading content"
 #: src/routes/_user/household/$householdId/transactions/-components/transaction-day-summary.tsx
 msgid "Loading daily totals"
 msgstr "Loading daily totals"
+
+#: src/components/category-create-dialog.tsx
+msgid "Loading icons..."
+msgstr "Loading icons..."
 
 #: src/routes/_user/household/$householdId/transactions/-components/transactions-table.tsx
 msgid "Loading more transactions…"
@@ -1771,6 +1794,7 @@ msgstr "My Family"
 msgid "My Household"
 msgstr "My Household"
 
+#: src/components/category-create-dialog.tsx
 #: src/routes/_user/household/$householdId/accounts/-components/edit-account.tsx
 #: src/routes/_user/household/$householdId/categories/-components/edit-category.tsx
 #: src/routes/_user/household/$householdId/categories/-components/new-category.tsx
@@ -1902,6 +1926,10 @@ msgstr "No data was refreshed"
 msgid "No holdings"
 msgstr "No holdings"
 
+#: src/components/category-icon-grid.tsx
+msgid "No icon"
+msgstr "No icon"
+
 #: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
 #: src/routes/_user/household/$householdId/categories/-components/new-category.tsx
 #: src/routes/_user/household/$householdId/investments/-components/new-investment.tsx
@@ -1928,6 +1956,10 @@ msgstr "No matching accounts."
 msgid "No matching categories."
 msgstr "No matching categories."
 
+#: src/components/category-icon-grid.tsx
+msgid "No matching icons."
+msgstr "No matching icons."
+
 #: src/routes/_user/household/$householdId/transactions/-components/transaction-investment-picker.tsx
 msgid "No matching investments available."
 msgstr "No matching investments available."
@@ -1936,6 +1968,8 @@ msgstr "No matching investments available."
 msgid "No matching merchants."
 msgstr "No matching merchants."
 
+#: src/components/grouped-search-choices.tsx
+#: src/components/grouped-search-typeahead.tsx
 #: src/components/search-select.tsx
 #: src/components/transaction-composer/controls.tsx
 msgid "No matching options."
@@ -2397,6 +2431,7 @@ msgid "Search"
 msgstr "Search"
 
 #. placeholder {0}: label.toLowerCase()
+#: src/components/grouped-search-choices.tsx
 #: src/components/search-select.tsx
 #: src/components/transaction-composer/controls.tsx
 msgid "Search {0}"
@@ -2418,6 +2453,7 @@ msgstr "Search accounts, symbols, merchants, or owners…"
 msgid "Search categories"
 msgstr "Search categories"
 
+#: src/components/category-icon-grid.tsx
 #: src/components/icon-picker.tsx
 msgid "Search icons"
 msgstr "Search icons"
@@ -2430,9 +2466,17 @@ msgstr "Search investments"
 msgid "Search merchants"
 msgstr "Search merchants"
 
+#: src/routes/_user/household/$householdId/transactions/-components/transaction-category-picker.tsx
+msgid "Search or add a category"
+msgstr "Search or add a category"
+
 #: src/components/merchant-picker.tsx
 msgid "Search or add a merchant"
 msgstr "Search or add a merchant"
+
+#: src/components/category-icon-grid.tsx
+msgid "Search results"
+msgstr "Search results"
 
 #: src/components/transaction-power-search.tsx
 msgid "Search transactions"
@@ -2445,10 +2489,6 @@ msgstr "Search transactions or add a filter…"
 #: src/components/transaction-power-search.tsx
 msgid "Searching…"
 msgstr "Searching…"
-
-#: src/routes/_user/household/$householdId/transactions/-components/transaction-category-picker.tsx
-msgid "Select a category"
-msgstr "Select a category"
 
 #: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
 #: src/routes/_user/household/$householdId/subscriptions/-components/edit-subscription.tsx
@@ -2651,6 +2691,10 @@ msgstr "Subscriptions"
 msgid "Subtract"
 msgstr "Subtract"
 
+#: src/components/category-icon-grid.tsx
+msgid "Suggested icons"
+msgstr "Suggested icons"
+
 #: src/routes/_user/household/$householdId/settings/-components/general-settings.tsx
 msgid "Sunday"
 msgstr "Sunday"
@@ -2829,6 +2873,10 @@ msgstr "Total received"
 #: src/routes/_user/household/$householdId/transactions/-components/new-sell.tsx
 msgid "Total received must be positive"
 msgstr "Total received must be positive"
+
+#: src/routes/_user/household/$householdId/merchants/-components/merchant-statistics.tsx
+msgid "Total spend"
+msgstr "Total spend"
 
 #: src/components/average-cost-prompt-surface.tsx
 msgid "Trade saved. Enter your updated average cost per share."

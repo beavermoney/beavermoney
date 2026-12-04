@@ -5,6 +5,7 @@ import { useAppShellMobile } from '@astryxdesign/core/AppShell'
 import { useNavigate } from '@tanstack/react-router'
 import { MobileNav } from '@astryxdesign/core/MobileNav'
 import { HStack, Layout } from '@astryxdesign/core/Layout'
+import { Kbd } from '@astryxdesign/core/Kbd'
 import { Icon } from '@astryxdesign/core/Icon'
 import { PanelLeft, Settings, CreditCard, Users, Search } from 'lucide-react'
 import { HouseholdSwitcher } from '@/components/household-switcher'
@@ -80,6 +81,7 @@ function SidebarSections() {
         <SideNavItem
           label={t`Search`}
           icon={Search}
+          endContent={<Kbd keys="Mod+K" />}
           onClick={() => {
             closeMobileNav()
             void navigate({

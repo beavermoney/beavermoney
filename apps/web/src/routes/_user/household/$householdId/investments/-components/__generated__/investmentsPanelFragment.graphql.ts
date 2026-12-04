@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<fc363622f9a7ab3a71716988d7ba3b94>>
+ * @generated SignedSource<<71733827c7fcc03c3afe1159144d4726>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -20,8 +20,13 @@ export type investmentsPanelFragment$data = {
           readonly householdCurrency: {
             readonly code: string;
           };
+          readonly icon: string | null | undefined;
           readonly id: string;
           readonly name: string;
+          readonly user: {
+            readonly isSynthetic: boolean;
+            readonly name: string;
+          };
         };
         readonly amount: string;
         readonly id: string;
@@ -179,6 +184,32 @@ return {
                   "name": "account",
                   "plural": false,
                   "selections": [
+                    {
+                      "alias": null,
+                      "args": null,
+                      "kind": "ScalarField",
+                      "name": "icon",
+                      "storageKey": null
+                    },
+                    {
+                      "alias": null,
+                      "args": null,
+                      "concreteType": "User",
+                      "kind": "LinkedField",
+                      "name": "user",
+                      "plural": false,
+                      "selections": [
+                        (v2/*: any*/),
+                        {
+                          "alias": null,
+                          "args": null,
+                          "kind": "ScalarField",
+                          "name": "isSynthetic",
+                          "storageKey": null
+                        }
+                      ],
+                      "storageKey": null
+                    },
                     (v2/*: any*/),
                     (v1/*: any*/),
                     {
@@ -274,6 +305,6 @@ return {
 };
 })();
 
-(node as any).hash = "e64ae71e6a9f3ba3436669f7d89cb76e";
+(node as any).hash = "442a62f5b08535d3873d1ffa899b2abe";
 
 export default node;

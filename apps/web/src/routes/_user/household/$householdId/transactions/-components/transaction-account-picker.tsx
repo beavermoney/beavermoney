@@ -16,6 +16,7 @@ const accountFragment = graphql`
     balance
     user {
       name
+      isSynthetic
     }
     householdCurrency {
       code
@@ -101,12 +102,20 @@ export function TransactionAccountPicker({
         const data = accountData(account)
         return (
           <AccountAvatar
-            account={{ name: data.name, icon: data.icon, user: data.user }}
-            size={showBalance ? 'large' : 'small'}
+            account={{
+              name: data.name,
+              icon: data.icon,
+              user: {
+                name: data.user.name,
+                isSynthetic: data.user.isSynthetic,
+              },
+            }}
+            size="small"
           />
         )
       }}
       items={ordered}
+      getGroupLabel={(account) => financeLabel(account.type)}
       value={selected ?? null}
       label={label}
       id={name}
@@ -127,7 +136,14 @@ export function TransactionAccountPicker({
         return (
           <HStack gap={2} vAlign="center">
             <AccountAvatar
-              account={{ name: data.name, icon: data.icon, user: data.user }}
+              account={{
+                name: data.name,
+                icon: data.icon,
+                user: {
+                  name: data.user.name,
+                  isSynthetic: data.user.isSynthetic,
+                },
+              }}
             />
             <VStack gap={0.5}>
               <Text maxLines={2}>{data.name}</Text>

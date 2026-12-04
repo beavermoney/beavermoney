@@ -1,3 +1,5 @@
+import type { PowerSearchFilter } from '@astryxdesign/core/PowerSearch'
+import { merchantTransactionSearchWhere } from '@/lib/merchant-transaction-search'
 import { loadRouteQuery } from '@/lib/relay/load-route-query'
 import { environment } from '@/environment'
 import { readViewUserIds } from '@/hooks/view-scope-store'
@@ -11,6 +13,7 @@ export function merchantDetailVariables(
   merchantId: string | null,
   start: string,
   end: string,
+  filters: ReadonlyArray<PowerSearchFilter> = [],
 ): merchantDetailQuery['variables'] {
   const viewUserIds = readViewUserIds(householdId)
   return {
@@ -18,7 +21,9 @@ export function merchantDetailVariables(
     assigned: merchantId !== null,
     ...parseDateRangeFromURL(start, end),
     viewUserIds,
-    where: merchantTransactionFilter(merchantId, start, end, viewUserIds),
+    where: merchantId
+      ? merchantTransactionSearchWhere(merchantId, viewUserIds, filters)
+      : merchantTransactionFilter(merchantId, start, end, viewUserIds),
   }
 }
 export function loadMerchantDetail(
@@ -26,11 +31,12 @@ export function loadMerchantDetail(
   merchantId: string | null,
   start: string,
   end: string,
+  filters: ReadonlyArray<PowerSearchFilter> = [],
 ) {
   return loadRouteQuery<merchantDetailQuery>(
     environment,
     query,
-    merchantDetailVariables(householdId, merchantId, start, end),
+    merchantDetailVariables(householdId, merchantId, start, end, filters),
     { fetchPolicy: 'store-or-network' },
   )
 }

@@ -666,9 +666,9 @@ var (
 		},
 		Indexes: []*schema.Index{
 			{
-				Name:    "transactioncategory_name_household_id",
+				Name:    "transactioncategory_name_type_household_id",
 				Unique:  true,
-				Columns: []*schema.Column{TransactionCategoriesColumns[3], TransactionCategoriesColumns[7]},
+				Columns: []*schema.Column{TransactionCategoriesColumns[3], TransactionCategoriesColumns[4], TransactionCategoriesColumns[7]},
 			},
 		},
 	}
