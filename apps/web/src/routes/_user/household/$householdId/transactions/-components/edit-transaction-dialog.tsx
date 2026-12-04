@@ -160,6 +160,7 @@ const editTransactionDialogHouseholdFragment = graphql`
           }
           user {
             name
+            isSynthetic
           }
           investments {
             id
@@ -317,6 +318,7 @@ function EditTransactionContent({
                 },
                 user: {
                   name: edge.node.user.name,
+                  isSynthetic: edge.node.user.isSynthetic,
                 },
                 investments: (edge.node.investments ?? []).map((inv) => ({
                   id: inv.id,
@@ -796,6 +798,7 @@ function EditTransactionContent({
                         data-invalid={isInvalid}
                       >
                         <TransactionCategoryPicker
+                          categoryType={transaction.category.type}
                           categories={allCategories}
                           name={field.name}
                           value={field.state.value}

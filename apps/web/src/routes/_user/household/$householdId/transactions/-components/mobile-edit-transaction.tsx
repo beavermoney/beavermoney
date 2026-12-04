@@ -51,6 +51,7 @@ const transactionFragment = graphql`
     pending
     user {
       name
+      isSynthetic
     }
     category {
       id
@@ -70,6 +71,7 @@ const transactionFragment = graphql`
         balance
         user {
           name
+          isSynthetic
         }
         householdCurrency {
           code
@@ -94,6 +96,7 @@ const transactionFragment = graphql`
           balance
           user {
             name
+            isSynthetic
           }
           householdCurrency {
             code
@@ -117,6 +120,7 @@ const accountsFragment = graphql`
           balance
           user {
             name
+            isSynthetic
           }
           householdCurrency {
             code
@@ -163,6 +167,7 @@ const updateMutation = graphql`
           balance
           user {
             name
+            isSynthetic
           }
           value
         }
@@ -179,6 +184,7 @@ const updateMutation = graphql`
           balance
           user {
             name
+            isSynthetic
           }
           value
         }
@@ -232,7 +238,7 @@ const updateMutation = graphql`
 `
 
 type Account = {
-  user: { name: string }
+  user: { name: string; isSynthetic?: boolean }
   id: string
   name: string
   icon?: string | null
@@ -706,6 +712,7 @@ export function MobileEditTransaction({
                 >
                   {!lots.length && (
                     <TransactionCategoryPicker
+                      categoryType={transaction.category.type}
                       categories={categories}
                       name="category"
                       value={categoryId}
@@ -858,6 +865,7 @@ export function MobileEditTransaction({
         onDeleteRequest={() => setConfirmDelete(true)}
         category={
           <TransactionCategoryPicker
+            categoryType={transaction.category.type}
             categories={categories}
             name="category"
             value={categoryId}
@@ -1031,7 +1039,11 @@ function EditAccount({
     : [value, ...accounts]
   const icon = (a: Account) => (
     <AccountAvatar
-      account={{ name: a.name, icon: a.icon, user: a.user }}
+      account={{
+        name: a.name,
+        icon: a.icon,
+        user: { name: a.user.name, isSynthetic: a.user.isSynthetic },
+      }}
       size={showBalance ? 'large' : 'small'}
     />
   )
@@ -1041,6 +1053,7 @@ function EditAccount({
       label={label}
       isDisabled={disabled}
       items={choices}
+      getGroupLabel={(a) => financeLabel(a.type)}
       value={value}
       getLabel={(a) => a.name}
       getSearchText={(a) =>

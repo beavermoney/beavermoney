@@ -38,6 +38,7 @@ const account = {
   name: 'Checking',
   type: 'liquidity',
   icon: null,
+  user: { name: 'Joey', isSynthetic: false },
   balance: '100',
   householdCurrency: { code: 'USD' },
 } as never
@@ -77,6 +78,7 @@ it('shows available cash in the selected account native currency and follows acc
       name: 'Canadian broker',
       type: 'investment',
       icon: null,
+      user: { name: 'Joey', isSynthetic: false },
       balance: '123.45',
       householdCurrency: { code: 'CAD' },
     },
@@ -85,6 +87,7 @@ it('shows available cash in the selected account native currency and follows acc
       name: 'US broker',
       type: 'investment',
       icon: null,
+      user: { name: 'Joey', isSynthetic: false },
       balance: '0',
       householdCurrency: { code: 'USD' },
     },
@@ -100,18 +103,26 @@ it('shows available cash in the selected account native currency and follows acc
     showCashAvailable: true,
   }
   const view = render(<TransactionAccountPicker {...props} />)
-  expect(screen.getByText('(CA$123.45 CAD)')).toBeTruthy()
+  expect(
+    screen.getByRole<HTMLInputElement>('combobox', { name: 'Account' }).value,
+  ).toContain('(CA$123.45 CAD)')
   expect(state.format).toHaveBeenCalledWith({
     value: '123.45',
     currencyCode: 'CAD',
   })
   view.rerender(<TransactionAccountPicker {...props} value="usd" />)
-  expect(screen.getByText('($0.00 USD)')).toBeTruthy()
+  expect(
+    screen.getByRole<HTMLInputElement>('combobox', { name: 'Account' }).value,
+  ).toContain('($0.00 USD)')
   expect(screen.queryByText('(CA$123.45 CAD)')).toBeNull()
   state.privacy = true
   view.rerender(<TransactionAccountPicker {...props} />)
-  expect(screen.getByText('(••• CAD)')).toBeTruthy()
-  expect(screen.queryByText(/123\.45/)).toBeNull()
+  expect(
+    screen.getByRole<HTMLInputElement>('combobox', { name: 'Account' }).value,
+  ).toContain('(••• CAD)')
+  expect(
+    screen.getByRole<HTMLInputElement>('combobox', { name: 'Account' }).value,
+  ).not.toContain('123.45')
   view.rerender(<TransactionAccountPicker {...props} accounts={[]} />)
   expect(screen.queryByText(/CAD\)|USD\)/)).toBeNull()
 })

@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<2f4244ea1ec5a61c9d32516adbfa3338>>
+ * @generated SignedSource<<0507744687394ff9a4c79137b4b73698>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -204,7 +204,14 @@ return {
                       "name": "user",
                       "plural": false,
                       "selections": [
-                        (v1/*: any*/)
+                        (v1/*: any*/),
+                        {
+                          "alias": null,
+                          "args": null,
+                          "kind": "ScalarField",
+                          "name": "isSynthetic",
+                          "storageKey": null
+                        }
                       ],
                       "storageKey": null
                     },

@@ -312,6 +312,7 @@ export function NewExpense({ fragmentRef }: NewExpenseProps) {
               data-transaction-initial-focus
             >
               <TransactionCategoryPicker
+                categoryType="expense"
                 categories={expenseCategories}
                 name={field.name}
                 value={field.state.value}

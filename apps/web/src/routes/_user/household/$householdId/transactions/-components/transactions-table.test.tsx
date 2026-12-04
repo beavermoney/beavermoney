@@ -80,12 +80,20 @@ const transactions = [
       {
         id: 'out',
         amount: '-100',
-        account: { name: 'Checking', householdCurrency: { code: 'CAD' } },
+        account: {
+          user: { name: 'Joey', isSynthetic: false },
+          name: 'Checking',
+          householdCurrency: { code: 'CAD' },
+        },
       },
       {
         id: 'in',
         amount: '72',
-        account: { name: 'Savings', householdCurrency: { code: 'USD' } },
+        account: {
+          user: { name: 'Joey', isSynthetic: false },
+          name: 'Savings',
+          householdCurrency: { code: 'USD' },
+        },
       },
     ],
     investmentLots: [],
@@ -101,7 +109,11 @@ const transactions = [
       {
         id: 'cash',
         amount: '-1500',
-        account: { name: 'Broker cash', householdCurrency: { code: 'USD' } },
+        account: {
+          user: { name: 'Joey', isSynthetic: false },
+          name: 'Broker cash',
+          householdCurrency: { code: 'USD' },
+        },
       },
     ],
     investmentLots: [
@@ -111,7 +123,10 @@ const transactions = [
         price: '150',
         investment: {
           symbol: 'AAPL',
-          account: { name: 'Brokerage' },
+          account: {
+            user: { name: 'Joey', isSynthetic: false },
+            name: 'Brokerage',
+          },
           householdCurrency: { code: 'USD' },
         },
       },

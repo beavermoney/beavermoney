@@ -1,3 +1,7 @@
+import { TransactionPowerSearch } from '@/components/transaction-power-search'
+import { useTransactionSearch } from '@/hooks/use-transaction-search'
+import { withPreparedQuery } from '@/lib/relay/with-prepared-query'
+import type { PowerSearchFilter } from '@astryxdesign/core/PowerSearch'
 import { useState } from 'react'
 import { useLingui } from '@lingui/react/macro'
 import { useNavigate } from '@tanstack/react-router'
@@ -48,11 +52,6 @@ const query = graphql`
           viewUserIDs: $viewUserIds
         ) {
           currencyCode
-          period {
-            total
-            transactionCount
-            average
-          }
           lifetime {
             total
             transactionCount
@@ -62,6 +61,9 @@ const query = graphql`
       }
     }
     household {
+      filteredTransactions: transactions(where: $where) {
+        totalCount
+      }
       merchantInsights(
         period: { startDate: $startDate, endDate: $endDate }
         viewUserIDs: $viewUserIds
@@ -83,11 +85,13 @@ export function MerchantDetail({
   start,
   end,
   queryRef,
+  filters: committedFilters,
 }: {
   householdId: string
   merchantId: string | null
   start: string
   end: string
+  filters?: ReadonlyArray<PowerSearchFilter>
   queryRef: PreloadedQuery<merchantDetailQuery>
 }) {
   const { t } = useLingui()
@@ -108,7 +112,7 @@ export function MerchantDetail({
         }
       : null
   const summary =
-    merchant?.insights.period ??
+    merchant?.insights.lifetime ??
     (data.household.merchantInsights?.unassigned
       ? {
           total: data.household.merchantInsights.unassigned.total,
@@ -124,10 +128,28 @@ export function MerchantDetail({
     fetchQuery(
       environment,
       query,
-      merchantDetailVariables(householdId, merchantId, start, end),
+      merchantDetailVariables(
+        householdId,
+        merchantId,
+        start,
+        end,
+        committedFilters,
+      ),
       { fetchPolicy: 'network-only' },
     ).subscribe({})
   })
+  const { filters, onFiltersChange, isSearching, searchError } =
+    useTransactionSearch({
+      filters: committedFilters,
+      scope: merchantId ?? 'unassigned',
+      prepare: (next, navigate) =>
+        withPreparedQuery<merchantDetailQuery>(
+          environment,
+          query,
+          merchantDetailVariables(householdId, merchantId, start, end, next),
+          navigate,
+        ),
+    })
   const onDateRangeChange = async (nextStart: string, nextEnd: string) => {
     await fetchQuery<merchantDetailQuery>(
       environment,
@@ -192,15 +214,17 @@ export function MerchantDetail({
           )}
           {summary && currencyCode && (
             <>
-              <DatePeriodFilter
-                startDate={start}
-                endDate={end}
-                onDateRangeChange={onDateRangeChange}
-              />
+              {!merchantId && (
+                <DatePeriodFilter
+                  startDate={start}
+                  endDate={end}
+                  onDateRangeChange={onDateRangeChange}
+                />
+              )}
               <MerchantStatistics
                 summary={summary}
                 currencyCode={currencyCode}
-                lifetime={merchant?.insights.lifetime}
+                allTime={merchantId !== null}
               />
             </>
           )}
@@ -208,7 +232,20 @@ export function MerchantDetail({
         {summary && (
           <Stack gap={4}>
             <Heading level={2}>{t`Transactions`}</Heading>
-            <TransactionsList fragmentRef={data.household} />
+            {merchant && (
+              <TransactionPowerSearch
+                filters={filters}
+                onChange={onFiltersChange}
+                resultCount={data.household.filteredTransactions.totalCount}
+                isPending={isSearching}
+                error={searchError}
+                fixedMerchant={{ id: merchant.id, label: merchant.name }}
+              />
+            )}
+            <TransactionsList
+              key={JSON.stringify([merchantId, committedFilters])}
+              fragmentRef={data.household}
+            />
           </Stack>
         )}
       </Stack>

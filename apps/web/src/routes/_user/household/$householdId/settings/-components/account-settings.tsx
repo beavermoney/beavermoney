@@ -34,6 +34,7 @@ const fragment = graphql`
             archived
             user {
               name
+              isSynthetic
             }
           }
           ...investmentArchiveActionFragment
@@ -50,6 +51,7 @@ const fragment = graphql`
           archived
           user {
             name
+            isSynthetic
           }
           householdCurrency {
             code
@@ -149,7 +151,10 @@ export function AccountSettings({
                     account={{
                       name: account.name,
                       icon: account.icon,
-                      user: account.user,
+                      user: {
+                        name: account.user.name,
+                        isSynthetic: account.user.isSynthetic,
+                      },
                     }}
                     size="small"
                   />
@@ -201,7 +206,10 @@ export function AccountSettings({
                       account={{
                         name: holding.account.name,
                         icon: holding.account.icon,
-                        user: holding.account.user,
+                        user: {
+                          name: holding.account.user.name,
+                          isSynthetic: holding.account.user.isSynthetic,
+                        },
                       }}
                       size="small"
                     />

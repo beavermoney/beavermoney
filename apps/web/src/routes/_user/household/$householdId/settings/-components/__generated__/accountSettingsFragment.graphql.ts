@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<c8a15483276674cd7989db13e51e5886>>
+ * @generated SignedSource<<78784e813bd6787fcb238d6fa10b898d>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -25,6 +25,7 @@ export type accountSettingsFragment$data = {
         readonly name: string;
         readonly type: AccountType;
         readonly user: {
+          readonly isSynthetic: boolean;
           readonly name: string;
         };
       } | null | undefined;
@@ -38,6 +39,7 @@ export type accountSettingsFragment$data = {
           readonly icon: string | null | undefined;
           readonly name: string;
           readonly user: {
+            readonly isSynthetic: boolean;
             readonly name: string;
           };
         };
@@ -110,7 +112,14 @@ v6 = {
   "name": "user",
   "plural": false,
   "selections": [
-    (v2/*: any*/)
+    (v2/*: any*/),
+    {
+      "alias": null,
+      "args": null,
+      "kind": "ScalarField",
+      "name": "isSynthetic",
+      "storageKey": null
+    }
   ],
   "storageKey": null
 };
@@ -247,6 +256,6 @@ return {
 };
 })();
 
-(node as any).hash = "3f393b49121dbebe201eb0ab169c9480";
+(node as any).hash = "ca3fac12f8c510b7d2ff765b6d01ad6b";
 
 export default node;

@@ -56,6 +56,7 @@ const fragment = graphql`
     }
     user {
       name
+      isSynthetic
     }
     transactionEntries {
       id
@@ -65,6 +66,7 @@ const fragment = graphql`
         name
         user {
           name
+          isSynthetic
         }
         householdCurrency {
           code
@@ -82,6 +84,7 @@ const fragment = graphql`
           name
           user {
             name
+            isSynthetic
           }
         }
         householdCurrency {
@@ -485,7 +488,11 @@ function AccountMovement({
   account,
   symbol,
 }: {
-  account: { name: string; icon?: string | null; user: { name: string } }
+  account: {
+    name: string
+    icon?: string | null
+    user: { name: string; isSynthetic?: boolean }
+  }
   symbol?: string
 }) {
   return (
@@ -496,7 +503,13 @@ function AccountMovement({
 
       aria-label={`${account.name}${symbol ? ` · ${symbol}` : ''}`}
     >
-      <AccountAvatar account={account} size="small" />
+      <AccountAvatar
+        account={{
+          ...account,
+          user: { ...account.user, isSynthetic: account.user.isSynthetic },
+        }}
+        size="small"
+      />
       <span>
         {account.name}
         {symbol && <Text type="supporting"> · {symbol}</Text>}

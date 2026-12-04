@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<ee0f110379d3d71e34aa010a11778073>>
+ * @generated SignedSource<<c3de6b3a6a786b4604b938a487539bf6>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -32,6 +32,7 @@ export type mobileEditTransactionAccountsFragment$data = {
         readonly name: string;
         readonly type: AccountType;
         readonly user: {
+          readonly isSynthetic: boolean;
           readonly name: string;
         };
       } | null | undefined;
@@ -151,7 +152,14 @@ return {
                   "name": "user",
                   "plural": false,
                   "selections": [
-                    (v1/*: any*/)
+                    (v1/*: any*/),
+                    {
+                      "alias": null,
+                      "args": null,
+                      "kind": "ScalarField",
+                      "name": "isSynthetic",
+                      "storageKey": null
+                    }
                   ],
                   "storageKey": null
                 },
@@ -209,6 +217,6 @@ return {
 };
 })();
 
-(node as any).hash = "a420305f5cb2826109a0846704dd54aa";
+(node as any).hash = "835712dcc7d00878188e9c982a265a09";
 
 export default node;
