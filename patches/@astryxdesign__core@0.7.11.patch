@@ -1,5 +1,37 @@
+diff --git a/dist/PowerSearch/formatFilterValue.js b/dist/PowerSearch/formatFilterValue.js
+index bfd5daea2772360523e5c161c4605c15f061a22d..0d85b7db27a2510c578435d0e991cf61e0ac5187 100644
+--- a/dist/PowerSearch/formatFilterValue.js
++++ b/dist/PowerSearch/formatFilterValue.js
+@@ -155,6 +155,11 @@ export function formatFilterValue(_config, operatorValue, filterValue, maxLength
+     case 'date_relative':
+       return formatRelativeDate(filterValue.value);
+     case 'date_range':
++      if (filterValue.value.start.type === 'ABSOLUTE' && filterValue.value.end.type === 'ABSOLUTE') {
++        const start = formatDateAbsolute(filterValue.value.start.unixSeconds, locale, timezoneID, true, calendar);
++        const end = formatDateAbsolute(filterValue.value.end.unixSeconds, locale, timezoneID, true, calendar);
++        return start === end ? start : `${start} – ${end}`;
++      }
+       return formatDateRange(filterValue.value, t);
+     case 'custom':
+       if (operatorValue.type === 'custom') {
+diff --git a/dist/PowerSearch/formatTokenValue.js b/dist/PowerSearch/formatTokenValue.js
+index c6a713bf4238be59de002c9d44102d4712263f5f..5f477b57739987bff15054174bb157c71503cc94 100644
+--- a/dist/PowerSearch/formatTokenValue.js
++++ b/dist/PowerSearch/formatTokenValue.js
+@@ -137,6 +137,11 @@ export function formatTokenValueText(operatorValue, filterValue, maxLength, loca
+     case 'date_relative':
+       return truncateString(filterValue.value, maxLength);
+     case 'date_range':
++      if (filterValue.value.start.type === 'ABSOLUTE' && filterValue.value.end.type === 'ABSOLUTE') {
++        const start = formatDateAbsolute(filterValue.value.start.unixSeconds, locale, timezoneID, true, calendar);
++        const end = formatDateAbsolute(filterValue.value.end.unixSeconds, locale, timezoneID, true, calendar);
++        return start === end ? start : `${start} – ${end}`;
++      }
+       if (t) {
+         return t('@astryx.powersearch.valueEditor.dateRange');
+       }
 diff --git a/dist/Tokenizer/Tokenizer.js b/dist/Tokenizer/Tokenizer.js
-index f9e4ccf8458d925b49386be65999e448c8c00d6d..ca0476e43b704cfc32227f3a9f083a1e63c1c034 100644
+index f9e4ccf8458d925b49386be65999e448c8c00d6d..b1b6a58b759bdd4ec51e08a1af7926f34dc41323 100644
 --- a/dist/Tokenizer/Tokenizer.js
 +++ b/dist/Tokenizer/Tokenizer.js
 @@ -1112,11 +1112,11 @@ export function Tokenizer({
@@ -16,6 +48,38 @@ index f9e4ccf8458d925b49386be65999e448c8c00d6d..ca0476e43b704cfc32227f3a9f083a1e
        children: [endContent, hasClearButton && /*#__PURE__*/_jsx(InputClearButton, {
          label: t('@astryx.tokenizer.clearAll'),
          onClick: e => {
+diff --git a/src/PowerSearch/formatFilterValue.ts b/src/PowerSearch/formatFilterValue.ts
+index b1a5a7929def6421db22d8cb356d6770935104a1..5068675c221a2bc5cc55edec9985098c2114973b 100644
+--- a/src/PowerSearch/formatFilterValue.ts
++++ b/src/PowerSearch/formatFilterValue.ts
+@@ -228,6 +228,11 @@ export function formatFilterValue(
+       return formatRelativeDate(filterValue.value);
+ 
+     case 'date_range':
++      if (filterValue.value.start.type === 'ABSOLUTE' && filterValue.value.end.type === 'ABSOLUTE') {
++        const start = formatDateAbsolute(filterValue.value.start.unixSeconds, locale, timezoneID, true, calendar);
++        const end = formatDateAbsolute(filterValue.value.end.unixSeconds, locale, timezoneID, true, calendar);
++        return start === end ? start : `${start} – ${end}`;
++      }
+       return formatDateRange(filterValue.value, t);
+ 
+     case 'custom':
+diff --git a/src/PowerSearch/formatTokenValue.ts b/src/PowerSearch/formatTokenValue.ts
+index 96e44506780549433ba01eaabcaffff2a802d133..ff81f912c0b8985fff3bfda37883b1a5ae7ff1da 100644
+--- a/src/PowerSearch/formatTokenValue.ts
++++ b/src/PowerSearch/formatTokenValue.ts
+@@ -196,6 +196,11 @@ export function formatTokenValueText(
+       return truncateString(filterValue.value, maxLength);
+ 
+     case 'date_range':
++      if (filterValue.value.start.type === 'ABSOLUTE' && filterValue.value.end.type === 'ABSOLUTE') {
++        const start = formatDateAbsolute(filterValue.value.start.unixSeconds, locale, timezoneID, true, calendar);
++        const end = formatDateAbsolute(filterValue.value.end.unixSeconds, locale, timezoneID, true, calendar);
++        return start === end ? start : `${start} – ${end}`;
++      }
+       if (t) {
+         return t('@astryx.powersearch.valueEditor.dateRange');
+       }
 diff --git a/src/Tokenizer/Tokenizer.tsx b/src/Tokenizer/Tokenizer.tsx
 index 446564f2a175af137ef17dfdf77e742ed537449f..033799cd028341b14f584c03b8505a28e2cca209 100644
 --- a/src/Tokenizer/Tokenizer.tsx

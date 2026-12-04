@@ -24,12 +24,14 @@ export function TransactionPowerSearch({
   resultCount,
   isPending,
   error,
+  fixedAccount,
 }: {
   filters: ReadonlyArray<PowerSearchFilter>
   onChange: (filters: ReadonlyArray<PowerSearchFilter>) => void
   resultCount: number
   isPending: boolean
   error: string | null
+  fixedAccount?: { id: string; label: string }
 }) {
   const { t } = useLingui()
   const isMobile = useIsMobile()
@@ -104,6 +106,29 @@ export function TransactionPowerSearch({
         ],
       })),
       {
+        key: 'date',
+        label: t`Date`,
+        defaultOperator: 'between',
+        operators: [
+          {
+            key: 'between',
+            label: t`is between`,
+            value: { type: 'date_range' },
+          },
+          { key: 'is', label: t`is`, value: { type: 'date_absolute' } },
+          {
+            key: 'before',
+            label: t`is before`,
+            value: { type: 'date_absolute' },
+          },
+          {
+            key: 'after',
+            label: t`is after`,
+            value: { type: 'date_absolute' },
+          },
+        ],
+      },
+      {
         key: 'status',
         label: t`Status`,
         defaultOperator: 'is',
@@ -145,8 +170,21 @@ export function TransactionPowerSearch({
     <PowerSearch
       config={config}
       presentation={isMobile ? 'bottom-sheet' : 'popover'}
-      filters={filters}
-      onChange={onChange}
+      filters={
+        fixedAccount
+          ? [
+              {
+                field: 'account',
+                operator: 'is',
+                value: { type: 'entity_list', value: [fixedAccount] },
+                isReadOnly: true,
+              },
+              ...filters,
+            ]
+          : filters
+      }
+      onChange={(next) => onChange(next.filter((filter) => !filter.isReadOnly))}
+      timezoneID={Intl.DateTimeFormat().resolvedOptions().timeZone}
       label={t`Search transactions`}
       placeholder={t`Search transactions or add a filter…`}
       resultCount={isPending ? t`Searching…` : resultCount}

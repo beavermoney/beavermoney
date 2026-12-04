@@ -857,6 +857,7 @@ msgstr "Daily totals"
 msgid "Dark"
 msgstr "Dark"
 
+#: src/components/transaction-power-search.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/edit-transaction-dialog.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/mobile-edit-transaction.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/new-buy.tsx
@@ -1439,8 +1440,20 @@ msgid "is"
 msgstr "is"
 
 #: src/components/transaction-power-search.tsx
+msgid "is after"
+msgstr "is after"
+
+#: src/components/transaction-power-search.tsx
 msgid "is any of"
 msgstr "is any of"
+
+#: src/components/transaction-power-search.tsx
+msgid "is before"
+msgstr "is before"
+
+#: src/components/transaction-power-search.tsx
+msgid "is between"
+msgstr "is between"
 
 #: src/components/transaction-power-search.tsx
 msgid "is none of"
@@ -2860,6 +2873,7 @@ msgstr "Transaction updated successfully!"
 
 #: src/components/command-menu-dialog.tsx
 #: src/constant.ts
+#: src/routes/_user/household/$householdId/accounts/$accountId/index.tsx
 #: src/routes/_user/household/$householdId/merchants/-components/merchant-detail.tsx
 #: src/routes/_user/household/$householdId/merchants/-components/merchant-statistics.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/transactions-panel.tsx

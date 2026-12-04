@@ -1,5 +1,6 @@
 import type { PowerSearchFilter } from '@astryxdesign/core/PowerSearch'
 import * as z from 'zod'
+import { addDays, startOfDay } from 'date-fns'
 import type { transactionsQuery } from '@/routes/_user/household/$householdId/transactions/__generated__/transactionsQuery.graphql'
 
 const textFilter = z.object({
@@ -41,11 +42,36 @@ const reportsFilter = z.object({
   }),
 })
 
+const unixSeconds = z.number().int().min(-62135596800).max(253402214400)
+const datePart = z.object({ type: z.literal('ABSOLUTE'), unixSeconds })
+const dateRangeFilter = z.object({
+  field: z.literal('date'),
+  operator: z.literal('between'),
+  value: z.object({
+    type: z.literal('date_range'),
+    value: z
+      .object({ start: datePart, end: datePart })
+      .refine(({ start, end }) => start.unixSeconds <= end.unixSeconds),
+  }),
+})
+const dateFilter = z.object({
+  field: z.literal('date'),
+  operator: z.enum(['is', 'before', 'after']),
+  value: z.object({ type: z.literal('date_absolute'), unixSeconds }),
+})
+
 // Validate each URL token independently so one malformed token cannot break the page.
 export const transactionFiltersSchema = z
   .array(
     z
-      .union([textFilter, entityFilter, statusFilter, reportsFilter])
+      .union([
+        textFilter,
+        entityFilter,
+        statusFilter,
+        reportsFilter,
+        dateRangeFilter,
+        dateFilter,
+      ])
       .nullable()
       .catch(null),
   )
@@ -61,6 +87,30 @@ export function transactionSearchWhere(
   return transactionFiltersSchema
     .parse(filters)
     .map((filter): TransactionWhere => {
+      if (filter.field === 'date') {
+        // Astryx stores calendar selections at local midnight. Use calendar
+        // arithmetic for the exclusive end, including daylight-saving days.
+        if (filter.value.type === 'date_range') {
+          return {
+            datetimeGTE: startOfDay(
+              new Date(filter.value.value.start.unixSeconds * 1000),
+            ).toISOString(),
+            datetimeLT: addDays(
+              startOfDay(new Date(filter.value.value.end.unixSeconds * 1000)),
+              1,
+            ).toISOString(),
+          }
+        }
+        const day = startOfDay(new Date(filter.value.unixSeconds * 1000))
+        if (filter.operator === 'before')
+          return { datetimeLT: day.toISOString() }
+        if (filter.operator === 'after')
+          return { datetimeGTE: addDays(day, 1).toISOString() }
+        return {
+          datetimeGTE: day.toISOString(),
+          datetimeLT: addDays(day, 1).toISOString(),
+        }
+      }
       if (filter.field === 'status')
         return { pending: filter.value.value === 'pending' }
       if (filter.field === 'reports')

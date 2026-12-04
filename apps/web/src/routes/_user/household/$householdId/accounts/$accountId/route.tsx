@@ -1,4 +1,6 @@
 import { presentedLocation } from '@/lib/presented-location'
+import { transactionFiltersSchema } from '@/lib/transaction-search'
+import { z } from 'zod'
 import { loadRouteQuery } from '@/lib/relay/load-route-query'
 import { useBackNavigation } from '@/hooks/use-back-navigation'
 import { useIsMobile } from '@/hooks/use-mobile'
@@ -45,6 +47,7 @@ export const Route = createFileRoute(
   '/_user/household/$householdId/accounts/$accountId',
 )({
   component: RouteComponent,
+  validateSearch: z.object({ filters: transactionFiltersSchema.optional() }),
   loader: ({ params }) => {
     return loadRouteQuery<routeAccountIdQuery>(
       environment,

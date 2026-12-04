@@ -857,6 +857,7 @@ msgstr "每日合计"
 msgid "Dark"
 msgstr "深色"
 
+#: src/components/transaction-power-search.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/edit-transaction-dialog.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/mobile-edit-transaction.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/new-buy.tsx
@@ -1439,8 +1440,20 @@ msgid "is"
 msgstr "为"
 
 #: src/components/transaction-power-search.tsx
+msgid "is after"
+msgstr "晚于"
+
+#: src/components/transaction-power-search.tsx
 msgid "is any of"
 msgstr "为以下任一项"
+
+#: src/components/transaction-power-search.tsx
+msgid "is before"
+msgstr "早于"
+
+#: src/components/transaction-power-search.tsx
+msgid "is between"
+msgstr "介于"
 
 #: src/components/transaction-power-search.tsx
 msgid "is none of"
@@ -2860,6 +2873,7 @@ msgstr "交易已更新！"
 
 #: src/components/command-menu-dialog.tsx
 #: src/constant.ts
+#: src/routes/_user/household/$householdId/accounts/$accountId/index.tsx
 #: src/routes/_user/household/$householdId/merchants/-components/merchant-detail.tsx
 #: src/routes/_user/household/$householdId/merchants/-components/merchant-statistics.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/transactions-panel.tsx
