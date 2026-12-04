@@ -11,12 +11,9 @@ import {
   type GraphQLResponse,
 } from 'relay-runtime'
 import { loadQuery } from 'react-relay'
-import transactionsQueryNode from '../__generated__/transactionsQuery.graphql'
-import panelQueryNode from '../-components/__generated__/transactionsPanelRefetchQuery.graphql'
-import {
-  transactionRangeVariables,
-  withPreparedTransactionRange,
-} from './transaction-range'
+import homeQueryNode from '../__generated__/homeQuery.graphql'
+import panelQueryNode from '../-components/__generated__/homePanelRefetchQuery.graphql'
+import { homeRangeVariables, withPreparedHomeRange } from './home-range'
 
 const household = {
   __typename: 'Household',
@@ -30,9 +27,9 @@ const household = {
     expensesBreakdown: { total: '0' },
   },
 }
-const variables = transactionRangeVariables('2026-06-01', '2026-06-30', null)
+const variables = homeRangeVariables('2026-06-01', '2026-06-30', null)
 const operation = createOperationDescriptor(
-  getRequest(transactionsQueryNode),
+  getRequest(homeQueryNode),
   variables,
 )
 
@@ -45,17 +42,14 @@ it('refreshes the route operation after invalidation, so navigation does not fet
         complete = resolve
       })
     return Promise.resolve({
-      data:
-        request.name === 'transactionsQuery'
-          ? { household }
-          : { node: household },
+      data: request.name === 'homeQuery' ? { household } : { node: household },
     })
   })
   const environment = new Environment({
     network: Network.create(network),
     store: new Store(new RecordSource()),
   })
-  await fetchQuery(environment, transactionsQueryNode, variables).toPromise()
+  await fetchQuery(environment, homeQueryNode, variables).toPromise()
   const retained = environment.retain(operation)
   commitLocalUpdate(environment, (store) =>
     store.get(household.id)?.invalidateRecord(),
@@ -70,13 +64,13 @@ it('refreshes the route operation after invalidation, so navigation does not fet
   const navigate = vi.fn(async () => {
     expect(environment.check(operation).status).toBe('available')
     const calls = network.mock.calls.length
-    const queryRef = loadQuery(environment, transactionsQueryNode, variables, {
+    const queryRef = loadQuery(environment, homeQueryNode, variables, {
       fetchPolicy: 'store-or-network',
     })
     expect(network).toHaveBeenCalledTimes(calls)
     queryRef.dispose()
   })
-  const pending = withPreparedTransactionRange(environment, variables, navigate)
+  const pending = withPreparedHomeRange(environment, variables, navigate)
   expect(navigate).not.toHaveBeenCalled()
   complete!({ data: { household } })
   await pending
@@ -93,7 +87,7 @@ it('leaves the current route in place on a network error and releases its tempor
   vi.spyOn(environment, 'retain').mockReturnValue({ dispose })
   const navigate = vi.fn()
   await expect(
-    withPreparedTransactionRange(environment, variables, navigate),
+    withPreparedHomeRange(environment, variables, navigate),
   ).rejects.toThrow('offline')
   expect(navigate).not.toHaveBeenCalled()
   expect(dispose).toHaveBeenCalledOnce()

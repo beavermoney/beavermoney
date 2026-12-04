@@ -1,82 +1,58 @@
-import groupStyles from '@/components/layouts/grouped-list.module.css'
-import { useLingui } from '@lingui/react/macro'
-import { Trans } from '@lingui/react/macro'
+import { useLingui, Trans } from '@lingui/react/macro'
 import { Layout, LayoutHeader, LayoutContent } from '@astryxdesign/core/Layout'
-import { FinancialSummaryCards } from '@/components/financial-summary-cards'
-import { useHouseholdViewScope } from '@/hooks/use-household-view-scope'
 import { Heading } from '@astryxdesign/core/Heading'
 import { Stack } from '@astryxdesign/core/Stack'
-import { useNavigate, useSearch } from '@tanstack/react-router'
-import { parseISO } from 'date-fns'
+import { useSearch } from '@tanstack/react-router'
 import { useFragment, useRelayEnvironment } from 'react-relay'
 import { graphql } from 'relay-runtime'
-import { DatePeriodFilter as DateRangeFilter } from '@/components/date-period-filter'
-import type { transactionsPanelFragment$key } from './__generated__/transactionsPanelFragment.graphql'
-import {
-  transactionRangeVariables,
-  withPreparedTransactionRange,
-} from '../-data/transaction-range'
-import { TransactionsList } from './transactions-list'
+import groupStyles from '@/components/layouts/grouped-list.module.css'
+import { TransactionPowerSearch } from '@/components/transaction-power-search'
+import { useHouseholdViewScope } from '@/hooks/use-household-view-scope'
+import { useTransactionSearch } from '@/hooks/use-transaction-search'
 import { usePageScrollRestoration } from '@/hooks/use-page-scroll-restoration'
+import { transactionSearchVariables } from '@/lib/transaction-search'
+import { withPreparedQuery } from '@/lib/relay/with-prepared-query'
+import type { transactionsQuery } from '../__generated__/transactionsQuery.graphql'
+import transactionsQueryNode from '../__generated__/transactionsQuery.graphql'
+import type { transactionsPanelFragment$key } from './__generated__/transactionsPanelFragment.graphql'
+import { TransactionsList } from './transactions-list'
 
 const transactionsPanelFragment = graphql`
   fragment transactionsPanelFragment on Household
   @refetchable(queryName: "transactionsPanelRefetchQuery")
-  @argumentDefinitions(
-    where: { type: "TransactionWhereInput" }
-    startDate: { type: "Time!" }
-    endDate: { type: "Time!" }
-    viewUserIds: { type: "[ID!]" }
-  ) {
-    ...transactionsListFragment @arguments(where: $where)
-    financialReport(
-      period: { startDate: $startDate, endDate: $endDate }
-      viewUserIDs: $viewUserIds
-    ) {
-      ...financialSummaryCardsFragment
+  @argumentDefinitions(where: { type: "TransactionWhereInput" }) {
+    filteredTransactions: transactions(where: $where) {
+      totalCount
     }
+    ...transactionsListFragment @arguments(where: $where)
   }
 `
 
-type TransactionsPanelProps = {
+export function TransactionsPanel({
+  fragmentRef,
+}: {
   fragmentRef: transactionsPanelFragment$key
-}
-
-export function TransactionsPanel({ fragmentRef }: TransactionsPanelProps) {
-  const scrollRef = usePageScrollRestoration()
+}) {
   const { t } = useLingui()
   const search = useSearch({
     from: '/_user/household/$householdId/transactions',
   })
-  const startDate = parseISO(search.start).toISOString()
-  const endDate = parseISO(search.end).toISOString()
-  const navigate = useNavigate()
-  const environment = useRelayEnvironment()
   const { viewUserIds } = useHouseholdViewScope()
-
+  const environment = useRelayEnvironment()
+  const scrollRef = usePageScrollRestoration()
   const data = useFragment(transactionsPanelFragment, fragmentRef)
-
-  const onDateRangeChange = async (start: string, end: string) => {
-    await withPreparedTransactionRange(
-      environment,
-      transactionRangeVariables(start, end, viewUserIds ?? null),
-      () =>
-        navigate({
-          to: '.',
-          resetScroll: false,
-          search: (prev) => ({ ...prev, start, end }),
-        }),
-    )
-  }
-
-  const dateFilter = (
-    <DateRangeFilter
-      startDate={startDate}
-      endDate={endDate}
-      onDateRangeChange={onDateRangeChange}
-    />
-  )
-
+  const { filters, onFiltersChange, isSearching, searchError } =
+    useTransactionSearch({
+      filters: search.filters,
+      scope: JSON.stringify(viewUserIds),
+      prepare: (next, navigate) =>
+        withPreparedQuery<transactionsQuery>(
+          environment,
+          transactionsQueryNode,
+          transactionSearchVariables(viewUserIds ?? null, next),
+          navigate,
+        ),
+    })
   return (
     <Layout
       height="fill"
@@ -87,7 +63,13 @@ export function TransactionsPanel({ fragmentRef }: TransactionsPanelProps) {
             <Heading level={1}>
               <Trans>Transactions</Trans>
             </Heading>
-            {dateFilter}
+            <TransactionPowerSearch
+              filters={filters}
+              onChange={onFiltersChange}
+              resultCount={data.filteredTransactions.totalCount}
+              isPending={isSearching}
+              error={searchError}
+            />
           </Stack>
         </LayoutHeader>
       }
@@ -97,13 +79,10 @@ export function TransactionsPanel({ fragmentRef }: TransactionsPanelProps) {
           data-scroll-restoration-id="page-content"
           className={groupStyles['sticky-list-scrollport']}
         >
-          <Stack direction="vertical" gap={6}>
-            <FinancialSummaryCards fragmentRef={data.financialReport} />
-            <TransactionsList
-              key={`${startDate}-${endDate}-${viewUserIds?.join(',') ?? 'all'}`}
-              fragmentRef={data}
-            />
-          </Stack>
+          <TransactionsList
+            key={JSON.stringify([viewUserIds, search.filters])}
+            fragmentRef={data}
+          />
         </LayoutContent>
       }
     />

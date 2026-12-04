@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<2c51f975e6cb9e4e7901c85412111a98>>
+ * @generated SignedSource<<4a1417064b9a7de6dbaea2c178ebbc27>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -11,8 +11,8 @@
 import { ReaderFragment } from 'relay-runtime';
 import { FragmentRefs } from "relay-runtime";
 export type transactionsPanelFragment$data = {
-  readonly financialReport: {
-    readonly " $fragmentSpreads": FragmentRefs<"financialSummaryCardsFragment">;
+  readonly filteredTransactions: {
+    readonly totalCount: number;
   };
   readonly id: string;
   readonly " $fragmentSpreads": FragmentRefs<"transactionsListFragment">;
@@ -25,23 +25,16 @@ export type transactionsPanelFragment$key = {
 
 import transactionsPanelRefetchQuery_graphql from './transactionsPanelRefetchQuery.graphql';
 
-const node: ReaderFragment = {
+const node: ReaderFragment = (function(){
+var v0 = [
+  {
+    "kind": "Variable",
+    "name": "where",
+    "variableName": "where"
+  }
+];
+return {
   "argumentDefinitions": [
-    {
-      "defaultValue": null,
-      "kind": "LocalArgument",
-      "name": "endDate"
-    },
-    {
-      "defaultValue": null,
-      "kind": "LocalArgument",
-      "name": "startDate"
-    },
-    {
-      "defaultValue": null,
-      "kind": "LocalArgument",
-      "name": "viewUserIds"
-    },
     {
       "defaultValue": null,
       "kind": "LocalArgument",
@@ -65,53 +58,27 @@ const node: ReaderFragment = {
   "name": "transactionsPanelFragment",
   "selections": [
     {
-      "args": [
-        {
-          "kind": "Variable",
-          "name": "where",
-          "variableName": "where"
-        }
-      ],
-      "kind": "FragmentSpread",
-      "name": "transactionsListFragment"
-    },
-    {
-      "alias": null,
-      "args": [
-        {
-          "fields": [
-            {
-              "kind": "Variable",
-              "name": "endDate",
-              "variableName": "endDate"
-            },
-            {
-              "kind": "Variable",
-              "name": "startDate",
-              "variableName": "startDate"
-            }
-          ],
-          "kind": "ObjectValue",
-          "name": "period"
-        },
-        {
-          "kind": "Variable",
-          "name": "viewUserIDs",
-          "variableName": "viewUserIds"
-        }
-      ],
-      "concreteType": "FinancialReport",
+      "alias": "filteredTransactions",
+      "args": (v0/*: any*/),
+      "concreteType": "TransactionConnection",
       "kind": "LinkedField",
-      "name": "financialReport",
+      "name": "transactions",
       "plural": false,
       "selections": [
         {
+          "alias": null,
           "args": null,
-          "kind": "FragmentSpread",
-          "name": "financialSummaryCardsFragment"
+          "kind": "ScalarField",
+          "name": "totalCount",
+          "storageKey": null
         }
       ],
       "storageKey": null
+    },
+    {
+      "args": (v0/*: any*/),
+      "kind": "FragmentSpread",
+      "name": "transactionsListFragment"
     },
     {
       "alias": null,
@@ -124,7 +91,8 @@ const node: ReaderFragment = {
   "type": "Household",
   "abstractKey": null
 };
+})();
 
-(node as any).hash = "21e2c62ae02ad0c5afe2290ef3429c0d";
+(node as any).hash = "178af9538abf5538ff467433c79c85bf";
 
 export default node;

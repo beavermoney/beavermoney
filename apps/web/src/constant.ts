@@ -8,6 +8,7 @@ import {
   CreditCardIcon,
   LucideIcon,
   ReceiptIcon,
+  HouseIcon,
   SettingsIcon,
   StoreIcon,
   TagIcon,
@@ -105,6 +106,16 @@ export const NAV: Array<{
   shortcut: HotkeySequence
 }> = [
   {
+    name: msg`Home`,
+    link: {
+      to: '/household/$householdId/home',
+      activeOptions: { exact: false, includeSearch: false },
+      search: (prev) => ({ ...prev, filters: undefined }),
+    },
+    icon: HouseIcon,
+    shortcut: ['G', 'H'],
+  },
+  {
     name: msg`Transactions`,
     link: {
       to: '/household/$householdId/transactions',
@@ -114,6 +125,9 @@ export const NAV: Array<{
       },
       search: (prev) => ({
         ...prev,
+        start: undefined,
+        end: undefined,
+        filters: undefined,
       }),
     },
     icon: ReceiptIcon,

@@ -9,3 +9,5 @@ allowBuilds:
 # TanStack devtools pins Solid 1.9.10, which pins a vulnerable serializer.
 overrides:
   'seroval@<=1.5.2': ^1.6.4
+patchedDependencies:
+  '@astryxdesign/core@0.7.11': patches/@astryxdesign__core@0.7.11.patch

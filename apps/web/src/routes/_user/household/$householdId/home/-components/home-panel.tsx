@@ -1,0 +1,108 @@
+import groupStyles from '@/components/layouts/grouped-list.module.css'
+import { useLingui } from '@lingui/react/macro'
+import { Trans } from '@lingui/react/macro'
+import { Layout, LayoutHeader, LayoutContent } from '@astryxdesign/core/Layout'
+import { FinancialSummaryCards } from '@/components/financial-summary-cards'
+import { useHouseholdViewScope } from '@/hooks/use-household-view-scope'
+import { Heading } from '@astryxdesign/core/Heading'
+import { Stack } from '@astryxdesign/core/Stack'
+import { useNavigate, useSearch } from '@tanstack/react-router'
+import { parseISO } from 'date-fns'
+import { useFragment, useRelayEnvironment } from 'react-relay'
+import { graphql } from 'relay-runtime'
+import { DatePeriodFilter as DateRangeFilter } from '@/components/date-period-filter'
+import type { homePanelFragment$key } from './__generated__/homePanelFragment.graphql'
+import { homeRangeVariables, withPreparedHomeRange } from '../-data/home-range'
+import { TransactionsList } from '../../transactions/-components/transactions-list'
+import { usePageScrollRestoration } from '@/hooks/use-page-scroll-restoration'
+
+const homePanelFragment = graphql`
+  fragment homePanelFragment on Household
+  @refetchable(queryName: "homePanelRefetchQuery")
+  @argumentDefinitions(
+    where: { type: "TransactionWhereInput" }
+    startDate: { type: "Time!" }
+    endDate: { type: "Time!" }
+    viewUserIds: { type: "[ID!]" }
+  ) {
+    ...transactionsListFragment @arguments(where: $where)
+    financialReport(
+      period: { startDate: $startDate, endDate: $endDate }
+      viewUserIDs: $viewUserIds
+    ) {
+      ...financialSummaryCardsFragment
+    }
+  }
+`
+
+type HomePanelProps = {
+  fragmentRef: homePanelFragment$key
+}
+
+export function HomePanel({ fragmentRef }: HomePanelProps) {
+  const scrollRef = usePageScrollRestoration()
+  const { t } = useLingui()
+  const search = useSearch({
+    from: '/_user/household/$householdId/home',
+  })
+  const startDate = parseISO(search.start).toISOString()
+  const endDate = parseISO(search.end).toISOString()
+  const navigate = useNavigate()
+  const environment = useRelayEnvironment()
+  const { viewUserIds } = useHouseholdViewScope()
+
+  const data = useFragment(homePanelFragment, fragmentRef)
+
+  const onDateRangeChange = async (start: string, end: string) => {
+    await withPreparedHomeRange(
+      environment,
+      homeRangeVariables(start, end, viewUserIds ?? null),
+      () =>
+        navigate({
+          to: '.',
+          resetScroll: false,
+          search: (prev) => ({ ...prev, start, end }),
+        }),
+    )
+  }
+
+  const dateFilter = (
+    <DateRangeFilter
+      startDate={startDate}
+      endDate={endDate}
+      onDateRangeChange={onDateRangeChange}
+    />
+  )
+
+  return (
+    <Layout
+      height="fill"
+      padding={6}
+      header={
+        <LayoutHeader label={t`Transaction filters`}>
+          <Stack direction="vertical" gap={6}>
+            <Heading level={1}>
+              <Trans>Home</Trans>
+            </Heading>
+            {dateFilter}
+          </Stack>
+        </LayoutHeader>
+      }
+      content={
+        <LayoutContent
+          ref={scrollRef}
+          data-scroll-restoration-id="page-content"
+          className={groupStyles['sticky-list-scrollport']}
+        >
+          <Stack direction="vertical" gap={6}>
+            <FinancialSummaryCards fragmentRef={data.financialReport} />
+            <TransactionsList
+              key={`${startDate}-${endDate}-${viewUserIds?.join(',') ?? 'all'}`}
+              fragmentRef={data}
+            />
+          </Stack>
+        </LayoutContent>
+      }
+    />
+  )
+}

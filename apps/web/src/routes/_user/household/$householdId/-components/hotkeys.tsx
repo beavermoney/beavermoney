@@ -31,11 +31,24 @@ const Hotkeys = () => {
     open('move')
   })
 
+  useHotkeySequence(['G', 'H'], () => {
+    navigate({
+      from: '/household/$householdId',
+      to: '/household/$householdId/home',
+      search: (prev) => ({ ...prev, filters: undefined }),
+    })
+  })
+
   useHotkeySequence(['G', 'T'], () => {
     navigate({
       from: '/household/$householdId',
       to: '/household/$householdId/transactions',
-      search: identity,
+      search: (prev) => ({
+        ...prev,
+        start: undefined,
+        end: undefined,
+        filters: undefined,
+      }),
     })
   })
 

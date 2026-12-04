@@ -108,6 +108,7 @@ export default function CommandMenuDialog({
   const [failed, setFailed] = useState(false)
   const { open: openTransaction } = useLogTransaction()
   const destinations = [
+    { label: t`Home`, to: '/household/$householdId/home' },
     { label: t`Transactions`, to: '/household/$householdId/transactions' },
     { label: t`Journal`, to: '/household/$householdId/journal' },
     { label: t`Accounts`, to: '/household/$householdId/accounts' },
@@ -137,7 +138,18 @@ export default function CommandMenuDialog({
             void navigate({
               to: item.to,
               params: { householdId },
-              search: (prev) => ({ ...prev, command_open: false }),
+              search: (prev) => ({
+                ...prev,
+                command_open: false,
+                ...(item.to === '/household/$householdId/home' && {
+                  filters: undefined,
+                }),
+                ...(item.to === '/household/$householdId/transactions' && {
+                  start: undefined,
+                  end: undefined,
+                  filters: undefined,
+                }),
+              }),
             })
           },
         })),

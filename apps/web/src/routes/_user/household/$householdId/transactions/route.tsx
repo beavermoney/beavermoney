@@ -1,22 +1,14 @@
+import { transactionFiltersSchema } from '@/lib/transaction-search'
 import { presentedLocation } from '@/lib/presented-location'
 import { handleHouseholdError } from '@/lib/auth'
 import { LayoutContent } from '@astryxdesign/core/Layout'
 import { GenericError } from '@/components/generic-error'
 import { HouseholdContentLayout } from '@/components/layouts/household-content-layout'
-import { getDefaultDates } from '@/lib/date-range'
-import {
-  Outlet,
-  useRouterState,
-  createFileRoute,
-  stripSearchParams,
-} from '@tanstack/react-router'
+import { Outlet, useRouterState, createFileRoute } from '@tanstack/react-router'
 import * as z from 'zod'
 
-const defaults = getDefaultDates()
-
 const SearchSchema = z.object({
-  start: z.string().optional().default(defaults.start),
-  end: z.string().optional().default(defaults.end),
+  filters: transactionFiltersSchema.optional(),
 })
 
 export const Route = createFileRoute(
@@ -26,9 +18,6 @@ export const Route = createFileRoute(
   errorComponent: GenericError,
   onError: handleHouseholdError,
   validateSearch: SearchSchema,
-  search: {
-    middlewares: [stripSearchParams(defaults)],
-  },
 })
 
 function RouteComponent() {

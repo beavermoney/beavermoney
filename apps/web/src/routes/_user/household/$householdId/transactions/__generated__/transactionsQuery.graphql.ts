@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<bda2fceecb2a7daa3b2134ccda52b281>>
+ * @generated SignedSource<<daba43db7d9a83deabeae7308da7833c>>
  * @lightSyntaxTransform
  * @nogrep
  */
@@ -1298,9 +1298,6 @@ export type TransactionCategoryWhereInput = {
   updateTimeNotIn?: ReadonlyArray<any> | null | undefined;
 };
 export type transactionsQuery$variables = {
-  endDate: any;
-  startDate: any;
-  viewUserIds?: ReadonlyArray<string> | null | undefined;
   where?: TransactionWhereInput | null | undefined;
 };
 export type transactionsQuery$data = {
@@ -1314,49 +1311,29 @@ export type transactionsQuery = {
 };
 
 const node: ConcreteRequest = (function(){
-var v0 = {
-  "defaultValue": null,
-  "kind": "LocalArgument",
-  "name": "endDate"
-},
+var v0 = [
+  {
+    "defaultValue": null,
+    "kind": "LocalArgument",
+    "name": "where"
+  }
+],
 v1 = {
-  "defaultValue": null,
-  "kind": "LocalArgument",
-  "name": "startDate"
-},
-v2 = {
-  "defaultValue": null,
-  "kind": "LocalArgument",
-  "name": "viewUserIds"
-},
-v3 = {
-  "defaultValue": null,
-  "kind": "LocalArgument",
-  "name": "where"
-},
-v4 = {
-  "kind": "Variable",
-  "name": "endDate",
-  "variableName": "endDate"
-},
-v5 = {
-  "kind": "Variable",
-  "name": "startDate",
-  "variableName": "startDate"
-},
-v6 = {
   "kind": "Variable",
   "name": "where",
   "variableName": "where"
 },
-v7 = {
+v2 = [
+  (v1/*: any*/)
+],
+v3 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "id",
   "storageKey": null
 },
-v8 = [
+v4 = [
   {
     "kind": "Literal",
     "name": "first",
@@ -1370,37 +1347,37 @@ v8 = [
       "field": "DATETIME"
     }
   },
-  (v6/*: any*/)
+  (v1/*: any*/)
 ],
-v9 = {
+v5 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "type",
   "storageKey": null
 },
-v10 = {
+v6 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "name",
   "storageKey": null
 },
-v11 = {
+v7 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "icon",
   "storageKey": null
 },
-v12 = {
+v8 = {
   "alias": null,
   "args": null,
   "kind": "ScalarField",
   "name": "amount",
   "storageKey": null
 },
-v13 = {
+v9 = {
   "alias": null,
   "args": null,
   "concreteType": "HouseholdCurrency",
@@ -1415,27 +1392,13 @@ v13 = {
       "name": "code",
       "storageKey": null
     },
-    (v7/*: any*/)
+    (v3/*: any*/)
   ],
   "storageKey": null
-},
-v14 = [
-  {
-    "alias": null,
-    "args": null,
-    "kind": "ScalarField",
-    "name": "total",
-    "storageKey": null
-  }
-];
+};
 return {
   "fragment": {
-    "argumentDefinitions": [
-      (v0/*: any*/),
-      (v1/*: any*/),
-      (v2/*: any*/),
-      (v3/*: any*/)
-    ],
+    "argumentDefinitions": (v0/*: any*/),
     "kind": "Fragment",
     "metadata": null,
     "name": "transactionsQuery",
@@ -1449,16 +1412,7 @@ return {
         "plural": false,
         "selections": [
           {
-            "args": [
-              (v4/*: any*/),
-              (v5/*: any*/),
-              {
-                "kind": "Variable",
-                "name": "viewUserIds",
-                "variableName": "viewUserIds"
-              },
-              (v6/*: any*/)
-            ],
+            "args": (v2/*: any*/),
             "kind": "FragmentSpread",
             "name": "transactionsPanelFragment"
           }
@@ -1471,12 +1425,7 @@ return {
   },
   "kind": "Request",
   "operation": {
-    "argumentDefinitions": [
-      (v3/*: any*/),
-      (v1/*: any*/),
-      (v0/*: any*/),
-      (v2/*: any*/)
-    ],
+    "argumentDefinitions": (v0/*: any*/),
     "kind": "Operation",
     "name": "transactionsQuery",
     "selections": [
@@ -1488,10 +1437,28 @@ return {
         "name": "household",
         "plural": false,
         "selections": [
-          (v7/*: any*/),
+          {
+            "alias": "filteredTransactions",
+            "args": (v2/*: any*/),
+            "concreteType": "TransactionConnection",
+            "kind": "LinkedField",
+            "name": "transactions",
+            "plural": false,
+            "selections": [
+              {
+                "alias": null,
+                "args": null,
+                "kind": "ScalarField",
+                "name": "totalCount",
+                "storageKey": null
+              }
+            ],
+            "storageKey": null
+          },
+          (v3/*: any*/),
           {
             "alias": null,
-            "args": (v8/*: any*/),
+            "args": (v4/*: any*/),
             "concreteType": "TransactionConnection",
             "kind": "LinkedField",
             "name": "transactions",
@@ -1513,7 +1480,7 @@ return {
                     "name": "node",
                     "plural": false,
                     "selections": [
-                      (v7/*: any*/),
+                      (v3/*: any*/),
                       {
                         "alias": null,
                         "args": null,
@@ -1536,10 +1503,10 @@ return {
                         "name": "category",
                         "plural": false,
                         "selections": [
-                          (v9/*: any*/),
-                          (v7/*: any*/),
-                          (v10/*: any*/),
-                          (v11/*: any*/)
+                          (v5/*: any*/),
+                          (v3/*: any*/),
+                          (v6/*: any*/),
+                          (v7/*: any*/)
                         ],
                         "storageKey": null
                       },
@@ -1551,7 +1518,7 @@ return {
                         "name": "transactionEntries",
                         "plural": true,
                         "selections": [
-                          (v12/*: any*/),
+                          (v8/*: any*/),
                           {
                             "alias": null,
                             "args": null,
@@ -1568,17 +1535,17 @@ return {
                                 "name": "user",
                                 "plural": false,
                                 "selections": [
-                                  (v7/*: any*/)
+                                  (v3/*: any*/)
                                 ],
                                 "storageKey": null
                               },
-                              (v13/*: any*/),
-                              (v7/*: any*/),
-                              (v10/*: any*/)
+                              (v9/*: any*/),
+                              (v3/*: any*/),
+                              (v6/*: any*/)
                             ],
                             "storageKey": null
                           },
-                          (v7/*: any*/)
+                          (v3/*: any*/)
                         ],
                         "storageKey": null
                       },
@@ -1597,9 +1564,9 @@ return {
                         "name": "merchant",
                         "plural": false,
                         "selections": [
-                          (v7/*: any*/),
-                          (v10/*: any*/),
-                          (v11/*: any*/)
+                          (v3/*: any*/),
+                          (v6/*: any*/),
+                          (v7/*: any*/)
                         ],
                         "storageKey": null
                       },
@@ -1611,8 +1578,8 @@ return {
                         "name": "investmentLots",
                         "plural": true,
                         "selections": [
-                          (v7/*: any*/),
-                          (v12/*: any*/),
+                          (v3/*: any*/),
+                          (v8/*: any*/),
                           {
                             "alias": null,
                             "args": null,
@@ -1628,7 +1595,7 @@ return {
                             "name": "investment",
                             "plural": false,
                             "selections": [
-                              (v10/*: any*/),
+                              (v6/*: any*/),
                               {
                                 "alias": null,
                                 "args": null,
@@ -1636,7 +1603,7 @@ return {
                                 "name": "symbol",
                                 "storageKey": null
                               },
-                              (v9/*: any*/),
+                              (v5/*: any*/),
                               {
                                 "alias": null,
                                 "args": null,
@@ -1645,13 +1612,13 @@ return {
                                 "name": "account",
                                 "plural": false,
                                 "selections": [
-                                  (v10/*: any*/),
-                                  (v7/*: any*/)
+                                  (v6/*: any*/),
+                                  (v3/*: any*/)
                                 ],
                                 "storageKey": null
                               },
-                              (v13/*: any*/),
-                              (v7/*: any*/)
+                              (v9/*: any*/),
+                              (v3/*: any*/)
                             ],
                             "storageKey": null
                           }
@@ -1720,7 +1687,7 @@ return {
           },
           {
             "alias": null,
-            "args": (v8/*: any*/),
+            "args": (v4/*: any*/),
             "filters": [
               "where",
               "orderBy"
@@ -1729,51 +1696,6 @@ return {
             "key": "transactionsList_transactions",
             "kind": "LinkedHandle",
             "name": "transactions"
-          },
-          {
-            "alias": null,
-            "args": [
-              {
-                "fields": [
-                  (v4/*: any*/),
-                  (v5/*: any*/)
-                ],
-                "kind": "ObjectValue",
-                "name": "period"
-              },
-              {
-                "kind": "Variable",
-                "name": "viewUserIDs",
-                "variableName": "viewUserIds"
-              }
-            ],
-            "concreteType": "FinancialReport",
-            "kind": "LinkedField",
-            "name": "financialReport",
-            "plural": false,
-            "selections": [
-              {
-                "alias": null,
-                "args": null,
-                "concreteType": "CategoryTypeAggregate",
-                "kind": "LinkedField",
-                "name": "incomeBreakdown",
-                "plural": false,
-                "selections": (v14/*: any*/),
-                "storageKey": null
-              },
-              {
-                "alias": null,
-                "args": null,
-                "concreteType": "CategoryTypeAggregate",
-                "kind": "LinkedField",
-                "name": "expensesBreakdown",
-                "plural": false,
-                "selections": (v14/*: any*/),
-                "storageKey": null
-              }
-            ],
-            "storageKey": null
           }
         ],
         "storageKey": null
@@ -1781,16 +1703,16 @@ return {
     ]
   },
   "params": {
-    "cacheID": "261bd6a953cfe297b0468c3958ae5a22",
+    "cacheID": "b79017c1864f3d18a3404b6dd33e7239",
     "id": null,
     "metadata": {},
     "name": "transactionsQuery",
     "operationKind": "query",
-    "text": "query transactionsQuery(\n  $where: TransactionWhereInput\n  $startDate: Time!\n  $endDate: Time!\n  $viewUserIds: [ID!]\n) {\n  household {\n    ...transactionsPanelFragment_3NMAg4\n    id\n  }\n}\n\nfragment financialSummaryCardsFragment on FinancialReport {\n  incomeBreakdown {\n    total\n  }\n  expensesBreakdown {\n    total\n  }\n}\n\nfragment transactionCardFragment on Transaction {\n  id\n  excludeFromReports\n  pending\n  merchant {\n    id\n    name\n    icon\n  }\n  transactionEntries {\n    id\n    amount\n    account {\n      name\n      householdCurrency {\n        code\n        id\n      }\n      id\n    }\n  }\n  investmentLots {\n    id\n    amount\n    price\n    investment {\n      name\n      symbol\n      type\n      account {\n        name\n        id\n      }\n      householdCurrency {\n        code\n        id\n      }\n      id\n    }\n  }\n  category {\n    name\n    type\n    icon\n    id\n  }\n}\n\nfragment transactionDaySummaryFragment on Transaction {\n  ...transactionDayTotalsFragment\n}\n\nfragment transactionDayTotalsFragment on Transaction {\n  excludeFromReports\n  category {\n    type\n    id\n  }\n  transactionEntries {\n    amount\n    account {\n      user {\n        id\n      }\n      householdCurrency {\n        code\n        id\n      }\n      id\n    }\n    id\n  }\n}\n\nfragment transactionsListFragment_3FC4Qo on Household {\n  id\n  transactions(first: 20, where: $where, orderBy: {field: DATETIME, direction: DESC}) {\n    edges {\n      node {\n        id\n        datetime\n        ...transactionDaySummaryFragment\n        ...transactionCardFragment\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      hasNextPage\n      endCursor\n    }\n  }\n}\n\nfragment transactionsPanelFragment_3NMAg4 on Household {\n  ...transactionsListFragment_3FC4Qo\n  financialReport(period: {startDate: $startDate, endDate: $endDate}, viewUserIDs: $viewUserIds) {\n    ...financialSummaryCardsFragment\n  }\n  id\n}\n"
+    "text": "query transactionsQuery(\n  $where: TransactionWhereInput\n) {\n  household {\n    ...transactionsPanelFragment_3FC4Qo\n    id\n  }\n}\n\nfragment transactionCardFragment on Transaction {\n  id\n  excludeFromReports\n  pending\n  merchant {\n    id\n    name\n    icon\n  }\n  transactionEntries {\n    id\n    amount\n    account {\n      name\n      householdCurrency {\n        code\n        id\n      }\n      id\n    }\n  }\n  investmentLots {\n    id\n    amount\n    price\n    investment {\n      name\n      symbol\n      type\n      account {\n        name\n        id\n      }\n      householdCurrency {\n        code\n        id\n      }\n      id\n    }\n  }\n  category {\n    name\n    type\n    icon\n    id\n  }\n}\n\nfragment transactionDaySummaryFragment on Transaction {\n  ...transactionDayTotalsFragment\n}\n\nfragment transactionDayTotalsFragment on Transaction {\n  excludeFromReports\n  category {\n    type\n    id\n  }\n  transactionEntries {\n    amount\n    account {\n      user {\n        id\n      }\n      householdCurrency {\n        code\n        id\n      }\n      id\n    }\n    id\n  }\n}\n\nfragment transactionsListFragment_3FC4Qo on Household {\n  id\n  transactions(first: 20, where: $where, orderBy: {field: DATETIME, direction: DESC}) {\n    edges {\n      node {\n        id\n        datetime\n        ...transactionDaySummaryFragment\n        ...transactionCardFragment\n        __typename\n      }\n      cursor\n    }\n    pageInfo {\n      hasNextPage\n      endCursor\n    }\n  }\n}\n\nfragment transactionsPanelFragment_3FC4Qo on Household {\n  filteredTransactions: transactions(where: $where) {\n    totalCount\n  }\n  ...transactionsListFragment_3FC4Qo\n  id\n}\n"
   }
 };
 })();
 
-(node as any).hash = "9316535d984e479a7029da9dc078e8ee";
+(node as any).hash = "940bc13a04065e97b08a59404cf78970";
 
 export default node;

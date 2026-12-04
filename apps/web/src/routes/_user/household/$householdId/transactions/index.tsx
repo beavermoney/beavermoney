@@ -3,7 +3,7 @@ import { environment } from '@/environment'
 import { useHousehold } from '@/hooks/use-household'
 import { useHouseholdViewScope } from '@/hooks/use-household-view-scope'
 import { readViewUserIds } from '@/hooks/view-scope-store'
-import { transactionRangeVariables } from './-data/transaction-range'
+import { transactionSearchVariables } from '@/lib/transaction-search'
 import { createFileRoute } from '@tanstack/react-router'
 import {
   fetchQuery,
@@ -15,21 +15,10 @@ import { TransactionsPanel } from './-components/transactions-panel'
 import type { transactionsQuery } from './__generated__/transactionsQuery.graphql'
 
 const query = graphql`
-  query transactionsQuery(
-    $where: TransactionWhereInput
-    $startDate: Time!
-    $endDate: Time!
-    $viewUserIds: [ID!]
-  ) {
+  query transactionsQuery($where: TransactionWhereInput) {
     household {
       # eslint-disable-next-line relay/must-colocate-fragment-spreads
-      ...transactionsPanelFragment
-        @arguments(
-          where: $where
-          startDate: $startDate
-          endDate: $endDate
-          viewUserIds: $viewUserIds
-        )
+      ...transactionsPanelFragment @arguments(where: $where)
     }
   }
 `
@@ -39,14 +28,12 @@ export const Route = createFileRoute(
 )({
   component: RouteComponent,
   loaderDeps: ({ search }) => ({
-    start: search.start,
-    end: search.end,
+    filters: search.filters,
   }),
   loader: ({ deps, params }) => {
-    const variables = transactionRangeVariables(
-      deps.start,
-      deps.end,
+    const variables = transactionSearchVariables(
       readViewUserIds(params.householdId),
+      deps.filters,
     )
 
     return loadRouteQuery<transactionsQuery>(environment, query, variables, {
@@ -67,7 +54,7 @@ function RouteComponent() {
     fetchQuery(
       environment,
       query,
-      transactionRangeVariables(search.start, search.end, viewUserIds ?? null),
+      transactionSearchVariables(viewUserIds ?? null, search.filters),
       { fetchPolicy: 'network-only' },
     ).subscribe({})
   })

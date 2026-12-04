@@ -151,6 +151,7 @@ msgstr "A recognizable name and logo make your account easy to find."
 msgid "A record of what you reviewed, and what was happening in your life."
 msgstr "A record of what you reviewed, and what was happening in your life."
 
+#: src/components/transaction-power-search.tsx
 #: src/routes/_user/household/$householdId/investments/-components/new-investment.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/edit-investment-lot-dialog.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/edit-transaction-entry-dialog.tsx
@@ -546,6 +547,7 @@ msgstr "Cash or cash-equivalent accounts, such as checking or savings"
 msgid "Categories"
 msgstr "Categories"
 
+#: src/components/transaction-power-search.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/transaction-category-picker.tsx
 msgid "Category"
 msgstr "Category"
@@ -684,6 +686,10 @@ msgstr "Columns"
 msgid "Confirm average cost"
 msgstr "Confirm average cost"
 
+#: src/components/transaction-power-search.tsx
+msgid "contains"
+msgstr "contains"
+
 #: src/components/login-form.tsx
 msgid "Continue with Google"
 msgstr "Continue with Google"
@@ -737,6 +743,10 @@ msgstr "Could not save this merchant. Check the name and website domain, then tr
 #: src/components/transaction-composer/composer.tsx
 msgid "Could not save. Your entry is still here—please try again."
 msgstr "Could not save. Your entry is still here—please try again."
+
+#: src/hooks/use-transaction-search.ts
+msgid "Could not search transactions. Please try again."
+msgstr "Could not search transactions. Please try again."
 
 #: src/routes/_user/household/$householdId/settings/-components/account-settings.tsx
 msgid "Could not unarchive {name}. Please try again."
@@ -955,6 +965,10 @@ msgstr "Delete transaction?"
 msgid "Deleting..."
 msgstr "Deleting..."
 
+#: src/components/transaction-power-search.tsx
+msgid "Description"
+msgstr "Description"
+
 #: src/routes/_user/household/$householdId/transactions/-components/edit-transaction-dialog.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/new-buy.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/new-expense.tsx
@@ -972,6 +986,10 @@ msgstr "Determines date and number formatting"
 #: src/routes/_user/household/$householdId/settings/-components/add-member-dialog.tsx
 msgid "Display currency"
 msgstr "Display currency"
+
+#: src/components/transaction-power-search.tsx
+msgid "does not contain"
+msgstr "does not contain"
 
 #: src/components/transaction-composer/composer.tsx
 msgid "Done"
@@ -1101,6 +1119,10 @@ msgstr "Equals"
 #: src/routes/_user/household/$householdId/transactions/-components/new-income.tsx
 msgid "Exclude from reports"
 msgstr "Exclude from reports"
+
+#: src/components/transaction-power-search.tsx
+msgid "Excluded"
+msgstr "Excluded"
 
 #: src/components/excluded-from-reports-icon.tsx
 msgid "Excluded from reports"
@@ -1236,6 +1258,12 @@ msgstr "Holding details"
 msgid "Holding unavailable"
 msgstr "Holding unavailable"
 
+#: src/components/command-menu-dialog.tsx
+#: src/constant.ts
+#: src/routes/_user/household/$householdId/home/-components/home-panel.tsx
+msgid "Home"
+msgstr "Home"
+
 #: src/components/nav-projects.tsx
 msgid "Household"
 msgstr "Household"
@@ -1282,6 +1310,10 @@ msgstr "Inactive · {intervalText}"
 #: src/routes/_user/household/$householdId/subscriptions/-components/subscriptions-panel.tsx
 msgid "Inactive subscriptions ({0})"
 msgstr "Inactive subscriptions ({0})"
+
+#: src/components/transaction-power-search.tsx
+msgid "Included"
+msgstr "Included"
 
 #: src/components/financial-summary-cards.tsx
 #: src/hooks/use-finance-label.ts
@@ -1402,6 +1434,18 @@ msgstr "Investments"
 msgid "Investments must have the same symbol"
 msgstr "Investments must have the same symbol"
 
+#: src/components/transaction-power-search.tsx
+msgid "is"
+msgstr "is"
+
+#: src/components/transaction-power-search.tsx
+msgid "is any of"
+msgstr "is any of"
+
+#: src/components/transaction-power-search.tsx
+msgid "is none of"
+msgstr "is none of"
+
 #: src/components/public-header.tsx
 msgid "Join us on Discord"
 msgstr "Join us on Discord"
@@ -1427,6 +1471,10 @@ msgstr "Keep review"
 #: src/routes/login.index.tsx
 msgid "Keep track of the everyday. See how it all adds up. A thoughtful place for your personal and household finances."
 msgstr "Keep track of the everyday. See how it all adds up. A thoughtful place for your personal and household finances."
+
+#: src/components/transaction-power-search.tsx
+msgid "Keyword"
+msgstr "Keyword"
 
 #: src/routes/login.index.tsx
 msgid "Know where your money goes, day by day."
@@ -1586,6 +1634,7 @@ msgid "Members"
 msgstr "Members"
 
 #: src/components/merchant-picker.tsx
+#: src/components/transaction-power-search.tsx
 msgid "Merchant"
 msgstr "Merchant"
 
@@ -1896,8 +1945,8 @@ msgid "No transactions found"
 msgstr "No transactions found"
 
 #: src/routes/_user/household/$householdId/transactions/-components/transactions-list.tsx
-msgid "No transactions match your current filters. Try another date range or adjust your filters."
-msgstr "No transactions match your current filters. Try another date range or adjust your filters."
+msgid "No transactions match your current filters. Try adjusting your filters."
+msgstr "No transactions match your current filters. Try adjusting your filters."
 
 #: src/routes/_user/household/$householdId/accounts/-components/account-category-picker.tsx
 #: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
@@ -1976,6 +2025,7 @@ msgstr "Page not found"
 
 #: src/components/pending-transaction-icon.tsx
 #: src/components/transaction-options.tsx
+#: src/components/transaction-power-search.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/mobile-edit-transaction.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/new-buy.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/new-expense.tsx
@@ -2098,6 +2148,10 @@ msgstr "Portfolio value"
 msgid "Position closed. No average cost to review."
 msgstr "Position closed. No average cost to review."
 
+#: src/components/transaction-power-search.tsx
+msgid "Posted"
+msgstr "Posted"
+
 #: src/routes/_user/household/$householdId/route.tsx
 msgid "Preferences"
 msgstr "Preferences"
@@ -2182,6 +2236,10 @@ msgstr "Removing..."
 #: src/routes/_user/household/$householdId/subscriptions/-components/new-subscription.tsx
 msgid "Repeat every"
 msgstr "Repeat every"
+
+#: src/components/transaction-power-search.tsx
+msgid "Reports"
+msgstr "Reports"
 
 #: src/components/transaction-composer/composer.tsx
 #: src/routes/_user/household/$householdId/accounts/-components/new-account.tsx
@@ -2363,6 +2421,18 @@ msgstr "Search merchants"
 msgid "Search or add a merchant"
 msgstr "Search or add a merchant"
 
+#: src/components/transaction-power-search.tsx
+msgid "Search transactions"
+msgstr "Search transactions"
+
+#: src/components/transaction-power-search.tsx
+msgid "Search transactions or add a filter…"
+msgstr "Search transactions or add a filter…"
+
+#: src/components/transaction-power-search.tsx
+msgid "Searching…"
+msgstr "Searching…"
+
 #: src/routes/_user/household/$householdId/transactions/-components/transaction-category-picker.tsx
 msgid "Select a category"
 msgstr "Select a category"
@@ -2531,6 +2601,10 @@ msgstr "Spent this period"
 #: src/routes/_user/household/$householdId/subscriptions/-components/new-subscription.tsx
 msgid "Start date"
 msgstr "Start date"
+
+#: src/components/transaction-power-search.tsx
+msgid "Status"
+msgstr "Status"
 
 #: src/hooks/use-finance-label.ts
 msgid "Stock"
@@ -2759,6 +2833,7 @@ msgstr "Transaction deleted successfully!"
 msgid "Transaction details"
 msgstr "Transaction details"
 
+#: src/routes/_user/household/$householdId/home/-components/home-panel.tsx
 #: src/routes/_user/household/$householdId/transactions/-components/transactions-panel.tsx
 msgid "Transaction filters"
 msgstr "Transaction filters"

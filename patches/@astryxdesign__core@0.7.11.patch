@@ -1,0 +1,35 @@
+diff --git a/dist/Tokenizer/Tokenizer.js b/dist/Tokenizer/Tokenizer.js
+index f9e4ccf8458d925b49386be65999e448c8c00d6d..ca0476e43b704cfc32227f3a9f083a1e63c1c034 100644
+--- a/dist/Tokenizer/Tokenizer.js
++++ b/dist/Tokenizer/Tokenizer.js
+@@ -1112,11 +1112,11 @@ export function Tokenizer({
+       loadingLabel: t('@astryx.typeahead.loading'),
+       anchorRef: wrapperRef,
+       hasStaticContent: hasStaticEndLane
+-      // Wherever a search can run beside tokens: enabled and below
++      // Wherever a search can run: enabled and below
+       // maxEntries. A collapsed overflow row keeps it too, since a search
+       // started while focused can settle after focus leaves.
+       ,
+-      hasBusySlot: value.length > 0 && !isDisabled && !isAtMax,
++      hasBusySlot: !isDisabled && !isAtMax,
+       children: [endContent, hasClearButton && /*#__PURE__*/_jsx(InputClearButton, {
+         label: t('@astryx.tokenizer.clearAll'),
+         onClick: e => {
+diff --git a/src/Tokenizer/Tokenizer.tsx b/src/Tokenizer/Tokenizer.tsx
+index 446564f2a175af137ef17dfdf77e742ed537449f..033799cd028341b14f584c03b8505a28e2cca209 100644
+--- a/src/Tokenizer/Tokenizer.tsx
++++ b/src/Tokenizer/Tokenizer.tsx
+@@ -1605,10 +1605,10 @@ export function Tokenizer<T extends SearchableItem>({
+         loadingLabel={t('@astryx.typeahead.loading')}
+         anchorRef={wrapperRef}
+         hasStaticContent={hasStaticEndLane}
+-        // Wherever a search can run beside tokens: enabled and below
++        // Wherever a search can run: enabled and below
+         // maxEntries. A collapsed overflow row keeps it too, since a search
+         // started while focused can settle after focus leaves.
+-        hasBusySlot={value.length > 0 && !isDisabled && !isAtMax}>
++        hasBusySlot={!isDisabled && !isAtMax}>
+         {endContent}
+         {hasClearButton && (
+           <InputClearButton

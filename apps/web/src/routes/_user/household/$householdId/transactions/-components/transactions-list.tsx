@@ -162,7 +162,7 @@ export function TransactionsList({ fragmentRef }: TransactionsListProps) {
       <EmptyState
         icon={<Icon icon={ReceiptText} />}
         title={t`No transactions found`}
-        description={t`No transactions match your current filters. Try another date range or adjust your filters.`}
+        description={t`No transactions match your current filters. Try adjusting your filters.`}
         headingLevel={2}
       />
     ) : (

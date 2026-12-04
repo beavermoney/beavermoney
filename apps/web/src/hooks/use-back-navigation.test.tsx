@@ -56,6 +56,7 @@ it.each([
   'subscriptions',
   'journal',
   'transactions',
+  'home',
 ])(
   'returns to the actual %s origin and preserves its filters',
   async (source) => {

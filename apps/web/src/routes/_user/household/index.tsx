@@ -30,7 +30,7 @@ export const Route = createFileRoute('/_user/household/')({
     localStorage.setItem(LOCAL_STORAGE_HOUSEHOLD_ID_KEY, householdId)
     // Redirect during preparation, rather than briefly rendering an empty page.
     throw redirect({
-      to: '/household/$householdId/transactions',
+      to: '/household/$householdId/home',
       params: { householdId },
       replace: true,
     })
